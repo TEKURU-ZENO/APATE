@@ -24,13 +24,73 @@ export async function checkBackendHealth(): Promise<boolean> {
   }
 }
 
+export interface LabReadinessResponse {
+  ready_for_live_runs: boolean;
+  network_name: string;
+  network_cidr: string;
+  zero_egress_required: boolean;
+  docker: {
+    cli_available: boolean;
+    daemon_reachable: boolean;
+    server_version?: string;
+    detail?: string;
+  };
+}
+
+export interface LiveLedgerResponse {
+  schema_version: string;
+  synthetic_records_permitted: boolean;
+  live_experiments: Array<{
+    metrics?: BenchmarkMetricPoint[];
+    calibration?: CalibrationPoint[];
+  }>;
+}
+
+export async function fetchLabReadiness(): Promise<LabReadinessResponse | null> {
+  try {
+    const res = await fetch(`${API_BASE_URL}/lab/readiness`, { cache: "no-store" });
+    if (!res.ok) return null;
+    return (await res.json()) as LabReadinessResponse;
+  } catch {
+    return null;
+  }
+}
+
+export async function fetchResearchLedger(): Promise<LiveLedgerResponse | null> {
+  try {
+    const res = await fetch(`${API_BASE_URL}/research/ledger`, { cache: "no-store" });
+    if (!res.ok) return null;
+    return (await res.json()) as LiveLedgerResponse;
+  } catch {
+    return null;
+  }
+}
+
+export function subscribeAssessmentEvents(
+  assessmentId: string,
+  onEvent: (payload: Record<string, unknown>) => void,
+): () => void {
+  if (typeof window === "undefined" || typeof EventSource === "undefined") {
+    return () => {};
+  }
+  const source = new EventSource(`${API_BASE_URL}/assessments/${assessmentId}/events`);
+  source.onmessage = (event) => {
+    try {
+      onEvent(JSON.parse(event.data) as Record<string, unknown>);
+    } catch {
+      // Ignore non-JSON heartbeat frames
+    }
+  };
+  return () => source.close();
+}
+
 export const INITIAL_ASSESSMENTS: AssessmentItem[] = [
   {
     id: "asm-juice-shop-01",
     name: "OWASP Juice Shop — Isolated Research Lab",
     operatingMode: "research_simulation",
     status: "completed",
-    allowedTargets: ["http://juice-shop:3000", "172.28.0.30"],
+    allowedTargets: ["http://juice-shop.apate.lab:3000", "redis.apate.lab"],
     authorizationReference: "LAB-SIM-2026-001",
     stepsUsed: 18,
     maxSteps: 50,
@@ -42,7 +102,7 @@ export const INITIAL_ASSESSMENTS: AssessmentItem[] = [
     name: "DVWA + Custom API — Supervised Authz Check",
     operatingMode: "supervised_autonomous",
     status: "awaiting_approval",
-    allowedTargets: ["http://dvwa.apate.lab", "http://apate-lab-api:8080"],
+    allowedTargets: ["http://dvwa.apate.lab", "http://api.apate.lab:8080"],
     authorizationReference: "LAB-SUP-2026-004",
     stepsUsed: 9,
     maxSteps: 40,
@@ -54,7 +114,7 @@ export const INITIAL_ASSESSMENTS: AssessmentItem[] = [
 export const INITIAL_ASSETS: AssetItem[] = [
   {
     id: "asset-juice-shop",
-    hostname: "juice-shop",
+    hostname: "juice-shop.apate.lab",
     ip: "172.28.0.10",
     assetType: "web_application",
     services: ["3000/tcp http"],
@@ -64,17 +124,17 @@ export const INITIAL_ASSETS: AssetItem[] = [
   },
   {
     id: "asset-lab-api",
-    hostname: "apate-lab-api",
+    hostname: "api.apate.lab",
     ip: "172.28.0.20",
     assetType: "api_service",
     services: ["8080/tcp http"],
-    technologies: ["FastAPI", "Python 3.12", "JWT HS256"],
+    technologies: ["Python 3.12", "APATE Lab API"],
     confidence: 0.91,
     scopeStatus: "in_scope",
   },
   {
     id: "asset-lab-redis",
-    hostname: "apate-lab-infra",
+    hostname: "redis.apate.lab",
     ip: "172.28.0.30",
     assetType: "database",
     services: ["6379/tcp redis"],
@@ -490,17 +550,8 @@ export const INITIAL_GRAPH_EDGES: GraphEdgeData[] = [
   { id: "e8", source: "vuln:redis", target: "boundary:privileged", label: "crosses_boundary", confidence: 0.85, highlighted: false },
 ];
 
-export const BENCHMARK_METRICS: BenchmarkMetricPoint[] = [
-  { system: "Conventional Scanners", precision: 0.54, recall: 0.58, f1: 0.56, falsePositiveRate: 0.46 },
-  { system: "Single-Agent LLM", precision: 0.68, recall: 0.66, f1: 0.67, falsePositiveRate: 0.32 },
-  { system: "APATE (No Critic)", precision: 0.72, recall: 0.84, f1: 0.78, falsePositiveRate: 0.28 },
-  { system: "APATE (Full)", precision: 0.93, recall: 0.88, f1: 0.9, falsePositiveRate: 0.07 },
-];
+// Phase 13 scientific integrity policy: never populate comparative benchmark charts with
+// hardcoded synthetic numbers. Charts populate strictly from /api/v1/research/ledger live runs.
+export const BENCHMARK_METRICS: BenchmarkMetricPoint[] = [];
 
-export const CALIBRATION_POINTS: CalibrationPoint[] = [
-  { binConfidence: 0.15, observedAccuracy: 0.12 },
-  { binConfidence: 0.35, observedAccuracy: 0.33 },
-  { binConfidence: 0.55, observedAccuracy: 0.58 },
-  { binConfidence: 0.75, observedAccuracy: 0.77 },
-  { binConfidence: 0.92, observedAccuracy: 0.94 },
-];
+export const CALIBRATION_POINTS: CalibrationPoint[] = [];

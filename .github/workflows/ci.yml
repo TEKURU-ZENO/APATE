@@ -43,6 +43,14 @@ jobs:
       - name: Run unit, integration & security chaos test suite
         run: pytest --cov=backend --cov-report=term-missing
 
+      - name: Trivy filesystem misconfiguration & dependency scan
+        uses: aquasecurity/trivy-action@0.28.0
+        with:
+          scan-type: "fs"
+          scan-ref: "."
+          severity: "CRITICAL,HIGH"
+          exit-code: "0"
+
   frontend-quality:
     name: Next.js Typecheck & Production Build
     runs-on: ubuntu-latest
@@ -59,7 +67,10 @@ jobs:
           node-version: "22"
 
       - name: Install dependencies
-        run: npm install --no-audit --no-fund
+        run: npm install --no-fund
+
+      - name: Frontend dependency security audit (npm audit)
+        run: npm audit --audit-level=high
 
       - name: TypeScript strict check
         run: npm run typecheck

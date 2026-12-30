@@ -38,54 +38,62 @@ export function BenchmarkAnalyticsD3({
           Baseline Ablation Comparison (D3.js — F1 vs. False-Positive Rate)
         </h3>
         <p className="text-xs text-slate-400 mb-4">
-          Cyan = Discovery F1 · Rose = False-Positive Rate (lower is better)
+          Sourced strictly from verified live runs in <code>/api/v1/research/ledger</code>
         </p>
-        <svg viewBox={`0 0 ${width} ${height}`} className="w-full h-auto">
-          <g transform={`translate(${margin.left},${margin.top})`}>
-            {[0, 0.25, 0.5, 0.75, 1].map((tick) => (
-              <g key={tick} transform={`translate(0,${yScale(tick)})`}>
-                <line x1={0} x2={innerW} stroke="#1e293b" strokeDasharray="3,3" />
-                <text x={-8} dy="0.32em" textAnchor="end" fill="#94a3b8" fontSize={10}>
-                  {(tick * 100).toFixed(0)}%
-                </text>
-              </g>
-            ))}
-
-            {metrics.map((m) => {
-              const bx = xScale(m.system) ?? 0;
-              const bw = xScale.bandwidth();
-              return (
-                <g key={m.system} transform={`translate(${bx},0)`}>
-                  <rect
-                    x={0}
-                    y={yScale(m.f1)}
-                    width={bw * 0.46}
-                    height={innerH - yScale(m.f1)}
-                    fill="#38bdf8"
-                    rx={3}
-                  />
-                  <rect
-                    x={bw * 0.52}
-                    y={yScale(m.falsePositiveRate)}
-                    width={bw * 0.46}
-                    height={innerH - yScale(m.falsePositiveRate)}
-                    fill="#f43f5e"
-                    rx={3}
-                  />
-                  <text
-                    x={bw / 2}
-                    y={innerH + 16}
-                    textAnchor="middle"
-                    fill="#cbd5e1"
-                    fontSize={9}
-                  >
-                    {m.system.replace("Conventional ", "")}
+        {metrics.length === 0 ? (
+          <div className="rounded-lg border border-amber-500/30 bg-amber-500/10 p-4 text-xs text-amber-200">
+            No verified live benchmark experiments recorded yet. Synthetic simulation baselines are
+            excluded under APATE Phase 13 scientific integrity rules. Run live Docker baselines
+            (B1–B5) against <code>APATE-GT-v2</code> to populate this chart.
+          </div>
+        ) : (
+          <svg viewBox={`0 0 ${width} ${height}`} className="w-full h-auto">
+            <g transform={`translate(${margin.left},${margin.top})`}>
+              {[0, 0.25, 0.5, 0.75, 1].map((tick) => (
+                <g key={tick} transform={`translate(0,${yScale(tick)})`}>
+                  <line x1={0} x2={innerW} stroke="#1e293b" strokeDasharray="3,3" />
+                  <text x={-8} dy="0.32em" textAnchor="end" fill="#94a3b8" fontSize={10}>
+                    {(tick * 100).toFixed(0)}%
                   </text>
                 </g>
-              );
-            })}
-          </g>
-        </svg>
+              ))}
+
+              {metrics.map((m) => {
+                const bx = xScale(m.system) ?? 0;
+                const bw = xScale.bandwidth();
+                return (
+                  <g key={m.system} transform={`translate(${bx},0)`}>
+                    <rect
+                      x={0}
+                      y={yScale(m.f1)}
+                      width={bw * 0.46}
+                      height={innerH - yScale(m.f1)}
+                      fill="#38bdf8"
+                      rx={3}
+                    />
+                    <rect
+                      x={bw * 0.52}
+                      y={yScale(m.falsePositiveRate)}
+                      width={bw * 0.46}
+                      height={innerH - yScale(m.falsePositiveRate)}
+                      fill="#f43f5e"
+                      rx={3}
+                    />
+                    <text
+                      x={bw / 2}
+                      y={innerH + 16}
+                      textAnchor="middle"
+                      fill="#cbd5e1"
+                      fontSize={9}
+                    >
+                      {m.system.replace("Conventional ", "")}
+                    </text>
+                  </g>
+                );
+              })}
+            </g>
+          </svg>
+        )}
       </div>
 
       <div className="rounded-xl border border-slate-800 bg-slate-900/80 p-5">
@@ -93,40 +101,52 @@ export function BenchmarkAnalyticsD3({
           Evidence Confidence Calibration Plot (D3.js)
         </h3>
         <p className="text-xs text-slate-400 mb-4">
-          Dashed diagonal = ideal calibration · Emerald = APATE FindingConfidenceModel
+          Dashed diagonal = ideal calibration · Emerald = held-out live calibration curve
         </p>
-        <svg viewBox={`0 0 ${width} ${height}`} className="w-full h-auto">
-          <g transform={`translate(${margin.left},${margin.top})`}>
-            <line
-              x1={calX(0)}
-              y1={calY(0)}
-              x2={calX(1)}
-              y2={calY(1)}
-              stroke="#475569"
-              strokeDasharray="4,4"
-            />
-            <path
-              d={calLine(calibration) ?? ""}
-              fill="none"
-              stroke="#10b981"
-              strokeWidth={2.5}
-            />
-            {calibration.map((pt) => (
-              <circle
-                key={pt.binConfidence}
-                cx={calX(pt.binConfidence)}
-                cy={calY(pt.observedAccuracy)}
-                r={4.5}
-                fill="#10b981"
-                stroke="#070b14"
-                strokeWidth={1.5}
+        {calibration.length === 0 ? (
+          <div className="rounded-lg border border-slate-700 bg-slate-800/60 p-4 text-xs text-slate-300">
+            Awaiting held-out calibration points from verified live validation runs.
+          </div>
+        ) : (
+          <svg viewBox={`0 0 ${width} ${height}`} className="w-full h-auto">
+            <g transform={`translate(${margin.left},${margin.top})`}>
+              <line
+                x1={calX(0)}
+                y1={calY(0)}
+                x2={calX(1)}
+                y2={calY(1)}
+                stroke="#475569"
+                strokeDasharray="4,4"
               />
-            ))}
-            <text x={innerW / 2} y={innerH + 28} textAnchor="middle" fill="#94a3b8" fontSize={10}>
-              Predicted Evidence Confidence
-            </text>
-          </g>
-        </svg>
+              <path
+                d={calLine(calibration) ?? ""}
+                fill="none"
+                stroke="#10b981"
+                strokeWidth={2.5}
+              />
+              {calibration.map((pt) => (
+                <circle
+                  key={pt.binConfidence}
+                  cx={calX(pt.binConfidence)}
+                  cy={calY(pt.observedAccuracy)}
+                  r={4.5}
+                  fill="#10b981"
+                  stroke="#070b14"
+                  strokeWidth={1.5}
+                />
+              ))}
+              <text
+                x={innerW / 2}
+                y={innerH + 28}
+                textAnchor="middle"
+                fill="#94a3b8"
+                fontSize={10}
+              >
+                Predicted Evidence Confidence
+              </text>
+            </g>
+          </svg>
+        )}
       </div>
     </div>
   );

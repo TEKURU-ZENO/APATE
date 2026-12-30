@@ -7,6 +7,7 @@ import time
 from typing import Any
 
 from langgraph.graph import END, START, StateGraph
+from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
 
 from backend.core.critic.agent import CriticAgent
 from backend.core.event_engine.bus import OrchestrationEventPublisher
@@ -49,6 +50,7 @@ class CognitiveOrchestrator:
         gateway: UnifiedModelGateway | None = None,
         agents: dict[AgentRole, BaseSpecialistAgent] | None = None,
         redis_backend: RedisBackend | None = None,
+        session_factory: async_sessionmaker[AsyncSession] | None = None,
         event_bus: EventBus | None = None,
         max_parallel_tasks: int = 4,
     ) -> None:
@@ -58,7 +60,10 @@ class CognitiveOrchestrator:
         self.agents: dict[AgentRole, BaseSpecialistAgent] = (
             agents if agents is not None else build_default_mock_agents(self.gateway)
         )
-        self.checkpoints = DurableCheckpointStore(redis_backend=redis_backend)
+        self.checkpoints = DurableCheckpointStore(
+            redis_backend=redis_backend,
+            session_factory=session_factory,
+        )
         self.events = OrchestrationEventPublisher(event_bus=event_bus)
         self._max_parallel = max_parallel_tasks
         self._compiled_graph = self._build_graph()

@@ -2,10 +2,13 @@
 
 from __future__ import annotations
 
+import hashlib
+import json
 import math
 from collections import defaultdict
 from collections.abc import Sequence
 from dataclasses import dataclass
+from pathlib import Path
 
 
 @dataclass(frozen=True)
@@ -103,6 +106,29 @@ class LinUCBContextualBandit:
     def select_action(self, context: tuple[float, ...]) -> str:
         scores = self.score_actions(context)
         return max(self.actions, key=lambda a: scores[a])
+
+    def save_checkpoint(self, path: Path) -> str:
+        """Persist LinUCB bandit ridge state with SHA-256 digest."""
+        payload = {
+            "model_type": "linucb_contextual_bandit",
+            "actions": self.actions,
+            "dim": self.dim,
+            "alpha": self.alpha,
+            "a_diag": self._a_diag,
+            "b_vec": self._b_vec,
+        }
+        raw = json.dumps(payload, sort_keys=True, indent=2)
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(raw, encoding="utf-8")
+        return hashlib.sha256(raw.encode("utf-8")).hexdigest()
+
+    @classmethod
+    def load_checkpoint(cls, path: Path) -> LinUCBContextualBandit:
+        data = json.loads(path.read_text(encoding="utf-8"))
+        inst = cls(actions=list(data["actions"]), dim=int(data["dim"]), alpha=float(data["alpha"]))
+        inst._a_diag = {k: [float(x) for x in v] for k, v in data["a_diag"].items()}
+        inst._b_vec = {k: [float(x) for x in v] for k, v in data["b_vec"].items()}
+        return inst
 
 
 @dataclass(frozen=True)

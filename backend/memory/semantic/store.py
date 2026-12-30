@@ -1,7 +1,9 @@
-"""Write-gated Semantic Memory for Critic-verified security concepts & relationships (P8-18,20)."""
+"""Write-gated persistent Semantic Memory with hybrid vector search (P8-18,20)."""
 
 from __future__ import annotations
 
+import json
+from pathlib import Path
 from typing import Any
 
 from backend.memory.base import (
@@ -10,14 +12,42 @@ from backend.memory.base import (
     MemoryWriteDeniedError,
     token_similarity,
 )
+from backend.memory.vector_store import LocalCosineVectorStore
 
 
 class SemanticMemoryStore:
     """Stores verified security knowledge; deterministically blocks unverified hypotheses."""
 
-    def __init__(self, *, min_confidence: float = 0.65) -> None:
+    def __init__(
+        self,
+        *,
+        min_confidence: float = 0.65,
+        storage_path: Path | None = None,
+    ) -> None:
         self._min_confidence = min_confidence
+        self._storage_path = storage_path
         self._by_hash: dict[str, MemoryRecord] = {}
+        self._vector_index = LocalCosineVectorStore(dim=128)
+        if self._storage_path is not None and self._storage_path.exists():
+            self._load_from_disk()
+
+    def _load_from_disk(self) -> None:
+        if self._storage_path is None or not self._storage_path.exists():
+            return
+        raw = json.loads(self._storage_path.read_text(encoding="utf-8"))
+        for entry in raw:
+            rec = MemoryRecord.model_validate(entry)
+            if rec.verified and rec.provenance_ref.strip():
+                digest = rec.ensure_hash()
+                self._by_hash[digest] = rec
+                self._vector_index.upsert(digest, f"{rec.key} {rec.content}", {"hash": digest})
+
+    def _persist(self) -> None:
+        if self._storage_path is None:
+            return
+        self._storage_path.parent.mkdir(parents=True, exist_ok=True)
+        payload = [rec.model_dump(mode="json") for rec in self._by_hash.values()]
+        self._storage_path.write_text(json.dumps(payload, indent=2), encoding="utf-8")
 
     def promote_verified_knowledge(
         self,
@@ -52,15 +82,26 @@ class SemanticMemoryStore:
             metadata=metadata or {},
         )
         digest = rec.ensure_hash()
-        self._by_hash.setdefault(digest, rec)
+        if digest not in self._by_hash:
+            self._by_hash[digest] = rec
+            self._vector_index.upsert(digest, f"{rec.key} {rec.content}", {"hash": digest})
+            self._persist()
         return self._by_hash[digest]
 
     def query(self, text: str, *, top_k: int = 5) -> list[MemoryRecord]:
-        scored = [
-            (token_similarity(text, f"{r.key} {r.content}"), r)
-            for r in self._by_hash.values()
-        ]
-        scored = [(s, r) for s, r in scored if s > 0.0]
+        vec_scores = {
+            pid: sim
+            for pid, sim, _ in self._vector_index.search(
+                text, top_k=max(top_k * 3, 10), min_score=0.0
+            )
+        }
+        scored: list[tuple[float, MemoryRecord]] = []
+        for digest, rec in self._by_hash.items():
+            lex = token_similarity(text, f"{rec.key} {rec.content}")
+            vec = max(0.0, vec_scores.get(digest, 0.0))
+            score = 0.55 * lex + 0.45 * vec
+            if score > 0.0:
+                scored.append((score, rec))
         scored.sort(key=lambda pair: (pair[0], pair[1].confidence), reverse=True)
         return [r for _, r in scored[:top_k]]
 

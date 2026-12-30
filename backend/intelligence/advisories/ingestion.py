@@ -2,8 +2,10 @@
 
 from __future__ import annotations
 
+import json
 from datetime import datetime
-from typing import Any
+from pathlib import Path
+from typing import Any, Literal
 
 import httpx
 from pydantic import Field
@@ -16,14 +18,16 @@ from backend.intelligence.cve.models import (
 )
 from backend.intelligence.cvss.parser import CVSSMetadata, parse_cvss_vector
 from backend.intelligence.cwe.taxonomy import get_default_cwe_taxonomy
+from backend.memory.vector_store import LocalCosineVectorStore
 from backend.schemas.common import StrictModel
 from backend.schemas.domain import Severity
 
 
 class FeedUpdateWatermark(StrictModel):
-    """Tracks incremental ingestion watermarks per vulnerability intelligence feed (P4-09)."""
+    """Tracks incremental ingestion watermarks & source provenance per feed (P4-09, P13-16)."""
 
     feed_name: str
+    source_mode: Literal["live_api", "local_cache", "fixture"] = "fixture"
     last_synced_at: datetime = Field(default_factory=utcnow)
     records_ingested: int = 0
     cursor_or_etag: str = ""
@@ -196,11 +200,44 @@ def parse_osv_record(payload: dict[str, Any]) -> NormalizedVulnerabilityRecord:
 
 
 class VulnerabilityKnowledgeStore:
-    """Local cached, deduplicated vulnerability intelligence store with feed watermarks."""
+    """Cached, deduplicated vulnerability store with feed provenance & vector search."""
 
-    def __init__(self) -> None:
+    def __init__(self, cache_path: Path | None = None) -> None:
+        self._cache_path = cache_path
         self._records: dict[str, NormalizedVulnerabilityRecord] = {}
         self._watermarks: dict[str, FeedUpdateWatermark] = {}
+        self._vector_index = LocalCosineVectorStore(dim=128)
+        if self._cache_path is not None and self._cache_path.exists():
+            self._load_cache()
+
+    def _index_record(self, rec: NormalizedVulnerabilityRecord) -> None:
+        text = (
+            f"{rec.canonical_id} {' '.join(rec.cwe_ids)} {rec.title} {rec.description} "
+            f"{' '.join(r.product for r in rec.affected_ranges)}"
+        )
+        self._vector_index.upsert(rec.canonical_id, text, {"canonical_id": rec.canonical_id})
+
+    def _load_cache(self) -> None:
+        if self._cache_path is None or not self._cache_path.exists():
+            return
+        data = json.loads(self._cache_path.read_text(encoding="utf-8"))
+        for raw_rec in data.get("records", []):
+            rec = NormalizedVulnerabilityRecord.model_validate(raw_rec)
+            self._records[rec.canonical_id] = rec
+            self._index_record(rec)
+        for name, raw_wm in (data.get("watermarks") or {}).items():
+            wm = FeedUpdateWatermark.model_validate(raw_wm)
+            self._watermarks[name] = wm.model_copy(update={"source_mode": "local_cache"})
+
+    def _persist_cache(self) -> None:
+        if self._cache_path is None:
+            return
+        self._cache_path.parent.mkdir(parents=True, exist_ok=True)
+        payload = {
+            "records": [r.model_dump(mode="json") for r in self._records.values()],
+            "watermarks": {k: v.model_dump(mode="json") for k, v in self._watermarks.items()},
+        }
+        self._cache_path.write_text(json.dumps(payload, indent=2), encoding="utf-8")
 
     def ingest_records(
         self,
@@ -208,23 +245,50 @@ class VulnerabilityKnowledgeStore:
         *,
         feed_name: str,
         cursor: str = "",
+        source_mode: Literal["live_api", "local_cache", "fixture"] = "fixture",
     ) -> int:
         combined = deduplicate_vulnerabilities(list(self._records.values()) + records)
         self._records = {r.canonical_id: r for r in combined}
+        for rec in self._records.values():
+            self._index_record(rec)
         self._watermarks[feed_name] = FeedUpdateWatermark(
             feed_name=feed_name,
+            source_mode=source_mode,
             last_synced_at=utcnow(),
             records_ingested=len(records),
             cursor_or_etag=cursor,
         )
+        self._persist_cache()
         return len(self._records)
 
-    def ingest_nvd_payload(self, payload: dict[str, Any], *, cursor: str = "") -> int:
-        return self.ingest_records(parse_nvd_response(payload), feed_name="nvd", cursor=cursor)
+    def ingest_nvd_payload(
+        self,
+        payload: dict[str, Any],
+        *,
+        cursor: str = "",
+        source_mode: Literal["live_api", "local_cache", "fixture"] = "fixture",
+    ) -> int:
+        return self.ingest_records(
+            parse_nvd_response(payload),
+            feed_name="nvd",
+            cursor=cursor,
+            source_mode=source_mode,
+        )
 
-    def ingest_osv_payloads(self, payloads: list[dict[str, Any]], *, cursor: str = "") -> int:
+    def ingest_osv_payloads(
+        self,
+        payloads: list[dict[str, Any]],
+        *,
+        cursor: str = "",
+        source_mode: Literal["live_api", "local_cache", "fixture"] = "fixture",
+    ) -> int:
         parsed = [parse_osv_record(p) for p in payloads]
-        return self.ingest_records(parsed, feed_name="osv", cursor=cursor)
+        return self.ingest_records(
+            parsed,
+            feed_name="osv",
+            cursor=cursor,
+            source_mode=source_mode,
+        )
 
     async def fetch_nvd_feed(
         self,
@@ -233,7 +297,10 @@ class VulnerabilityKnowledgeStore:
         transport: httpx.AsyncBaseTransport | None = None,
         api_key: str | None = None,
     ) -> int:
-        """Fetch NVD CVE v2.0 feed over HTTP (with injectable transport for deterministic tests)."""
+        """Fetch NVD CVE v2.0 feed over HTTP; explicitly tags live_api vs fixture provenance."""
+        mode: Literal["live_api", "fixture"] = (
+            "fixture" if isinstance(transport, httpx.MockTransport) else "live_api"
+        )
         headers = {"apiKey": api_key} if api_key else {}
         async with httpx.AsyncClient(transport=transport, timeout=20.0, headers=headers) as client:
             resp = await client.get(
@@ -241,7 +308,7 @@ class VulnerabilityKnowledgeStore:
                 params={"keywordSearch": keyword},
             )
             resp.raise_for_status()
-            return self.ingest_nvd_payload(resp.json(), cursor=keyword)
+            return self.ingest_nvd_payload(resp.json(), cursor=keyword, source_mode=mode)
 
     async def fetch_osv_package(
         self,
@@ -250,7 +317,10 @@ class VulnerabilityKnowledgeStore:
         ecosystem: str,
         transport: httpx.AsyncBaseTransport | None = None,
     ) -> int:
-        """Query OSV REST API for a package & ecosystem and ingest deduplicated advisories."""
+        """Query OSV REST API for a package & ecosystem; tags live_api vs fixture provenance."""
+        mode: Literal["live_api", "fixture"] = (
+            "fixture" if isinstance(transport, httpx.MockTransport) else "live_api"
+        )
         async with httpx.AsyncClient(transport=transport, timeout=20.0) as client:
             resp = await client.post(
                 "https://api.osv.dev/v1/query",
@@ -258,7 +328,21 @@ class VulnerabilityKnowledgeStore:
             )
             resp.raise_for_status()
             vulns = resp.json().get("vulns", [])
-            return self.ingest_osv_payloads(vulns, cursor=f"{ecosystem}:{package_name}")
+            return self.ingest_osv_payloads(
+                vulns, cursor=f"{ecosystem}:{package_name}", source_mode=mode
+            )
+
+    def semantic_search(
+        self, query: str, *, top_k: int = 5, min_score: float = 0.05
+    ) -> list[tuple[NormalizedVulnerabilityRecord, float]]:
+        """Retrieve semantically relevant advisories via dense cosine similarity (P4-13)."""
+        hits = self._vector_index.search(query, top_k=top_k, min_score=min_score)
+        results: list[tuple[NormalizedVulnerabilityRecord, float]] = []
+        for cid, score, _ in hits:
+            rec = self._records.get(cid)
+            if rec is not None:
+                results.append((rec, score))
+        return results
 
     def get(self, canonical_id: str) -> NormalizedVulnerabilityRecord | None:
         return self._records.get(canonical_id.upper())

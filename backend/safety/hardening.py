@@ -208,6 +208,66 @@ class WorkerIsolationSpec:
             violations.append("Container resource limits exceed maximum safe ceiling.")
         return violations
 
+    def build_docker_run_args(
+        self,
+        *,
+        image: str,
+        command: list[str],
+        network_name: str = "apate-lab-net",
+        user: str = "65532:65532",
+    ) -> list[str]:
+        """Compile mandatory hardened `docker run` arguments; raises on any policy violation."""
+        violations = self.validate()
+        if violations:
+            raise ValueError(f"Unsafe WorkerIsolationSpec rejected: {'; '.join(violations)}")
+        return [
+            "docker",
+            "run",
+            "--rm",
+            "--user",
+            user,
+            "--read-only",
+            "--cap-drop=ALL",
+            "--security-opt=no-new-privileges:true",
+            "--network",
+            network_name,
+            "--cpus",
+            f"{self.cpu_limit:.2f}",
+            "--memory",
+            f"{self.memory_limit_mb}m",
+            "--pids-limit",
+            str(self.pids_limit),
+            image,
+            *command,
+        ]
+
+    def verify_docker_inspect_compliance(self, inspect_payload: dict[str, Any]) -> list[str]:
+        """Inspect real `docker inspect` container JSON to prove isolation controls are active."""
+        violations: list[str] = []
+        host_cfg = inspect_payload.get("HostConfig") or {}
+        cfg = inspect_payload.get("Config") or {}
+
+        user = str(cfg.get("User", "")).strip()
+        if self.run_as_non_root and user in {"", "0", "root", "0:0"}:
+            violations.append("Container runtime User is root or unset.")
+        if self.read_only_rootfs and not bool(host_cfg.get("ReadonlyRootfs", False)):
+            violations.append("Container runtime ReadonlyRootfs is not enabled.")
+        cap_drop = [str(c).upper() for c in (host_cfg.get("CapDrop") or [])]
+        if self.drop_all_capabilities and "ALL" not in cap_drop:
+            violations.append("Container runtime CapDrop does not include ALL.")
+        sec_opt = [str(s) for s in (host_cfg.get("SecurityOpt") or [])]
+        if self.no_new_privileges and not any("no-new-privileges" in s for s in sec_opt):
+            violations.append("Container runtime SecurityOpt missing no-new-privileges.")
+        pids_limit = int(host_cfg.get("PidsLimit") or 0)
+        if pids_limit <= 0 or pids_limit > self.pids_limit:
+            violations.append(
+                f"Container runtime PidsLimit ({pids_limit}) outside limit ({self.pids_limit})."
+            )
+        mem_bytes = int(host_cfg.get("Memory") or 0)
+        if mem_bytes <= 0 or mem_bytes > self.memory_limit_mb * 1024 * 1024:
+            violations.append("Container runtime Memory limit unset or exceeds policy ceiling.")
+        return violations
+
 
 @dataclass
 class EmergencyKillSwitch:

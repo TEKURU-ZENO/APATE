@@ -1,4 +1,4 @@
-"""Content-addressed EvidenceObjectStore, SHA-256 receipt chain, & provenance graph (P7-02..06)."""
+"""Content-addressed EvidenceObjectStore with Local & S3/MinIO blob backends (P7-02..06)."""
 
 from __future__ import annotations
 
@@ -7,7 +7,9 @@ import json
 import uuid
 from datetime import UTC
 from pathlib import Path
-from typing import Any
+from typing import Any, Protocol
+
+import httpx
 
 from backend.config.secrets import redact_secrets
 from backend.db.base import utcnow
@@ -18,6 +20,77 @@ from backend.evidence.models import (
     ProvenanceGraph,
     ProvenanceLink,
 )
+
+
+class EvidenceBlobBackend(Protocol):
+    """Pluggable immutable object storage interface (local filesystem or S3/MinIO)."""
+
+    def put_object(self, key: str, payload_json: str) -> str: ...
+    def get_object(self, key: str) -> str | None: ...
+
+
+class LocalFileObjectStore:
+    """Content-addressed local filesystem blob backend surviving process restarts."""
+
+    def __init__(self, root: Path) -> None:
+        self.root = root
+
+    def put_object(self, key: str, payload_json: str) -> str:
+        safe_path = (self.root / key).resolve()
+        root_resolved = self.root.resolve()
+        if root_resolved not in safe_path.parents and safe_path != root_resolved:
+            raise ValueError(f"Path traversal blocked for evidence key '{key}'.")
+        safe_path.parent.mkdir(parents=True, exist_ok=True)
+        safe_path.write_text(payload_json, encoding="utf-8")
+        return f"file://{safe_path.as_posix()}"
+
+    def get_object(self, key: str) -> str | None:
+        safe_path = (self.root / key).resolve()
+        root_resolved = self.root.resolve()
+        if root_resolved not in safe_path.parents:
+            return None
+        if not safe_path.exists():
+            return None
+        return safe_path.read_text(encoding="utf-8")
+
+
+class S3CompatibleObjectStore:
+    """S3 / MinIO HTTP object-storage backend for immutable evidence artifacts (P7-02)."""
+
+    def __init__(
+        self,
+        *,
+        endpoint_url: str,
+        bucket: str,
+        bearer_token: str = "",
+        transport: httpx.BaseTransport | None = None,
+    ) -> None:
+        self.endpoint_url = endpoint_url.rstrip("/")
+        self.bucket = bucket.strip("/")
+        self._bearer_token = bearer_token
+        self._transport = transport
+
+    def _headers(self) -> dict[str, str]:
+        headers = {"Content-Type": "application/json"}
+        if self._bearer_token:
+            headers["Authorization"] = f"Bearer {self._bearer_token}"
+        return headers
+
+    def put_object(self, key: str, payload_json: str) -> str:
+        url = f"{self.endpoint_url}/{self.bucket}/{key.lstrip('/')}"
+        with httpx.Client(transport=self._transport, trust_env=False, timeout=15.0) as client:
+            resp = client.put(url, content=payload_json.encode("utf-8"), headers=self._headers())
+            resp.raise_for_status()
+        return f"s3://{self.bucket}/{key.lstrip('/')}"
+
+    def get_object(self, key: str) -> str | None:
+        url = f"{self.endpoint_url}/{self.bucket}/{key.lstrip('/')}"
+        with httpx.Client(transport=self._transport, trust_env=False, timeout=15.0) as client:
+            resp = client.get(url, headers=self._headers())
+            if resp.status_code == 404:
+                return None
+            resp.raise_for_status()
+            return resp.text
 
 
 def compute_evidence_sha256(
@@ -68,11 +141,19 @@ def compute_receipt_hash(
 
 
 class EvidenceObjectStore:
-    """Immutable object store with optional filesystem backing and SHA-256 receipt chains."""
+    """Immutable object store with Local/S3 blob backends and SHA-256 receipt chains."""
 
-    def __init__(self, storage_root: Path | None = None) -> None:
+    def __init__(
+        self,
+        storage_root: Path | None = None,
+        blob_backend: EvidenceBlobBackend | None = None,
+    ) -> None:
         self._storage_root = storage_root
+        self._blob_backend: EvidenceBlobBackend | None = blob_backend or (
+            LocalFileObjectStore(storage_root) if storage_root is not None else None
+        )
         self._objects: dict[str, EvidenceObject] = {}
+        self._blob_keys: dict[str, str] = {}
         self._receipts_by_assessment: dict[uuid.UUID, list[ExecutionReceipt]] = {}
         self._provenance: dict[uuid.UUID, list[ProvenanceLink]] = {}
 
@@ -94,6 +175,7 @@ class EvidenceObjectStore:
             metadata=metadata,
         )
         ev_id = evidence_id or str(uuid.uuid4())
+        blob_key = f"{metadata.assessment_id}/{ev_id}.json"
         artifact_uri = f"evidence://{metadata.assessment_id}/{digest[:16]}/{ev_id}.json"
 
         obj = EvidenceObject(
@@ -105,13 +187,13 @@ class EvidenceObjectStore:
             content_sha256=digest,
             artifact_uri=artifact_uri,
         )
-        self._objects[ev_id] = obj
 
-        if self._storage_root is not None:
-            target_dir = self._storage_root / str(metadata.assessment_id)
-            target_dir.mkdir(parents=True, exist_ok=True)
-            file_path = target_dir / f"{ev_id}.json"
-            file_path.write_text(obj.model_dump_json(indent=2), encoding="utf-8")
+        if self._blob_backend is not None:
+            stored_uri = self._blob_backend.put_object(blob_key, obj.model_dump_json(indent=2))
+            obj = obj.model_copy(update={"artifact_uri": stored_uri})
+            self._blob_keys[ev_id] = blob_key
+
+        self._objects[ev_id] = obj
 
         chain = self._receipts_by_assessment.setdefault(metadata.assessment_id, [])
         prev_hash = chain[-1].receipt_hash if chain else None
@@ -137,8 +219,24 @@ class EvidenceObjectStore:
         chain.append(receipt)
         return obj, receipt
 
-    def get(self, evidence_id: str) -> EvidenceObject | None:
-        return self._objects.get(evidence_id)
+    def get(
+        self,
+        evidence_id: str,
+        *,
+        assessment_id: uuid.UUID | None = None,
+    ) -> EvidenceObject | None:
+        obj = self._objects.get(evidence_id)
+        if obj is not None:
+            return obj
+        if self._blob_backend is not None and assessment_id is not None:
+            key = f"{assessment_id}/{evidence_id}.json"
+            raw = self._blob_backend.get_object(key)
+            if raw is not None:
+                loaded = EvidenceObject.model_validate_json(raw)
+                self._objects[evidence_id] = loaded
+                self._blob_keys[evidence_id] = key
+                return loaded
+        return None
 
     def list_for_assessment(self, assessment_id: uuid.UUID) -> list[EvidenceObject]:
         return [
@@ -158,11 +256,14 @@ class EvidenceObjectStore:
         if recomputed != obj.content_sha256:
             return False
 
-        if self._storage_root is not None:
-            file_path = self._storage_root / str(obj.metadata.assessment_id) / f"{evidence_id}.json"
-            if not file_path.exists():
+        if self._blob_backend is not None:
+            key = self._blob_keys.get(
+                evidence_id, f"{obj.metadata.assessment_id}/{evidence_id}.json"
+            )
+            raw_blob = self._blob_backend.get_object(key)
+            if raw_blob is None:
                 return False
-            disk_obj = EvidenceObject.model_validate_json(file_path.read_text(encoding="utf-8"))
+            disk_obj = EvidenceObject.model_validate_json(raw_blob)
             disk_digest = compute_evidence_sha256(
                 raw_observation=disk_obj.raw_observation,
                 normalized_record=disk_obj.normalized_record,

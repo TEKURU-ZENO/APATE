@@ -1,11 +1,13 @@
-"""Canonical JSON, self-contained HTML, and valid PDF 1.4 report exporters (P9-11..13)."""
+"""Canonical JSON, XSS-escaped HTML, and multi-page PDF 1.4 report exporters (P9-11..13)."""
 # ruff: noqa: E501
 
 from __future__ import annotations
 
 import html
+import textwrap
 
-from backend.reporting.models import AssessmentReport
+from backend.reporting.models import AssessmentReport, TechnicalFindingCard
+from backend.schemas.domain import FindingStatus
 
 
 def export_json(report: AssessmentReport) -> str:
@@ -13,34 +15,44 @@ def export_json(report: AssessmentReport) -> str:
     return report.model_dump_json(indent=2)
 
 
+def _render_html_finding(f: TechnicalFindingCard) -> str:
+    esc = html.escape
+    cves = ", ".join(f.classification.get("cve_ids", [])) or "N/A"
+    cwe = esc(str(f.classification.get("cwe_id") or "N/A"))
+    badge_status = "VERIFIED" if f.status == FindingStatus.VALIDATED else "UNVERIFIED / INCONCLUSIVE"
+    return f"""
+    <article class="card sev-{esc(f.severity.value)}">
+      <div class="card-head">
+        <h3>{esc(f.title)}</h3>
+        <span class="badge">{esc(f.severity.value.upper())} · {badge_status} · CVSS {f.contextual_cvss_score}</span>
+      </div>
+      <p><strong>Asset:</strong> {esc(f.asset)} |
+         <strong>Status:</strong> {esc(f.status.value)} |
+         <strong>Evidence Confidence:</strong> {f.evidence_confidence:.2f} |
+         <strong>CWE:</strong> {cwe} | <strong>CVEs:</strong> {esc(cves)}</p>
+      <p><strong>Root Cause:</strong> {esc(f.root_cause)}</p>
+      <p><strong>Validation:</strong> {esc(f.validation_outcome)}</p>
+      <p><strong>Impact:</strong> {esc(f.impact)}</p>
+      <p><strong>Remediation:</strong> {esc(f.remediation)}</p>
+      <p class="mono"><strong>Evidence Refs:</strong> {esc(', '.join(f.evidence.evidence_refs) or 'none')}</p>
+    </article>
+    """
+
+
 def export_html(report: AssessmentReport) -> str:
-    """Export self-contained, XSS-escaped interactive HTML report (P9-12)."""
+    """Export self-contained, XSS-escaped interactive HTML separating verified vs unverified findings."""
     esc = html.escape
     es = report.executive_summary
 
-    finding_blocks: list[str] = []
-    for f in report.technical_findings:
-        cves = ", ".join(f.classification.get("cve_ids", [])) or "N/A"
-        cwe = esc(str(f.classification.get("cwe_id") or "N/A"))
-        finding_blocks.append(
-            f"""
-            <article class="card sev-{esc(f.severity.value)}">
-              <div class="card-head">
-                <h3>{esc(f.title)}</h3>
-                <span class="badge">{esc(f.severity.value.upper())} · CVSS {f.contextual_cvss_score}</span>
-              </div>
-              <p><strong>Asset:</strong> {esc(f.asset)} |
-                 <strong>Status:</strong> {esc(f.status.value)} |
-                 <strong>Evidence Confidence:</strong> {f.evidence_confidence:.2f} |
-                 <strong>CWE:</strong> {cwe} | <strong>CVEs:</strong> {esc(cves)}</p>
-              <p><strong>Root Cause:</strong> {esc(f.root_cause)}</p>
-              <p><strong>Validation:</strong> {esc(f.validation_outcome)}</p>
-              <p><strong>Impact:</strong> {esc(f.impact)}</p>
-              <p><strong>Remediation:</strong> {esc(f.remediation)}</p>
-              <p class="mono"><strong>Evidence Refs:</strong> {esc(', '.join(f.evidence.evidence_refs) or 'none')}</p>
-            </article>
-            """
-        )
+    verified = [f for f in report.technical_findings if f.status == FindingStatus.VALIDATED]
+    unverified = [f for f in report.technical_findings if f.status != FindingStatus.VALIDATED]
+
+    verified_html = "".join(_render_html_finding(f) for f in verified) or (
+        "<p>No reproducibly validated findings recorded.</p>"
+    )
+    unverified_html = "".join(_render_html_finding(f) for f in unverified) or (
+        "<p>No unverified or inconclusive findings.</p>"
+    )
 
     path_items = "".join(f"<li>{esc(p)}</li>" for p in report.attack_path_narratives) or (
         "<li>No multi-step compromise paths identified.</li>"
@@ -90,8 +102,12 @@ def export_html(report: AssessmentReport) -> str:
       <ul>{path_items}</ul>
     </section>
     <section>
-      <h2>Technical Findings ({len(report.technical_findings)})</h2>
-      {"".join(finding_blocks) or "<p>No active findings.</p>"}
+      <h2>Verified &amp; Reproducibly Validated Findings ({len(verified)})</h2>
+      {verified_html}
+    </section>
+    <section>
+      <h2>Unverified / Inconclusive Findings ({len(unverified)})</h2>
+      {unverified_html}
     </section>
     <section>
       <h2>Limitations &amp; Assumptions</h2>
@@ -108,59 +124,124 @@ def _pdf_escape(text: str) -> str:
     return ascii_safe.replace("\\", "\\\\").replace("(", "\\(").replace(")", "\\)")
 
 
+def _wrap_lines(raw_lines: list[str], width: int = 92) -> list[str]:
+    wrapped: list[str] = []
+    for line in raw_lines:
+        if not line:
+            wrapped.append("")
+        elif len(line) <= width:
+            wrapped.append(line)
+        else:
+            wrapped.extend(textwrap.wrap(line, width=width, subsequent_indent="   "))
+    return wrapped
+
+
 def export_pdf(report: AssessmentReport) -> bytes:
-    """Export a valid, spec-compliant PDF 1.4 document with zero native binary deps (P9-13)."""
+    """Export a valid multi-page PDF 1.4 report separating verified vs unverified findings."""
     es = report.executive_summary
-    lines: list[str] = [
+    verified = [f for f in report.technical_findings if f.status == FindingStatus.VALIDATED]
+    unverified = [f for f in report.technical_findings if f.status != FindingStatus.VALIDATED]
+
+    raw_lines: list[str] = [
         "APATE - Autonomous Penetration Assessment, Testing & Evaluation",
         f"Assessment: {es.assessment_name} | Mode: {es.operating_mode}",
         f"Overall Risk: {es.overall_risk_rating.value.upper()} | Generated: {report.generated_at.isoformat()}",
-        "-" * 78,
-        "EXECUTIVE SUMMARY",
+        "=" * 88,
+        "1. EXECUTIVE SUMMARY",
         es.narrative,
         (
             f"Assets: {es.total_assets_discovered} | Validated: {es.validated_findings_count} | "
             f"Inconclusive: {es.inconclusive_findings_count} | "
             f"Filtered FPs: {es.rejected_false_positives_count}"
         ),
-        "-" * 78,
-        f"TECHNICAL FINDINGS ({len(report.technical_findings)})",
+        "",
+        f"2. VERIFIED / VALIDATED FINDINGS ({len(verified)})",
+        "-" * 88,
     ]
-    for idx, f in enumerate(report.technical_findings, start=1):
-        lines.append(
-            f"{idx}. [{f.severity.value.upper()}] {f.title} (Asset: {f.asset}, "
-            f"Status: {f.status.value}, Conf: {f.evidence_confidence:.2f})"
+    if not verified:
+        raw_lines.append("No reproducibly validated findings recorded.")
+    for idx, f in enumerate(verified, start=1):
+        raw_lines.extend(
+            [
+                f"{idx}. [{f.severity.value.upper()}] {f.title} (VERIFIED | Asset: {f.asset} | CVSS {f.contextual_cvss_score} | Conf: {f.evidence_confidence:.2f})",
+                f"   Root Cause: {f.root_cause}",
+                f"   Validation: {f.validation_outcome}",
+                f"   Impact: {f.impact}",
+                f"   Remediation: {f.remediation}",
+                f"   Evidence Refs: {', '.join(f.evidence.evidence_refs) or 'none'}",
+                "",
+            ]
         )
-        lines.append(f"   Root Cause: {f.root_cause[:95]}")
-        lines.append(f"   Validation: {f.validation_outcome[:95]}")
-        lines.append(f"   Remediation: {f.remediation[:95]}")
 
-    lines.append("-" * 78)
-    lines.append("LIMITATIONS & ASSUMPTIONS")
+    raw_lines.extend(
+        [
+            f"3. UNVERIFIED / INCONCLUSIVE FINDINGS ({len(unverified)})",
+            "-" * 88,
+        ]
+    )
+    if not unverified:
+        raw_lines.append("None.")
+    for idx, f in enumerate(unverified, start=1):
+        raw_lines.extend(
+            [
+                f"{idx}. [{f.severity.value.upper()}] {f.title} (NOT VERIFIED - {f.status.value} | Asset: {f.asset})",
+                f"   Validation Status: {f.validation_outcome}",
+                f"   Root Cause: {f.root_cause}",
+                "",
+            ]
+        )
+
+    raw_lines.extend(["4. LIMITATIONS & ASSUMPTIONS", "-" * 88])
     for lim in report.limitations_and_assumptions:
-        lines.append(f"- {lim[:95]}")
+        raw_lines.append(f"- {lim}")
 
-    # Build PDF content stream (12pt/10pt Helvetica lines on US Letter 612x792)
-    stream_cmds = ["BT", "/F1 10 Tf", "48 744 Td", "14 TL"]
-    for i, line in enumerate(lines[:48]):
-        prefix = "" if i == 0 else "T* "
-        stream_cmds.append(f"{prefix}({_pdf_escape(line[:105])}) Tj")
-    stream_cmds.append("ET")
-    stream_bytes = "\n".join(stream_cmds).encode("latin-1")
+    lines = _wrap_lines(raw_lines, width=92)
+    lines_per_page = 46
+    pages: list[list[str]] = [
+        lines[i : i + lines_per_page] for i in range(0, max(1, len(lines)), lines_per_page)
+    ]
+    total_pages = len(pages)
 
-    objects: list[bytes] = [
-        b"1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n",
-        b"2 0 obj\n<< /Type /Pages /Kids [3 0 R] /Count 1 >>\nendobj\n",
-        (
-            b"3 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] "
-            b"/Resources << /Font << /F1 4 0 R >> >> /Contents 5 0 R >>\nendobj\n"
-        ),
-        b"4 0 obj\n<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>\nendobj\n",
-        (
-            f"5 0 obj\n<< /Length {len(stream_bytes)} >>\nstream\n".encode("ascii")
+    # Object layout: 1=Catalog, 2=Pages, 3=Font, then pairs (Page obj, Stream obj)
+    page_obj_ids: list[int] = []
+    extra_objects: list[bytes] = []
+    next_id = 4
+    for page_idx, page_lines in enumerate(pages, start=1):
+        page_id = next_id
+        stream_id = next_id + 1
+        next_id += 2
+        page_obj_ids.append(page_id)
+
+        stream_cmds = ["BT", "/F1 9.5 Tf", "48 752 Td", "14 TL"]
+        for i, line in enumerate(page_lines):
+            prefix = "" if i == 0 else "T* "
+            stream_cmds.append(f"{prefix}({_pdf_escape(line)}) Tj")
+        stream_cmds.append("ET")
+        stream_cmds.append(
+            f"BT /F1 8 Tf 260 28 Td (APATE Report - Page {page_idx} of {total_pages}) Tj ET"
+        )
+        stream_bytes = "\n".join(stream_cmds).encode("latin-1")
+
+        extra_objects.append(
+            (
+                f"{page_id} 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] "
+                f"/Resources << /Font << /F1 3 0 R >> >> /Contents {stream_id} 0 R >>\nendobj\n"
+            ).encode("ascii")
+        )
+        extra_objects.append(
+            f"{stream_id} 0 obj\n<< /Length {len(stream_bytes)} >>\nstream\n".encode("ascii")
             + stream_bytes
             + b"\nendstream\nendobj\n"
+        )
+
+    kids_ref = " ".join(f"{pid} 0 R" for pid in page_obj_ids)
+    objects: list[bytes] = [
+        b"1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n",
+        f"2 0 obj\n<< /Type /Pages /Kids [{kids_ref}] /Count {total_pages} >>\nendobj\n".encode(
+            "ascii"
         ),
+        b"3 0 obj\n<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>\nendobj\n",
+        *extra_objects,
     ]
 
     output = bytearray(b"%PDF-1.4\n")

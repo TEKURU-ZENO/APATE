@@ -6,8 +6,11 @@ of exploitation (SRS §1 Invariant 5).
 
 from __future__ import annotations
 
+import hashlib
+import json
 import math
 from dataclasses import dataclass
+from pathlib import Path
 
 
 @dataclass(frozen=True)
@@ -76,6 +79,26 @@ class FindingConfidenceModel:
 
     def predict_sample(self, sample: ConfidenceSample) -> float:
         return self.predict_proba(sample.to_features())
+
+    def save_checkpoint(self, path: Path) -> str:
+        """Persist calibrated logistic model weights with SHA-256 digest."""
+        payload = {
+            "model_type": "finding_confidence_logistic",
+            "weights": self.weights,
+            "bias": self.bias,
+        }
+        raw = json.dumps(payload, sort_keys=True, indent=2)
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(raw, encoding="utf-8")
+        return hashlib.sha256(raw.encode("utf-8")).hexdigest()
+
+    @classmethod
+    def load_checkpoint(cls, path: Path) -> FindingConfidenceModel:
+        data = json.loads(path.read_text(encoding="utf-8"))
+        inst = cls()
+        inst.weights = [float(w) for w in data["weights"]]
+        inst.bias = float(data["bias"])
+        return inst
 
 
 def compute_brier_score(preds: list[float], labels: list[int]) -> float:

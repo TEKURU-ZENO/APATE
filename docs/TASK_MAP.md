@@ -480,7 +480,7 @@ Before expanding into advanced model training and full enterprise scale, prove t
 - [x] **P13-13** Separate `live` and `fixture` adapter modes explicitly (zero silent fallback to fixtures).
 - [x] **P13-14** Wire `ScopeTokenSigner`, `ScopeInheritanceEnforcer`, and `PromptInjectionAndOutputSanitizer` directly into `CapabilityExecutionEngine.execute()`.
 - [ ] **P13-15** Connect real service discovery (`nmap` + `httpx` + TCP Redis probe) with execution-mode provenance in receipts.
-- [ ] **P13-16** Integrate live vulnerability observations & separate live vs. fixture feeds.
+- [x] **P13-16** Integrate live vulnerability observations & separate live vs. fixture feeds (`source_mode: live_api | local_cache | fixture` + disk cache + cosine vector retrieval).
 - [ ] **P13-17** Connect agents to real live lab evidence without mock transport.
 - [x] **P13-18** Tighten validation adapters (credentialed CORS context, low-priv authz oracle, live TCP service probe) with independent checks.
 

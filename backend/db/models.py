@@ -285,3 +285,48 @@ class AuditEvent(UUIDPrimaryKeyMixin, Base):
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), default=utcnow, nullable=False
     )
+
+
+class AssessmentCheckpoint(UUIDPrimaryKeyMixin, Base):
+    """Durable PostgreSQL LangGraph superstep checkpoint for crash recovery (P2-09, P11-14)."""
+
+    __tablename__ = "assessment_checkpoints"
+    __table_args__ = (
+        Index("ix_checkpoints_assessment_step", "assessment_id", "step"),
+    )
+
+    assessment_id: Mapped[uuid.UUID] = mapped_column(
+        Uuid(as_uuid=True),
+        ForeignKey("assessments.id", ondelete="CASCADE"),
+        nullable=False,
+        index=True,
+    )
+    step: Mapped[int] = mapped_column(Integer, nullable=False)
+    node_name: Mapped[str] = mapped_column(String(128), nullable=False)
+    state_json: Mapped[dict[str, Any]] = mapped_column(JSONVariant, default=dict, nullable=False)
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), default=utcnow, nullable=False
+    )
+
+
+class MemoryEntry(UUIDPrimaryKeyMixin, Base):
+    """Durable PostgreSQL persistence for Episodic, Semantic, and Procedural memory (P8-17..20)."""
+
+    __tablename__ = "memory_entries"
+    __table_args__ = (
+        Index("ix_memory_tier_hash", "tier", "content_hash", unique=True),
+    )
+
+    tier: Mapped[str] = mapped_column(String(32), nullable=False, index=True)
+    key: Mapped[str] = mapped_column(String(256), nullable=False)
+    content: Mapped[str] = mapped_column(Text, nullable=False)
+    metadata_json: Mapped[dict[str, Any]] = mapped_column(
+        JSONVariant, default=dict, nullable=False
+    )
+    confidence: Mapped[float] = mapped_column(Float, default=0.7, nullable=False)
+    verified: Mapped[bool] = mapped_column(Boolean, default=False, nullable=False, index=True)
+    provenance_ref: Mapped[str] = mapped_column(String(256), default="", nullable=False)
+    content_hash: Mapped[str] = mapped_column(String(64), nullable=False)
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), default=utcnow, nullable=False
+    )

@@ -177,6 +177,44 @@ class ExecutableScannerBaseline:
             "findings": findings,
         }
 
+    def run_zap_baseline(
+        self, *, target_url: str, timeout_seconds: float = 180.0
+    ) -> dict[str, Any]:
+        """Run real OWASP ZAP passive baseline without fabricating results if unavailable."""
+        zap_bin = shutil.which("zap-baseline.py")
+        if not zap_bin:
+            return {
+                "status": "failed_tool_unavailable",
+                "tool": "owasp_zap",
+                "error": "zap-baseline.py not installed on PATH; baseline not fabricated.",
+                "findings": [],
+            }
+        import tempfile
+
+        started = time.perf_counter()
+        with tempfile.TemporaryDirectory(prefix="apate-b1-zap-") as tmpdir:
+            report_file = Path(tmpdir) / "zap.json"
+            proc = subprocess.run(  # noqa: S603  # Strictly bounded ZAP passive baseline flags
+                [zap_bin, "-t", target_url, "-J", str(report_file), "-I"],
+                capture_output=True,
+                text=True,
+                timeout=timeout_seconds,
+                check=False,
+            )
+            duration_ms = round((time.perf_counter() - started) * 1000.0, 2)
+            alerts: list[dict[str, Any]] = []
+            if report_file.exists():
+                data = json.loads(report_file.read_text(encoding="utf-8"))
+                for site in data.get("site") or []:
+                    alerts.extend(site.get("alerts") or [])
+        return {
+            "status": "completed" if proc.returncode in {0, 2} else "failed",
+            "tool": "owasp_zap",
+            "exit_code": proc.returncode,
+            "duration_ms": duration_ms,
+            "findings": alerts,
+        }
+
 
 class ExecutableSingleAgentBaseline:
     """Real single-agent ReAct baseline using identical CapabilityExecutionEngine & budget (B2)."""

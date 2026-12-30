@@ -15,8 +15,15 @@ import {
   INITIAL_RECEIPTS,
   INITIAL_TIMELINE,
   checkBackendHealth,
+  fetchLabReadiness,
+  fetchResearchLedger,
 } from "@/lib/api";
-import type { AgentActivityItem, AssessmentItem } from "@/lib/types";
+import type {
+  AgentActivityItem,
+  AssessmentItem,
+  BenchmarkMetricPoint,
+  CalibrationPoint,
+} from "@/lib/types";
 import { OverviewPanel } from "@/dashboard/OverviewPanel";
 import { AssetExplorer } from "@/dashboard/AssetExplorer";
 import { VulnerabilityExplorer } from "@/dashboard/VulnerabilityExplorer";
@@ -50,9 +57,18 @@ export default function ApateDashboardPage() {
   const [assessments, setAssessments] = useState<AssessmentItem[]>(INITIAL_ASSESSMENTS);
   const [agents, setAgents] = useState<AgentActivityItem[]>(INITIAL_AGENTS);
   const [backendOnline, setBackendOnline] = useState(false);
+  const [labReady, setLabReady] = useState(false);
+  const [liveMetrics, setLiveMetrics] = useState<BenchmarkMetricPoint[]>(BENCHMARK_METRICS);
+  const [liveCalibration, setLiveCalibration] = useState<CalibrationPoint[]>(CALIBRATION_POINTS);
 
   useEffect(() => {
     void checkBackendHealth().then(setBackendOnline);
+    void fetchLabReadiness().then((res) => setLabReady(Boolean(res?.ready_for_live_runs)));
+    void fetchResearchLedger().then((ledger) => {
+      const latest = ledger?.live_experiments?.[ledger.live_experiments.length - 1];
+      if (latest?.metrics) setLiveMetrics(latest.metrics);
+      if (latest?.calibration) setLiveCalibration(latest.calibration);
+    });
   }, []);
 
   const handleCreateAssessment = (item: AssessmentItem) => {
@@ -79,9 +95,14 @@ export default function ApateDashboardPage() {
             </div>
             <div>
               <h1 className="text-base font-bold tracking-wide text-slate-100">
-                APATE <span className="font-mono text-xs text-sky-400">v0.9</span>
+                APATE <span className="font-mono text-xs text-sky-400">v0.9-live-prep</span>
               </h1>
-              <p className="text-xs text-slate-400">Intelligence Behind the Unknown.</p>
+              <p className="text-xs text-slate-400">
+                Intelligence Behind the Unknown · Lab Docker:{" "}
+                <span className={labReady ? "text-emerald-400" : "text-amber-400"}>
+                  {labReady ? "ready" : "offline"}
+                </span>
+              </p>
             </div>
           </div>
 
@@ -127,8 +148,8 @@ export default function ApateDashboardPage() {
               graphEdges={INITIAL_GRAPH_EDGES}
             />
             <BenchmarkAnalyticsD3
-              metrics={BENCHMARK_METRICS}
-              calibration={CALIBRATION_POINTS}
+              metrics={liveMetrics}
+              calibration={liveCalibration}
             />
           </div>
         )}
