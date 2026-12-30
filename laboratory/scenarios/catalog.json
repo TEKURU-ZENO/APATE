@@ -1,0 +1,57 @@
+{
+  "catalog_version": "0.6.0",
+  "isolated_subnet": "172.28.0.0/24",
+  "egress_policy": "deny_all_internal_only",
+  "scenarios": [
+    {
+      "scenario_id": "owasp_juice_shop",
+      "name": "OWASP Juice Shop",
+      "image": "bkimminich/juice-shop:v17.1.1",
+      "host": "juice-shop",
+      "ip": "172.28.0.10",
+      "ports": [3000],
+      "categories": ["broken_access_control", "injection", "security_misconfiguration"],
+      "resource_limits": {"cpus": 1.0, "memory_mb": 512, "pids": 256, "max_duration_seconds": 600}
+    },
+    {
+      "scenario_id": "dvwa",
+      "name": "Damn Vulnerable Web Application (DVWA)",
+      "image": "vulnerables/web-dvwa:latest",
+      "host": "dvwa",
+      "ip": "172.28.0.11",
+      "ports": [80],
+      "categories": ["injection", "authentication_weaknesses", "security_misconfiguration"],
+      "resource_limits": {"cpus": 1.0, "memory_mb": 512, "pids": 256, "max_duration_seconds": 600}
+    },
+    {
+      "scenario_id": "webgoat",
+      "name": "OWASP WebGoat",
+      "image": "webgoat/webgoat:v2023.8",
+      "host": "webgoat",
+      "ip": "172.28.0.12",
+      "ports": [8080],
+      "categories": ["broken_access_control", "insecure_deserialization", "authentication_weaknesses"],
+      "resource_limits": {"cpus": 1.0, "memory_mb": 1024, "pids": 256, "max_duration_seconds": 600}
+    },
+    {
+      "scenario_id": "custom_vulnerable_api",
+      "name": "APATE Custom Vulnerable API Lab",
+      "image": "apate/lab-api:0.6",
+      "host": "apate-lab-api",
+      "ip": "172.28.0.20",
+      "ports": [8080],
+      "categories": ["broken_access_control", "authentication_weaknesses"],
+      "resource_limits": {"cpus": 0.5, "memory_mb": 256, "pids": 128, "max_duration_seconds": 300}
+    },
+    {
+      "scenario_id": "infra_misconfiguration",
+      "name": "APATE Infrastructure Misconfiguration Lab",
+      "image": "redis:7-alpine",
+      "host": "apate-lab-infra",
+      "ip": "172.28.0.30",
+      "ports": [6379],
+      "categories": ["network_service_exposure", "container_configuration_weaknesses"],
+      "resource_limits": {"cpus": 0.5, "memory_mb": 256, "pids": 128, "max_duration_seconds": 300}
+    }
+  ]
+}

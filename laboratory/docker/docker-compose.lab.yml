@@ -1,0 +1,117 @@
+# ==============================================================================
+# APATE — Isolated Controlled Validation Laboratory (Phase 6, ADR-004)
+# All targets run on an `internal: true` zero-egress Docker network with strict
+# CPU, memory, PID, and privilege limits. NEVER expose to public interfaces.
+# ==============================================================================
+
+name: apate-validation-lab
+
+services:
+  juice-shop:
+    image: bkimminich/juice-shop:v17.1.1
+    container_name: apate-lab-juice-shop
+    restart: "no"
+    networks:
+      apate_isolated_lab:
+        ipv4_address: 172.28.0.10
+    deploy:
+      resources:
+        limits:
+          cpus: "1.0"
+          memory: 512M
+          pids: 256
+    security_opt:
+      - no-new-privileges:true
+    labels:
+      apate.lab.scenario: "owasp_juice_shop"
+      apate.lab.isolated: "true"
+
+  dvwa:
+    image: vulnerables/web-dvwa:latest
+    container_name: apate-lab-dvwa
+    restart: "no"
+    networks:
+      apate_isolated_lab:
+        ipv4_address: 172.28.0.11
+    deploy:
+      resources:
+        limits:
+          cpus: "1.0"
+          memory: 512M
+          pids: 256
+    security_opt:
+      - no-new-privileges:true
+    labels:
+      apate.lab.scenario: "dvwa"
+      apate.lab.isolated: "true"
+
+  webgoat:
+    image: webgoat/webgoat:v2023.8
+    container_name: apate-lab-webgoat
+    restart: "no"
+    networks:
+      apate_isolated_lab:
+        ipv4_address: 172.28.0.12
+    deploy:
+      resources:
+        limits:
+          cpus: "1.0"
+          memory: 1024M
+          pids: 256
+    security_opt:
+      - no-new-privileges:true
+    labels:
+      apate.lab.scenario: "webgoat"
+      apate.lab.isolated: "true"
+
+  lab-api-vuln:
+    image: python:3.12-slim
+    container_name: apate-lab-api
+    restart: "no"
+    command:
+      - "python"
+      - "-m"
+      - "http.server"
+      - "8080"
+    networks:
+      apate_isolated_lab:
+        ipv4_address: 172.28.0.20
+    deploy:
+      resources:
+        limits:
+          cpus: "0.5"
+          memory: 256M
+          pids: 128
+    security_opt:
+      - no-new-privileges:true
+    labels:
+      apate.lab.scenario: "custom_vulnerable_api"
+      apate.lab.isolated: "true"
+
+  lab-infra-redis:
+    image: redis:7-alpine
+    container_name: apate-lab-infra-redis
+    restart: "no"
+    command: ["redis-server", "--protected-mode", "no", "--save", ""]
+    networks:
+      apate_isolated_lab:
+        ipv4_address: 172.28.0.30
+    deploy:
+      resources:
+        limits:
+          cpus: "0.5"
+          memory: 256M
+          pids: 128
+    security_opt:
+      - no-new-privileges:true
+    labels:
+      apate.lab.scenario: "infra_misconfiguration"
+      apate.lab.isolated: "true"
+
+networks:
+  apate_isolated_lab:
+    driver: bridge
+    internal: true
+    ipam:
+      config:
+        - subnet: 172.28.0.0/24
