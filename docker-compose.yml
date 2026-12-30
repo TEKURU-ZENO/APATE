@@ -1,0 +1,82 @@
+name: apate
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-apate}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-apate_dev_password}
+      POSTGRES_DB: ${POSTGRES_DB:-apate}
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - apate_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-apate} -d ${POSTGRES_DB:-apate}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    networks:
+      - apate_control_plane
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    command: ["redis-server", "--appendonly", "yes"]
+    ports:
+      - "127.0.0.1:6379:6379"
+    volumes:
+      - apate_redisdata:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    networks:
+      - apate_control_plane
+
+  qdrant:
+    image: qdrant/qdrant:v1.12.5
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:6333:6333"
+    volumes:
+      - apate_qdrantdata:/qdrant/storage
+    networks:
+      - apate_control_plane
+
+  backend:
+    build:
+      context: .
+      dockerfile: infrastructure/docker/Dockerfile.backend
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    environment:
+      APATE_ENV: ${APATE_ENV:-development}
+      APATE_LOG_LEVEL: ${APATE_LOG_LEVEL:-INFO}
+      APATE_LOG_FORMAT: json
+      APATE_DATABASE_URL: postgresql+asyncpg://${POSTGRES_USER:-apate}:${POSTGRES_PASSWORD:-apate_dev_password}@postgres:5432/${POSTGRES_DB:-apate}
+      APATE_REDIS_URL: redis://redis:6379/0
+      APATE_QDRANT_URL: http://qdrant:6333
+      APATE_JWT_SECRET_KEY: ${APATE_JWT_SECRET_KEY:-dev-insecure-local-key-change-before-production-32chars}
+      APATE_ALLOW_EXTERNAL_TARGETS: "false"
+    ports:
+      - "127.0.0.1:8000:8000"
+    security_opt:
+      - no-new-privileges:true
+    networks:
+      - apate_control_plane
+
+volumes:
+  apate_pgdata:
+  apate_redisdata:
+  apate_qdrantdata:
+
+networks:
+  apate_control_plane:
+    driver: bridge
