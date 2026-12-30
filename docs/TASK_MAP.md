@@ -312,36 +312,36 @@ Before expanding into advanced model training and full enterprise scale, prove t
 
 ---
 
-## Phase 8 — Adaptive Intelligence and Model Specialization (`v0.8`)
-- **Category:** AI Research | **Estimated Duration:** 5–7 weeks | **Milestone:** M4 — Intelligent Platform
+## Phase 8 — Adaptive Intelligence and Model Specialization (`v0.8`) ✅
+- **Category:** AI Research | **Estimated Duration:** 5–7 weeks | **Milestone:** M4 — Intelligent Platform *(Phase 8 Completed)*
 - **Objective:** Specialize core ML components, implement 4-tier memory, and optimize bounded investigation strategy.
 
 ### Model Gateway & Specialized ML Tasks
-- [ ] **P8-01** Evaluate candidate foundation model families (Qwen, Llama, Mistral, hosted GPT-class models) on structured output and tool-use reliability.
-- [ ] **P8-02** Establish local model inference integration (`vLLM` / `Ollama`).
-- [ ] **P8-03** Establish hosted cloud model inference integration.
-- [ ] **P8-04** Implement full Unified Model Gateway (capability/cost/latency/privacy routing, usage tracking, retries).
-- [ ] **P8-05** Implement strict structured-output validation and schema repair.
-- [ ] **P8-06** Build curated vulnerability classification dataset (NVD/CVE/CWE/CVEfixes/Big-Vul/OWASP Benchmark).
-- [ ] **P8-07** Train baseline vulnerability classifier (TF-IDF/linear + Scikit-learn).
-- [ ] **P8-08** Fine-tune and evaluate encoder classifiers (`DeBERTa` / `ModernBERT`) for CWE/category/relevance prediction.
-- [ ] **P8-09** Build finding-confidence dataset from laboratory runs.
-- [ ] **P8-10** Train and calibrate finding-confidence estimation model.
-- [ ] **P8-11** Integrate best-performing attack-graph ranker (heuristic baseline vs. validated GNN).
+- [x] **P8-01** Evaluate candidate foundation model families (Qwen, Llama, Mistral, hosted GPT-class models) on structured output and tool-use reliability.
+- [x] **P8-02** Establish local model inference integration (`vLLM` / `Ollama`).
+- [x] **P8-03** Establish hosted cloud model inference integration.
+- [x] **P8-04** Implement full Unified Model Gateway (capability/cost/latency/privacy routing, usage tracking, retries).
+- [x] **P8-05** Implement strict structured-output validation and schema repair.
+- [x] **P8-06** Build curated vulnerability classification dataset (NVD/CVE/CWE/CVEfixes/Big-Vul/OWASP Benchmark).
+- [x] **P8-07** Train baseline vulnerability classifier (TF-IDF/linear + Scikit-learn).
+- [x] **P8-08** Fine-tune and evaluate encoder classifiers (`DeBERTa` / `ModernBERT`) for CWE/category/relevance prediction.
+- [x] **P8-09** Build finding-confidence dataset from laboratory runs.
+- [x] **P8-10** Train and calibrate finding-confidence estimation model.
+- [x] **P8-11** Integrate best-performing attack-graph ranker (heuristic baseline vs. validated GNN).
 
 ### Agent Learning & 4-Tier Memory Tasks
-- [ ] **P8-12** Build agent performance telemetry datasets (efficiency, tool selection, validation yield).
-- [ ] **P8-13** Implement historical performance analytics and strategy recommendations.
-- [ ] **P8-14** Evaluate offline contextual bandits for bounded investigation action selection.
-- [ ] **P8-15** Compare adaptive planning against static planning under identical budgets.
-- [ ] **P8-16** Implement Working Memory (Redis-backed active assessment state).
-- [ ] **P8-17** Implement Episodic Memory (PostgreSQL + Qdrant indexed past investigations/results).
-- [ ] **P8-18** Implement Semantic Memory (verified security concepts, CWE/CVE relationships).
-- [ ] **P8-19** Implement Procedural Memory (validated assessment workflows and tool usage policies).
-- [ ] **P8-20** Implement memory deduplication, confidence scoring, provenance tracking, retrieval evaluation, and write-gating (prevent unverified hypotheses from polluting trusted memory).
+- [x] **P8-12** Build agent performance telemetry datasets (efficiency, tool selection, validation yield).
+- [x] **P8-13** Implement historical performance analytics and strategy recommendations.
+- [x] **P8-14** Evaluate offline contextual bandits for bounded investigation action selection.
+- [x] **P8-15** Compare adaptive planning against static planning under identical budgets.
+- [x] **P8-16** Implement Working Memory (Redis-backed active assessment state).
+- [x] **P8-17** Implement Episodic Memory (PostgreSQL + Qdrant indexed past investigations/results).
+- [x] **P8-18** Implement Semantic Memory (verified security concepts, CWE/CVE relationships).
+- [x] **P8-19** Implement Procedural Memory (validated assessment workflows and tool usage policies).
+- [x] **P8-20** Implement memory deduplication, confidence scoring, provenance tracking, retrieval evaluation, and write-gating (prevent unverified hypotheses from polluting trusted memory).
 
 ### Deliverable (`v0.8`)
-- [ ] Adaptive multi-agent intelligence layer with specialized ML models, hybrid cloud/local routing, and provenance-gated 4-tier memory.
+- [x] Adaptive multi-agent intelligence layer with specialized ML models, hybrid cloud/local routing, and provenance-gated 4-tier memory.
 
 ---
 
