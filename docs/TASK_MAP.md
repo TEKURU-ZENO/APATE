@@ -117,38 +117,38 @@ Before expanding into advanced model training and full enterprise scale, prove t
 
 ---
 
-## Phase 2 — Cognitive Orchestration Engine (`v0.2`)
-- **Category:** Core Intelligence | **Estimated Duration:** 3–4 weeks | **Milestone:** M1 — Functional Prototype
+## Phase 2 — Cognitive Orchestration Engine (`v0.2`) ✅
+- **Category:** Core Intelligence | **Estimated Duration:** 3–4 weeks | **Milestone:** M1 — Functional Prototype *(Phase 2 Completed)*
 - **Objective:** Implement APATE's central multi-agent reasoning architecture.
 
 ### LangGraph Implementation Tasks
-- [ ] **P2-01** Design typed global assessment state (`AssessmentState`).
-- [ ] **P2-02** Define strict task, action, and observation Pydantic schemas.
-- [ ] **P2-03** Implement Master Orchestrator node (decomposition, delegation, conflict resolution, budget enforcement).
-- [ ] **P2-04** Implement Planning Agent node (strategy selection, prioritization, gap detection, replanning).
-- [ ] **P2-05** Implement Critic / Verification Agent node (evidence inspection, hallucination checks, deduplication).
-- [ ] **P2-06** Implement conditional routing edges.
-- [ ] **P2-07** Implement parallel agent execution fan-out/fan-in where safe.
-- [ ] **P2-08** Implement task dependency DAG management.
-- [ ] **P2-09** Implement durable checkpointing (PostgreSQL checkpointer).
-- [ ] **P2-10** Implement retry policies and failure recovery.
-- [ ] **P2-11** Implement per-task and per-assessment timeout management.
-- [ ] **P2-12** Implement execution budgets (steps, tokens, wall-clock time, tool calls).
-- [ ] **P2-13** Implement human-in-the-loop approval interrupts (Assisted & Supervised modes).
-- [ ] **P2-14** Implement deterministic agent completion criteria.
+- [x] **P2-01** Design typed global assessment state (`AssessmentState`).
+- [x] **P2-02** Define strict task, action, and observation Pydantic schemas.
+- [x] **P2-03** Implement Master Orchestrator node (decomposition, delegation, conflict resolution, budget enforcement).
+- [x] **P2-04** Implement Planning Agent node (strategy selection, prioritization, gap detection, replanning).
+- [x] **P2-05** Implement Critic / Verification Agent node (evidence inspection, hallucination checks, deduplication).
+- [x] **P2-06** Implement conditional routing edges.
+- [x] **P2-07** Implement parallel agent execution fan-out/fan-in where safe.
+- [x] **P2-08** Implement task dependency DAG management.
+- [x] **P2-09** Implement durable checkpointing (PostgreSQL checkpointer).
+- [x] **P2-10** Implement retry policies and failure recovery.
+- [x] **P2-11** Implement per-task and per-assessment timeout management.
+- [x] **P2-12** Implement execution budgets (steps, tokens, wall-clock time, tool calls).
+- [x] **P2-13** Implement human-in-the-loop approval interrupts (Assisted & Supervised modes).
+- [x] **P2-14** Implement deterministic agent completion criteria.
 
 ### Shared State & Communication Tasks
-- [ ] **P2-15** Implement typed shared state fields (Assessment ID, target scope, authorization record, objectives, asset inventory, current agent, active/completed tasks, observations, hypotheses, verified findings, evidence references, execution status, agent confidence, approval state).
-- [ ] **P2-16** Define structured agent-to-agent message contracts.
-- [ ] **P2-17** Implement structured observation publishing on internal event bus.
-- [ ] **P2-18** Implement bounded task delegation contracts.
-- [ ] **P2-19** Implement duplicate-task detection and suppression.
-- [ ] **P2-20** Implement structured disagreement handling (Agent vs. Critic resolution loop).
-- [ ] **P2-21** Implement full agent provenance tracking (agent ID, model ID, prompt version, input/output hashes).
-- [ ] **P2-22** Implement Model-Agnostic Unified Model Gateway stub (cloud + local inference routing interface).
+- [x] **P2-15** Implement typed shared state fields (Assessment ID, target scope, authorization record, objectives, asset inventory, current agent, active/completed tasks, observations, hypotheses, verified findings, evidence references, execution status, agent confidence, approval state).
+- [x] **P2-16** Define structured agent-to-agent message contracts.
+- [x] **P2-17** Implement structured observation publishing on internal event bus.
+- [x] **P2-18** Implement bounded task delegation contracts.
+- [x] **P2-19** Implement duplicate-task detection and suppression.
+- [x] **P2-20** Implement structured disagreement handling (Agent vs. Critic resolution loop).
+- [x] **P2-21** Implement full agent provenance tracking (agent ID, model ID, prompt version, input/output hashes).
+- [x] **P2-22** Implement Model-Agnostic Unified Model Gateway stub (cloud + local inference routing interface).
 
 ### Deliverable (`v0.2`)
-- [ ] Working LangGraph orchestration system where multiple mock/stubbed agents collaborate, exchange observations, respect budgets/interrupts, and produce structured results.
+- [x] Working LangGraph orchestration system where multiple mock/stubbed agents collaborate, exchange observations, respect budgets/interrupts, and produce structured results.
 
 ---
 

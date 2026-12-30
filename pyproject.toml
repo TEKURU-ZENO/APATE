@@ -19,6 +19,7 @@ dependencies = [
     "redis>=5.2.0,<6.0.0",
     "PyJWT>=2.10.0,<3.0.0",
     "httpx>=0.28.0,<1.0.0",
+    "langgraph>=0.2.50,<2.0.0",
 ]
 
 [project.optional-dependencies]
@@ -58,7 +59,7 @@ plugins = ["pydantic.mypy"]
 exclude = ["alembic/"]
 
 [[tool.mypy.overrides]]
-module = ["redis.*", "asyncpg.*"]
+module = ["redis.*", "asyncpg.*", "langgraph.*"]
 ignore_missing_imports = true
 
 [tool.pytest.ini_options]
