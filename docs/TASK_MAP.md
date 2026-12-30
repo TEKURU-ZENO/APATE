@@ -183,36 +183,36 @@ Before expanding into advanced model training and full enterprise scale, prove t
 
 ---
 
-## Phase 4 — Vulnerability Intelligence and Research Engine (`v0.4`)
-- **Category:** Security Intelligence | **Estimated Duration:** 4 weeks | **Milestone:** M2 — Security Intelligence
+## Phase 4 — Vulnerability Intelligence and Research Engine (`v0.4`) ✅
+- **Category:** Security Intelligence | **Estimated Duration:** 4 weeks | **Milestone:** M2 — Security Intelligence *(Phase 4 Completed)*
 - **Objective:** Understand what vulnerabilities exist and determine whether they apply to observed assets.
 
 ### Data Integration Tasks
-- [ ] **P4-01** Integrate NVD API ingestion and local caching.
-- [ ] **P4-02** Integrate CVE record parsing and indexing.
-- [ ] **P4-03** Integrate CWE taxonomy hierarchy.
-- [ ] **P4-04** Integrate CVSS v3.1 / v4.0 metadata parsing.
-- [ ] **P4-05** Integrate OSV (Open Source Vulnerabilities) database.
-- [ ] **P4-06** Build security advisory ingestion pipeline (plus Syft/Trivy/Semgrep/Nuclei/ZAP capability adapters as needed).
-- [ ] **P4-07** Build vulnerability metadata normalization pipeline.
-- [ ] **P4-08** Build duplicate vulnerability resolution across feeds.
-- [ ] **P4-09** Build incremental vulnerability feed update tracking.
+- [x] **P4-01** Integrate NVD API ingestion and local caching.
+- [x] **P4-02** Integrate CVE record parsing and indexing.
+- [x] **P4-03** Integrate CWE taxonomy hierarchy.
+- [x] **P4-04** Integrate CVSS v3.1 / v4.0 metadata parsing.
+- [x] **P4-05** Integrate OSV (Open Source Vulnerabilities) database.
+- [x] **P4-06** Build security advisory ingestion pipeline (plus Syft/Trivy/Semgrep/Nuclei/ZAP capability adapters as needed).
+- [x] **P4-07** Build vulnerability metadata normalization pipeline.
+- [x] **P4-08** Build duplicate vulnerability resolution across feeds.
+- [x] **P4-09** Build incremental vulnerability feed update tracking.
 
 ### Research Engine & Classification Tasks
-- [ ] **P4-10** Implement Vulnerability Research Agent.
-- [ ] **P4-11** Implement Application Analysis Agent.
-- [ ] **P4-12** Implement Infrastructure Analysis Agent.
-- [ ] **P4-13** Implement vulnerability-to-asset correlation (CPE/PURL + semantic retrieval via Qdrant).
-- [ ] **P4-14** Implement software version evidence analysis.
-- [ ] **P4-15** Implement configuration weakness analysis.
-- [ ] **P4-16** Implement affected-version range verification.
-- [ ] **P4-17** Implement contextual applicability reasoning (including contradictory evidence).
-- [ ] **P4-18** Implement evidence requirement specification per hypothesis.
-- [ ] **P4-19** Implement rule-based + LLM-assisted false-positive classification.
-- [ ] **P4-20** Support core weakness taxonomy: Injection, Broken Access Control, Authentication Weaknesses, Security Misconfiguration, Insecure Deserialization, Cryptographic Weaknesses, Dependency Vulnerabilities, Container Configuration Weaknesses, Network Service Exposure.
+- [x] **P4-10** Implement Vulnerability Research Agent.
+- [x] **P4-11** Implement Application Analysis Agent.
+- [x] **P4-12** Implement Infrastructure Analysis Agent.
+- [x] **P4-13** Implement vulnerability-to-asset correlation (CPE/PURL + semantic retrieval via Qdrant).
+- [x] **P4-14** Implement software version evidence analysis.
+- [x] **P4-15** Implement configuration weakness analysis.
+- [x] **P4-16** Implement affected-version range verification.
+- [x] **P4-17** Implement contextual applicability reasoning (including contradictory evidence).
+- [x] **P4-18** Implement evidence requirement specification per hypothesis.
+- [x] **P4-19** Implement rule-based + LLM-assisted false-positive classification.
+- [x] **P4-20** Support core weakness taxonomy: Injection, Broken Access Control, Authentication Weaknesses, Security Misconfiguration, Insecure Deserialization, Cryptographic Weaknesses, Dependency Vulnerabilities, Container Configuration Weaknesses, Network Service Exposure.
 
 ### Deliverable (`v0.4`)
-- [ ] Vulnerability intelligence engine that explains *why* a candidate weakness applies (or does not apply) to an observed asset, explicitly citing supporting and contradictory evidence.
+- [x] Vulnerability intelligence engine that explains *why* a candidate weakness applies (or does not apply) to an observed asset, explicitly citing supporting and contradictory evidence.
 
 ---
 
