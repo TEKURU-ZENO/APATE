@@ -52,6 +52,14 @@ def build_apate_gt_v2_dataset() -> APATEGroundTruthDatasetV2:
     instances: list[GroundTruthInstanceV2] = []
     seq = 1
 
+    app_version_by_host = {
+        "juice-shop.apate.lab": "bkimminich/juice-shop:v17.1.1",
+        "dvwa.apate.lab": "vulnerables/web-dvwa:1.9",
+        "webgoat.apate.lab": "webgoat/webgoat:v2023.8",
+        "api.apate.lab": "apate-custom-api:1.0 (python:3.12.8-slim)",
+        "redis.apate.lab": "redis:7.2.6-alpine",
+    }
+
     def add_instance(
         *,
         scenario_id: str,
@@ -75,6 +83,7 @@ def build_apate_gt_v2_dataset() -> APATEGroundTruthDatasetV2:
                 scenario_id=scenario_id,
                 asset_id=asset_id,
                 canonical_host=canonical_host,
+                vulnerable_app_version=app_version_by_host.get(canonical_host, ""),
                 cwe_id=cwe_id,
                 reference_ids=reference_ids,
                 validation_level=validation_level,
@@ -345,6 +354,14 @@ def write_dataset_and_manifest() -> dict[str, Any]:
         "partition_counts": dict(part_counts),
         "validation_level_counts": dict(level_counts),
         "review_status_counts": dict(review_counts),
+        "author_reviewed_count": sum(1 for i in dataset.instances if i.author_reviewed),
+        "independently_reviewed_count": sum(
+            1 for i in dataset.instances if i.independently_reviewed
+        ),
+        "behaviorally_verified_count": sum(
+            1 for i in dataset.instances if i.behaviorally_verified
+        ),
+        "verified_evaluation_eligible_count": len(dataset.verified_evaluation_instances()),
         "leakage_issues": dataset.validate_partition_integrity(),
         "scientific_status": (
             "Candidate dataset frozen structurally with zero cross-split leakage. "

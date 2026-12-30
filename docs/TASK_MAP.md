@@ -512,9 +512,18 @@ Before expanding into advanced model training and full enterprise scale, prove t
 - [ ] **P13-39** Rebuild research paper strictly from verified live experiment artifacts.
 - [ ] **P13-40** Release `v0.9.0-live-candidate` → `v1.0.0-research-validated`.
 
+### 13.7 — Live Runtime Integration & Benchmark Qualification (Second Audit Remediation)
+- [x] **P13.7-A** Fix `DockerRuntimeController` to inspect immutable registry `RepoDigests` (not local config ID), verify expected digests, `Health.Status == "healthy"`, expected IP, and `Internal=true` (fail closed).
+- [x] **P13.7-B** Fix `verify_live_lab.py` egress verification (`EgressProbeStatus` distinguishing `probe_tool_missing` from `egress_blocked`), add egress self-test, fix `scenario.host`, and implement real HTTP/protocol smoke checks + DNS checks for all 5 services.
+- [x] **P13.7-C** Wire real `OrchestratorFeatureFlags` (`use_shared_memory`, `use_independent_critic`, `use_adaptive_planner`, `include_validation_stage`) + runtime execution telemetry & negative tests proving disabled ablation components never execute.
+- [x] **P13.7-D** Implement genuine `IterativeSingleAgentLLMBaseline` (`B2`) over identical model gateway, tools, signed scope, and budget; cover ALL allowed targets in `B1` with aggregate receipts.
+- [x] **P13.7-E** Wire real `ControlledValidationEngine` + `ValidationAgent` into `B5` and fail closed if `validation_executed` is `False`; propagate HMAC-signed scope tokens across all live agents.
+- [x] **P13.7-F** Implement two-level hierarchical bootstrap 95% CIs (`scenario -> instance`), instance-ID-aligned paired deltas, and 3-tier `APATE-GT-v2` review schema (`author_reviewed`, `independently_reviewed`, `behaviorally_verified`).
+- [x] **P13.7-G** Fix CI Trivy step (Aqua signed APT repo instead of invalid `0.28.0` tag) and patch frontend `postcss` override (`npm audit: 0 vulnerabilities`).
+
 ---
 
-## Phases 14–20 — Post-Remediation Research Modules & Platform Scale-Out (Foundations Implemented)
+## Phases 14–20 — Post-Remediation Engineering Foundations *(Empirical Validation Deferred Until Post-Phase-13)*
 
 - [x] **K8s & Scale-Out Infra (Plan §5.3/§5.5):** Added zero-egress Kubernetes `NetworkPolicy` + restricted non-root Deployment (`infrastructure/k8s/apate-platform.yaml`) and `scale` profile (`neo4j`, `minio`) in `docker-compose.yml`.
 - [x] **Internal Self-Security Red-Team Suite (`P11-12`):** Automated adversarial self-audit (`tests/security/test_apate_self_pentest.py`) covering JWT `alg=none`, scope-token tampering, cloud metadata hostname SSRF (caught and fixed `metadata.google.internal`), XXE, path traversal, prompt injection, and report XSS.

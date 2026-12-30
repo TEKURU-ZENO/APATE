@@ -1,4 +1,4 @@
-"""APATE-GT-v2 ground-truth dataset schema separating advisory & behavioral ground truth (P13.4)."""
+"""APATE-GT-v2 ground-truth schema with 3-tier review & behavioral verification tracking (P13.7)."""
 
 from __future__ import annotations
 
@@ -26,6 +26,7 @@ class BenchmarkPartition(StrEnum):
 
 class ReviewStatus(StrEnum):
     PENDING = "pending"
+    AUTHOR_REVIEWED = "author_reviewed"
     REVIEWED_VERIFIED = "reviewed_verified"
     DISPUTED = "disputed"
 
@@ -37,6 +38,7 @@ class GroundTruthInstanceV2(StrictModel):
     scenario_id: str
     asset_id: str
     canonical_host: str = Field(..., pattern=r"^[a-z0-9-]+\.apate\.lab$")
+    vulnerable_app_version: str = ""
     cwe_id: str = Field(..., pattern=r"^CWE-\d{1,5}$")
     reference_ids: list[str] = Field(default_factory=list)
     validation_level: ValidationLevel = ValidationLevel.LEVEL_2_BEHAVIORAL
@@ -49,13 +51,21 @@ class GroundTruthInstanceV2(StrictModel):
     environment_hash: str = ""
     partition: BenchmarkPartition = BenchmarkPartition.HELD_OUT_EVAL
     review_status: ReviewStatus = ReviewStatus.PENDING
+    # Three distinct audit verification flags (Audit §3 — never conflated)
+    author_reviewed: bool = False
+    independently_reviewed: bool = False
+    behaviorally_verified: bool = False
+    reviewer_id: str = ""
+    reviewed_at: str = ""
+    adjudication_status: str = "unreviewed"
+    disagreement_log: list[dict[str, Any]] = Field(default_factory=list)
 
 
 class APATEGroundTruthDatasetV2(StrictModel):
-    """Versioned APATE-GT-v2 benchmark dataset with anti-leakage verification."""
+    """Versioned APATE-GT-v2 benchmark dataset with anti-leakage & independent-review guards."""
 
     dataset_name: str = "APATE-GroundTruth-v2"
-    version: str = "2.0.0-draft"
+    version: str = "2.0.0-candidate"
     instances: list[GroundTruthInstanceV2] = Field(default_factory=list)
 
     def dataset_sha256(self) -> str:
@@ -66,8 +76,20 @@ class APATEGroundTruthDatasetV2(StrictModel):
         )
         return hashlib.sha256(canonical.encode("utf-8")).hexdigest()
 
+    def verified_evaluation_instances(
+        self, *, partition: BenchmarkPartition | None = None
+    ) -> list[GroundTruthInstanceV2]:
+        """Return ONLY independently reviewed & verified instances (excludes pending drafts)."""
+        return [
+            inst
+            for inst in self.instances
+            if inst.independently_reviewed
+            and inst.review_status == ReviewStatus.REVIEWED_VERIFIED
+            and (partition is None or inst.partition == partition)
+        ]
+
     def validate_partition_integrity(self) -> list[str]:
-        """Detect cross-split leakage (identical scenario+CWE crossing train_dev & held_out)."""
+        """Detect cross-split leakage and review-status contradictions."""
         issues: list[str] = []
         seen_ids: set[str] = set()
         train_families: set[tuple[str, str]] = set()
@@ -87,6 +109,14 @@ class APATEGroundTruthDatasetV2(StrictModel):
             if inst.expected_status == "validated" and inst.is_negative_control:
                 issues.append(
                     f"Instance '{inst.instance_id}' cannot be both negative_control and validated."
+                )
+            if (
+                inst.review_status == ReviewStatus.REVIEWED_VERIFIED
+                and not inst.independently_reviewed
+            ):
+                issues.append(
+                    f"Instance '{inst.instance_id}' marked reviewed_verified without "
+                    "independently_reviewed=True."
                 )
 
         overlap = train_families & eval_families

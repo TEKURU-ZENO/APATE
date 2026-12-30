@@ -72,8 +72,16 @@ class TaskDAG:
 class PlanningAgent:
     """Selects investigation strategy, builds task DAGs, deduplicates, and replans (P2-04)."""
 
-    def __init__(self, gateway: UnifiedModelGateway) -> None:
+    def __init__(
+        self,
+        gateway: UnifiedModelGateway,
+        *,
+        include_validation_stage: bool = False,
+        use_adaptive_planner: bool = True,
+    ) -> None:
         self._gateway = gateway
+        self._include_validation_stage = include_validation_stage
+        self._use_adaptive_planner = use_adaptive_planner
 
     async def plan(self, state: AssessmentStateModel) -> AssessmentStateModel:
         """Generate or refine bounded investigation tasks for the current assessment state."""
@@ -153,7 +161,22 @@ class PlanningAgent:
                 candidate_tasks.extend(
                     [recon_task, enum_task, research_task, app_task, infra_task]
                 )
-        elif state.replan_requested:
+                if self._include_validation_stage:
+                    val_task = AgentTask(
+                        agent_role=AgentRole.VALIDATION,
+                        objective=f"Run controlled non-destructive validation on {target}",
+                        target=target,
+                        depends_on=[
+                            research_task.task_id,
+                            app_task.task_id,
+                            infra_task.task_id,
+                        ],
+                        priority=65 - idx,
+                        requires_approval=requires_approval,
+                        completion_criteria=["validation_receipts_recorded"],
+                    )
+                    candidate_tasks.append(val_task)
+        elif state.replan_requested and self._use_adaptive_planner:
             # Replan targeted evidence-gathering tasks for unresolved disagreements
             unresolved = [d for d in state.disagreements if d.resolution == "reinvestigate"]
             for disagreement in unresolved:

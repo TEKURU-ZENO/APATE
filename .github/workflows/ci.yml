@@ -43,13 +43,15 @@ jobs:
       - name: Run unit, integration & security chaos test suite
         run: pytest --cov=backend --cov-report=term-missing
 
-      - name: Trivy filesystem misconfiguration & dependency scan
-        uses: aquasecurity/trivy-action@0.28.0
-        with:
-          scan-type: "fs"
-          scan-ref: "."
-          severity: "CRITICAL,HIGH"
-          exit-code: "0"
+      - name: Install & run Trivy filesystem security scan (Aqua signed APT repo)
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq wget apt-transport-https gnupg
+          wget -qO - https://aquasecurity.github.io/trivy-repo/deb/public.key | gpg --dearmor | sudo tee /usr/share/keyrings/trivy.gpg > /dev/null
+          echo "deb [signed-by=/usr/share/keyrings/trivy.gpg] https://aquasecurity.github.io/trivy-repo/deb generic main" | sudo tee /etc/apt/sources.list.d/trivy.list
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq trivy
+          trivy fs --scanners vuln,misconfig --severity CRITICAL,HIGH --exit-code 0 .
 
   frontend-quality:
     name: Next.js Typecheck & Production Build

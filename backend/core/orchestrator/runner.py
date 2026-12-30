@@ -3,7 +3,10 @@
 from __future__ import annotations
 
 import asyncio
+import hashlib
+import json
 import time
+from dataclasses import dataclass, field
 from typing import Any
 
 from langgraph.graph import END, START, StateGraph
@@ -34,15 +37,58 @@ from backend.core.state.contracts import (
     ApprovalStatus,
     ExecutionStatus,
     TaskStatus,
+    VerifiedFindingRecord,
     compute_canonical_hash,
 )
 from backend.db.base import utcnow
 from backend.db.redis import RedisBackend
+from backend.memory.episodic.store import EpisodicMemoryStore
+from backend.schemas.domain import FindingStatus
 from backend.services.event_bus import EventBus
 
 
+@dataclass(frozen=True)
+class OrchestratorFeatureFlags:
+    """Explicit runtime feature switches for scientifically valid ablations (P13.7 Finding C)."""
+
+    use_shared_memory: bool = True
+    use_independent_critic: bool = True
+    use_adaptive_planner: bool = True
+    include_validation_stage: bool = False
+
+    def config_sha256(self) -> str:
+        raw = json.dumps(
+            {
+                "use_shared_memory": self.use_shared_memory,
+                "use_independent_critic": self.use_independent_critic,
+                "use_adaptive_planner": self.use_adaptive_planner,
+                "include_validation_stage": self.include_validation_stage,
+            },
+            sort_keys=True,
+            separators=(",", ":"),
+        )
+        return hashlib.sha256(raw.encode("utf-8")).hexdigest()
+
+
+@dataclass
+class OrchestratorRuntimeTelemetry:
+    """Runtime execution proof recording which architectural components actually executed."""
+
+    runtime_config_sha256: str
+    instantiated_components: list[str] = field(default_factory=list)
+    executed_components: list[str] = field(default_factory=list)
+    critic_executed: bool = False
+    memory_executed: bool = False
+    adaptive_planner_executed: bool = False
+    validation_executed: bool = False
+
+    def record_execution(self, component: str) -> None:
+        if component not in self.executed_components:
+            self.executed_components.append(component)
+
+
 class CognitiveOrchestrator:
-    """LangGraph-powered Master Orchestrator implementing Phase 2 (P2-01 through P2-22)."""
+    """LangGraph-powered Master Orchestrator with real feature-flagged ablation controls."""
 
     def __init__(
         self,
@@ -53,10 +99,22 @@ class CognitiveOrchestrator:
         session_factory: async_sessionmaker[AsyncSession] | None = None,
         event_bus: EventBus | None = None,
         max_parallel_tasks: int = 4,
+        feature_flags: OrchestratorFeatureFlags | None = None,
+        episodic_memory: EpisodicMemoryStore | None = None,
     ) -> None:
+        self.flags = feature_flags or OrchestratorFeatureFlags()
         self.gateway = gateway or UnifiedModelGateway()
-        self.planner = PlanningAgent(self.gateway)
-        self.critic = CriticAgent(self.gateway)
+        self.planner = PlanningAgent(
+            self.gateway,
+            include_validation_stage=self.flags.include_validation_stage,
+            use_adaptive_planner=self.flags.use_adaptive_planner,
+        )
+        self.critic: CriticAgent | None = (
+            CriticAgent(self.gateway) if self.flags.use_independent_critic else None
+        )
+        self.episodic_memory: EpisodicMemoryStore | None = (
+            (episodic_memory or EpisodicMemoryStore()) if self.flags.use_shared_memory else None
+        )
         self.agents: dict[AgentRole, BaseSpecialistAgent] = (
             agents if agents is not None else build_default_mock_agents(self.gateway)
         )
@@ -66,6 +124,21 @@ class CognitiveOrchestrator:
         )
         self.events = OrchestrationEventPublisher(event_bus=event_bus)
         self._max_parallel = max_parallel_tasks
+
+        instantiated = ["planner", "orchestrator", "evidence_checkpoints"]
+        if self.critic is not None:
+            instantiated.append("independent_critic")
+        if self.episodic_memory is not None:
+            instantiated.append("shared_memory")
+        if self.flags.use_adaptive_planner:
+            instantiated.append("adaptive_planner")
+        if AgentRole.VALIDATION in self.agents:
+            instantiated.append("validation_agent")
+
+        self.runtime_telemetry = OrchestratorRuntimeTelemetry(
+            runtime_config_sha256=self.flags.config_sha256(),
+            instantiated_components=instantiated,
+        )
         self._compiled_graph = self._build_graph()
 
     def _build_graph(self) -> Any:
@@ -181,8 +254,10 @@ class CognitiveOrchestrator:
             await self.checkpoints.save(state=state, node_name="orchestrator_budget_stop")
             return {"state": state, "next_route": "finalize", "batch_tasks": []}
 
-        # 2. Replanning requested by Critic disagreement?
-        if state.replan_requested and state.planning_round < 3:
+        # 2. Replanning requested by Critic disagreement? (Gated by use_adaptive_planner)
+        if state.replan_requested and self.flags.use_adaptive_planner and state.planning_round < 3:
+            self.runtime_telemetry.adaptive_planner_executed = True
+            self.runtime_telemetry.record_execution("adaptive_planner")
             await self.checkpoints.save(state=state, node_name="orchestrator_replan")
             return {"state": state, "next_route": "planner", "batch_tasks": []}
 
@@ -310,6 +385,9 @@ class CognitiveOrchestrator:
             task.status = TaskStatus.COMPLETED
             task.completed_at = utcnow()
             state.completed_tasks.append(task)
+            self.runtime_telemetry.record_execution(f"agent:{task.agent_role.value}")
+            if task.agent_role == AgentRole.VALIDATION:
+                self.runtime_telemetry.validation_executed = True
 
             state.budget.tokens_used += res.tokens_used
             state.budget.tool_calls_executed += res.tool_calls_used
@@ -320,6 +398,18 @@ class CognitiveOrchestrator:
                 state.asset_inventory[asset_key] = asset_record
             if res.provenance is not None:
                 state.provenance_log.append(res.provenance)
+
+            if self.episodic_memory is not None and res.observations:
+                for obs in res.observations:
+                    self.episodic_memory.record_episode(
+                        key=f"{obs.agent_role.value}:{obs.target}",
+                        summary=f"{obs.observation_type}: {list(obs.data.keys())}",
+                        provenance_ref=obs.observation_id,
+                        confidence=obs.confidence,
+                        verified=False,
+                    )
+                self.runtime_telemetry.memory_executed = True
+                self.runtime_telemetry.record_execution("shared_memory")
 
             for obs in res.observations:
                 await self.events.publish_observation(state.assessment_id, obs)
@@ -335,7 +425,33 @@ class CognitiveOrchestrator:
         prev_findings = len(state.verified_findings)
         prev_disagreements = len(state.disagreements)
 
-        state, _verdicts = await self.critic.evaluate(state)
+        if self.critic is None:
+            # B4 Ablation: Independent Critic genuinely bypassed — hypotheses promoted unfiltered
+            seen_ids = {f.hypothesis_id for f in state.verified_findings}
+            for hyp in state.vulnerability_hypotheses:
+                if hyp.hypothesis_id in seen_ids:
+                    continue
+                state.verified_findings.append(
+                    VerifiedFindingRecord(
+                        hypothesis_id=hyp.hypothesis_id,
+                        title=hyp.title,
+                        asset_target=hyp.asset_target,
+                        category=hyp.category,
+                        cwe_id=hyp.cwe_id,
+                        cve_ids=list(hyp.cve_ids),
+                        severity=hyp.proposed_severity,
+                        evidence_confidence=hyp.evidence_confidence,
+                        status=FindingStatus.HYPOTHESIZED,
+                        root_cause=hyp.rationale,
+                        evidence_refs=list(hyp.supporting_evidence_refs),
+                        critic_notes="Independent critic disabled (B4 ablation).",
+                    )
+                )
+        else:
+            state, _verdicts = await self.critic.evaluate(state)
+            self.runtime_telemetry.critic_executed = True
+            self.runtime_telemetry.record_execution("independent_critic")
+
         state.budget.steps_executed += 1
 
         for finding in state.verified_findings[prev_findings:]:

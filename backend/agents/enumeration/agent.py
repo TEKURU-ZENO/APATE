@@ -32,10 +32,12 @@ class EnumerationAgent:
         execution_engine: CapabilityExecutionEngine,
         gateway: UnifiedModelGateway,
         inventory: SharedAssetInventory | None = None,
+        scope_token: str | None = None,
     ) -> None:
         self._engine = execution_engine
         self._gateway = gateway
         self._inventory = inventory or SharedAssetInventory()
+        self._scope_token = scope_token
 
     async def execute(
         self, task: AgentTask, state: AssessmentStateModel
@@ -61,6 +63,7 @@ class EnumerationAgent:
                 scope=state.target_scope,
                 auth_record=state.authorization_record,
                 mode=state.operating_mode,
+                scope_token=self._scope_token,
             )
             tool_calls += 1
             if http_res.success:
@@ -98,6 +101,7 @@ class EnumerationAgent:
                 scope=state.target_scope,
                 auth_record=state.authorization_record,
                 mode=state.operating_mode,
+                scope_token=self._scope_token,
             )
             tool_calls += 1
             if fp_res.success:
