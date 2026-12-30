@@ -395,35 +395,35 @@ Before expanding into advanced model training and full enterprise scale, prove t
 
 ---
 
-## Phase 11 — Security Hardening and Production Engineering
-- **Category:** Production Readiness | **Estimated Duration:** 3–4 weeks | **Milestone:** M5 — Research Release
+## Phase 11 — Security Hardening and Production Engineering ✅
+- **Category:** Production Readiness | **Estimated Duration:** 3–4 weeks | **Milestone:** M5 — Research Release *(Phase 11 Completed)*
 - **Objective:** Harden APATE so the platform itself cannot be abused, hijacked via prompt injection, or leak outside authorized scope.
 
 ### Security Controls Tasks
-- [ ] **P11-01** Enforce strict multi-layer target allowlisting (DNS resolution + IP/CIDR verification at execution boundary).
-- [ ] **P11-02** Harden authorization record validation (signed scope tokens / expiration checks).
-- [ ] **P11-03** Implement scope inheritance checks for all delegated subtasks and redirects.
-- [ ] **P11-04** Enforce container network egress restrictions (default-deny firewall / Docker internal networks).
-- [ ] **P11-05** Isolate tool execution workers in ephemeral, non-root, least-privilege containers with strict resource limits.
-- [ ] **P11-06** Implement secret isolation (no tool container or LLM prompt receives platform secrets).
-- [ ] **P11-07** Harden human approval gates, execution cancellation, and global emergency kill-switch.
-- [ ] **P11-08** Verify tamper-evident audit logging and artifact integrity verification end-to-end.
-- [ ] **P11-09** Implement prompt-injection defenses (delimiter isolation, untrusted-data tagging, schema enforcement, indirect injection tests on hostile target responses).
-- [ ] **P11-10** Implement strict tool-output sanitization and malicious document/response handling.
-- [ ] **P11-11** Automate dependency & container vulnerability scanning in CI (Trivy, pip-audit, npm audit).
-- [ ] **P11-12** Conduct internal penetration test and red-team review of APATE itself.
+- [x] **P11-01** Enforce strict multi-layer target allowlisting (DNS resolution + IP/CIDR verification at execution boundary).
+- [x] **P11-02** Harden authorization record validation (signed scope tokens / expiration checks).
+- [x] **P11-03** Implement scope inheritance checks for all delegated subtasks and redirects.
+- [x] **P11-04** Enforce container network egress restrictions (default-deny firewall / Docker internal networks).
+- [x] **P11-05** Isolate tool execution workers in ephemeral, non-root, least-privilege containers with strict resource limits.
+- [x] **P11-06** Implement secret isolation (no tool container or LLM prompt receives platform secrets).
+- [x] **P11-07** Harden human approval gates, execution cancellation, and global emergency kill-switch.
+- [x] **P11-08** Verify tamper-evident audit logging and artifact integrity verification end-to-end.
+- [x] **P11-09** Implement prompt-injection defenses (delimiter isolation, untrusted-data tagging, schema enforcement, indirect injection tests on hostile target responses).
+- [x] **P11-10** Implement strict tool-output sanitization and malicious document/response handling.
+- [x] **P11-11** Automate dependency & container vulnerability scanning in CI (Trivy, pip-audit, npm audit).
+- [x] **P11-12** Conduct internal penetration test and red-team review of APATE itself.
 
 ### Reliability & Chaos Testing Tasks
-- [ ] **P11-13** Test agent failures, infinite-loop guards, and malformed LLM outputs.
-- [ ] **P11-14** Test interrupted assessments and checkpoint resume recovery.
-- [ ] **P11-15** Test database/Redis disconnection and recovery.
-- [ ] **P11-16** Test concurrent assessments and resource exhaustion isolation.
-- [ ] **P11-17** Test tool timeouts and orphaned container cleanup.
-- [ ] **P11-18** Run automated negative security tests verifying unauthorized target attempts are deterministically blocked.
-- [ ] **P11-19** Configure Prometheus metrics, Grafana dashboards, and OpenTelemetry distributed tracing.
+- [x] **P11-13** Test agent failures, infinite-loop guards, and malformed LLM outputs.
+- [x] **P11-14** Test interrupted assessments and checkpoint resume recovery.
+- [x] **P11-15** Test database/Redis disconnection and recovery.
+- [x] **P11-16** Test concurrent assessments and resource exhaustion isolation.
+- [x] **P11-17** Test tool timeouts and orphaned container cleanup.
+- [x] **P11-18** Run automated negative security tests verifying unauthorized target attempts are deterministically blocked.
+- [x] **P11-19** Configure Prometheus metrics, Grafana dashboards, and OpenTelemetry distributed tracing.
 
 ### Deliverable
-- [ ] Hardened, observable, resilient APATE platform ready for rigorous benchmark evaluation.
+- [x] Hardened, observable, resilient APATE platform ready for rigorous benchmark evaluation.
 
 ---
 

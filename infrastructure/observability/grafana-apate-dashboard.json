@@ -1,0 +1,20 @@
+{
+  "title": "APATE Operations & Safety Telemetry",
+  "uid": "apate-ops-v1",
+  "schemaVersion": 39,
+  "version": 1,
+  "panels": [
+    {
+      "id": 1,
+      "type": "stat",
+      "title": "Platform Up Status",
+      "targets": [{"expr": "apate_up"}]
+    },
+    {
+      "id": 2,
+      "type": "stat",
+      "title": "Emergency Kill-Switch Activations",
+      "targets": [{"expr": "apate_emergency_kill_switch_total"}]
+    }
+  ]
+}
