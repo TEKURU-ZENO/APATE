@@ -1,0 +1,459 @@
+# APATE Master Task Map & Roadmap
+
+> **APATE — Autonomous Penetration Assessment, Testing & Evaluation**  
+> *Intelligence Behind the Unknown.*
+
+This document maps every task across all **13 implementation phases (Phase 0–Phase 12)**, **5 major milestones (M1–M5)**, **10 release versions (`v0.1`–`v1.0`)**, and the **MVP vertical slice**.
+
+---
+
+## Git Milestone & Commit Policy
+
+- Commit after each completed **phase** or **milestone** using Conventional Commits:
+  - Phase commits: `<type>(phase-<N>): <summary>` (e.g., `docs(phase-0): complete research foundation and project specification`)
+  - Release tags: `v0.1` through `v1.0` once each release exit gate passes.
+- Modules in the target monorepo are scaffolded **just-in-time** when their phase begins (avoid creating empty placeholder packages ahead of schedule).
+
+---
+
+## Milestones & Release Schedule Overview
+
+| Milestone | Months | Included Phases | Release Tags | Key Outcome |
+| :--- | :---: | :--- | :--- | :--- |
+| **M0 — Specification** | Month 1 (early) | Phase 0 | — | PRD, SRS, Threat Model, Architecture, Research Gap, Benchmark Spec, ADRs |
+| **M1 — Functional Prototype** | Months 1–3 | Phases 1, 2, 3 | `v0.1`, `v0.2`, `v0.3` | Operational FastAPI backend, LangGraph multi-agent orchestration, recon & asset inventory |
+| **M2 — Security Intelligence** | Months 4–5 | Phases 4, 5 | `v0.4`, `v0.5` | Vulnerability intelligence correlation, NetworkX/GNN attack graph & path ranking |
+| **M3 — Working Assessment Engine** | Months 6–7 | Phases 6, 7 | `v0.6`, `v0.7` | Isolated Docker validation lab, cryptographic evidence receipts, independent verification |
+| **M4 — Intelligent Platform** | Months 8–9 | Phases 8, 9, 10 | `v0.8`, `v0.9` | Specialized ML models, 4-tier memory, adaptive planning, reporting, Next.js + React Flow UI |
+| **M5 — Research Release** | Months 10–12 | Phases 11, 12 | `v1.0` | Security hardening, reproducible benchmark suite, ablations, Research Release 1.0 |
+
+---
+
+## MVP Vertical Slice Acceptance Checklist
+
+Before expanding into advanced model training and full enterprise scale, prove the end-to-end architecture with a vertical slice across Phases 1–7, 9, and 10:
+
+- [ ] **MVP-01** Accept an explicitly authorized laboratory target with strict scope policy.
+- [ ] **MVP-02** At least **five specialized agents** collaborating through LangGraph orchestration (Orchestrator/Planner, Recon/Enum, Vulnerability Research, Attack Graph, Validation/Critic, Reporting).
+- [ ] **MVP-03** At least **three intentionally vulnerable laboratory environments** (e.g., OWASP Juice Shop, DVWA, WebGoat).
+- [ ] **MVP-04** Structured asset inventory and normalized vulnerability records persisted in PostgreSQL.
+- [ ] **MVP-05** Basic attack graph constructed from correlated assets and candidate weaknesses.
+- [ ] **MVP-06** Independently verified findings validated via approved non-destructive laboratory tests.
+- [ ] **MVP-07** Reproducible assessment execution with complete immutable audit trail and zero unauthorized target execution.
+- [ ] **MVP-08** Evidence-backed assessment report and a functional monitoring/graph dashboard.
+
+---
+
+## Phase 0 — Research Foundation and Project Specification
+- **Category:** Foundation | **Estimated Duration:** 2–3 weeks | **Milestone:** M0
+- **Objective:** Define what APATE is supposed to achieve, what makes it different, and how success is measured.
+
+### Tasks
+- [ ] **P0-01** Establish the official APATE project identity.
+- [ ] **P0-02** Write the project vision and research objectives.
+- [ ] **P0-03** Define the threat model.
+- [ ] **P0-04** Define supported assessment environments.
+- [ ] **P0-05** Define authorized target and scope requirements.
+- [ ] **P0-06** Define assessment operating modes (Research Simulation, Supervised Autonomous, Assisted).
+- [ ] **P0-07** Identify existing penetration-testing automation platforms.
+- [ ] **P0-08** Review autonomous penetration-testing research.
+- [ ] **P0-09** Review multi-agent planning research.
+- [ ] **P0-10** Review LLM tool-use and agent reliability research.
+- [ ] **P0-11** Identify limitations in existing systems.
+- [ ] **P0-12** Define initial research hypotheses (RQ1–RQ5).
+- [ ] **P0-13** Define functional requirements.
+- [ ] **P0-14** Define non-functional requirements.
+- [ ] **P0-15** Define success metrics.
+- [ ] **P0-16** Create architecture decision records (ADRs).
+
+### Deliverables
+- [ ] `docs/PRD.md` — APATE Product Requirements Document
+- [ ] `docs/SRS.md` — APATE Software Requirements Specification
+- [ ] `research/literature/RESEARCH_GAP_ANALYSIS.md` — Research Gap Analysis
+- [ ] `docs/THREAT_MODEL.md` — Threat Model & Safety Governance
+- [ ] `docs/ARCHITECTURE.md` — Initial System Architecture
+- [ ] `docs/BENCHMARK_SPEC.md` — Benchmark & Evaluation Specification
+- [ ] `docs/adr/` — Core Architecture Decision Records
+
+---
+
+## Phase 1 — Core Infrastructure and Engineering Foundation (`v0.1`)
+- **Category:** Backend | **Estimated Duration:** 2–3 weeks | **Milestone:** M1 — Functional Prototype
+- **Objective:** Build the foundation on which all agents will operate.
+
+### Backend Tasks
+- [ ] **P1-01** Initialize Python 3.12+ project (`pyproject.toml`, package layout, linting/type-checking).
+- [ ] **P1-02** Configure FastAPI application and modular router structure.
+- [ ] **P1-03** Configure Pydantic v2 strict input/output schemas.
+- [ ] **P1-04** Implement API versioning (`/api/v1/...`).
+- [ ] **P1-05** Implement authentication and role-based authorization.
+- [ ] **P1-06** Implement assessment session management lifecycle (create, start, pause, cancel, retrieve).
+- [ ] **P1-07** Implement structured error handling and standardized error envelopes.
+- [ ] **P1-08** Implement asynchronous task management.
+- [ ] **P1-09** Implement real-time event streaming (SSE / WebSockets backed by Redis Streams).
+- [ ] **P1-10** Implement strict request and scope validation.
+
+### Database Tasks
+- [ ] **P1-11** Configure PostgreSQL integration (async SQLAlchemy / asyncpg).
+- [ ] **P1-12** Configure Redis integration (working state, caching, streams).
+- [ ] **P1-13** Configure database migration framework (Alembic).
+- [ ] **P1-14** Implement `assessments` schema.
+- [ ] **P1-15** Implement `assets` schema.
+- [ ] **P1-16** Implement `agent_executions` schema.
+- [ ] **P1-17** Implement `vulnerabilities` schema.
+- [ ] **P1-18** Implement `evidence` schema.
+- [ ] **P1-19** Implement `audit_events` schema (append-only).
+
+### Infrastructure Tasks
+- [ ] **P1-20** Create Docker development environment (`docker-compose.yml`, service Dockerfiles).
+- [ ] **P1-21** Implement typed environment configuration (`pydantic-settings`, `.env.example`).
+- [ ] **P1-22** Implement secret management boundaries.
+- [ ] **P1-23** Implement structured JSON logging infrastructure (OpenTelemetry-ready).
+- [ ] **P1-24** Set up unit and integration testing suite (`pytest`, `pytest-asyncio`, `httpx`).
+- [ ] **P1-25** Configure GitHub Actions CI pipeline (lint, type-check, test, security check).
+
+### Deliverable (`v0.1`)
+- [ ] Functional backend capable of creating, storing, monitoring, and retrieving assessment sessions with full audit logging.
+
+---
+
+## Phase 2 — Cognitive Orchestration Engine (`v0.2`)
+- **Category:** Core Intelligence | **Estimated Duration:** 3–4 weeks | **Milestone:** M1 — Functional Prototype
+- **Objective:** Implement APATE's central multi-agent reasoning architecture.
+
+### LangGraph Implementation Tasks
+- [ ] **P2-01** Design typed global assessment state (`AssessmentState`).
+- [ ] **P2-02** Define strict task, action, and observation Pydantic schemas.
+- [ ] **P2-03** Implement Master Orchestrator node (decomposition, delegation, conflict resolution, budget enforcement).
+- [ ] **P2-04** Implement Planning Agent node (strategy selection, prioritization, gap detection, replanning).
+- [ ] **P2-05** Implement Critic / Verification Agent node (evidence inspection, hallucination checks, deduplication).
+- [ ] **P2-06** Implement conditional routing edges.
+- [ ] **P2-07** Implement parallel agent execution fan-out/fan-in where safe.
+- [ ] **P2-08** Implement task dependency DAG management.
+- [ ] **P2-09** Implement durable checkpointing (PostgreSQL checkpointer).
+- [ ] **P2-10** Implement retry policies and failure recovery.
+- [ ] **P2-11** Implement per-task and per-assessment timeout management.
+- [ ] **P2-12** Implement execution budgets (steps, tokens, wall-clock time, tool calls).
+- [ ] **P2-13** Implement human-in-the-loop approval interrupts (Assisted & Supervised modes).
+- [ ] **P2-14** Implement deterministic agent completion criteria.
+
+### Shared State & Communication Tasks
+- [ ] **P2-15** Implement typed shared state fields (Assessment ID, target scope, authorization record, objectives, asset inventory, current agent, active/completed tasks, observations, hypotheses, verified findings, evidence references, execution status, agent confidence, approval state).
+- [ ] **P2-16** Define structured agent-to-agent message contracts.
+- [ ] **P2-17** Implement structured observation publishing on internal event bus.
+- [ ] **P2-18** Implement bounded task delegation contracts.
+- [ ] **P2-19** Implement duplicate-task detection and suppression.
+- [ ] **P2-20** Implement structured disagreement handling (Agent vs. Critic resolution loop).
+- [ ] **P2-21** Implement full agent provenance tracking (agent ID, model ID, prompt version, input/output hashes).
+- [ ] **P2-22** Implement Model-Agnostic Unified Model Gateway stub (cloud + local inference routing interface).
+
+### Deliverable (`v0.2`)
+- [ ] Working LangGraph orchestration system where multiple mock/stubbed agents collaborate, exchange observations, respect budgets/interrupts, and produce structured results.
+
+---
+
+## Phase 3 — Reconnaissance and Asset Intelligence (`v0.3`)
+- **Category:** Discovery Engine | **Estimated Duration:** 3–4 weeks | **Milestone:** M1 — Functional Prototype
+- **Objective:** Enable APATE to understand the authorized environment via capability-separated tools.
+
+### Capability & Reconnaissance Module Tasks
+- [ ] **P3-01** Implement Capability Registry, Scope Policy Engine, and Sandboxed Execution Engine foundation.
+- [ ] **P3-02** Build asset discovery capability adapters.
+- [ ] **P3-03** Integrate Nmap adapter for isolated test environments (XML parsing, strict target allowlist).
+- [ ] **P3-04** Integrate HTTP service identification (`httpx` adapter).
+- [ ] **P3-05** Implement DNS observation collection adapter.
+- [ ] **P3-06** Implement technology fingerprinting (`WhatWeb` / header & signature analysis).
+- [ ] **P3-07** Implement service metadata and banner extraction.
+- [ ] **P3-08** Implement asset deduplication across tools.
+- [ ] **P3-09** Implement asset classification (web app, API, host, container, database, network service).
+- [ ] **P3-10** Implement observation normalization into unified schema.
+- [ ] **P3-11** Implement asset confidence scoring.
+
+### Asset Intelligence & Agent Integration Tasks
+- [ ] **P3-12** Implement structured asset records (ID, type, address/hostname, services, tech stack, version evidence, discovery timestamp, source, confidence, scope status).
+- [ ] **P3-13** Implement Reconnaissance Agent.
+- [ ] **P3-14** Implement Enumeration Agent.
+- [ ] **P3-15** Implement observation verification checks.
+- [ ] **P3-16** Implement shared persistent asset inventory updates.
+- [ ] **P3-17** Implement discovery task prioritization.
+- [ ] **P3-18** Implement discovery coverage reporting.
+
+### Deliverable (`v0.3`)
+- [ ] Functioning reconnaissance engine that produces a normalized, verified asset inventory strictly within the approved testing boundary.
+
+---
+
+## Phase 4 — Vulnerability Intelligence and Research Engine (`v0.4`)
+- **Category:** Security Intelligence | **Estimated Duration:** 4 weeks | **Milestone:** M2 — Security Intelligence
+- **Objective:** Understand what vulnerabilities exist and determine whether they apply to observed assets.
+
+### Data Integration Tasks
+- [ ] **P4-01** Integrate NVD API ingestion and local caching.
+- [ ] **P4-02** Integrate CVE record parsing and indexing.
+- [ ] **P4-03** Integrate CWE taxonomy hierarchy.
+- [ ] **P4-04** Integrate CVSS v3.1 / v4.0 metadata parsing.
+- [ ] **P4-05** Integrate OSV (Open Source Vulnerabilities) database.
+- [ ] **P4-06** Build security advisory ingestion pipeline (plus Syft/Trivy/Semgrep/Nuclei/ZAP capability adapters as needed).
+- [ ] **P4-07** Build vulnerability metadata normalization pipeline.
+- [ ] **P4-08** Build duplicate vulnerability resolution across feeds.
+- [ ] **P4-09** Build incremental vulnerability feed update tracking.
+
+### Research Engine & Classification Tasks
+- [ ] **P4-10** Implement Vulnerability Research Agent.
+- [ ] **P4-11** Implement Application Analysis Agent.
+- [ ] **P4-12** Implement Infrastructure Analysis Agent.
+- [ ] **P4-13** Implement vulnerability-to-asset correlation (CPE/PURL + semantic retrieval via Qdrant).
+- [ ] **P4-14** Implement software version evidence analysis.
+- [ ] **P4-15** Implement configuration weakness analysis.
+- [ ] **P4-16** Implement affected-version range verification.
+- [ ] **P4-17** Implement contextual applicability reasoning (including contradictory evidence).
+- [ ] **P4-18** Implement evidence requirement specification per hypothesis.
+- [ ] **P4-19** Implement rule-based + LLM-assisted false-positive classification.
+- [ ] **P4-20** Support core weakness taxonomy: Injection, Broken Access Control, Authentication Weaknesses, Security Misconfiguration, Insecure Deserialization, Cryptographic Weaknesses, Dependency Vulnerabilities, Container Configuration Weaknesses, Network Service Exposure.
+
+### Deliverable (`v0.4`)
+- [ ] Vulnerability intelligence engine that explains *why* a candidate weakness applies (or does not apply) to an observed asset, explicitly citing supporting and contradictory evidence.
+
+---
+
+## Phase 5 — Attack Graph Intelligence (`v0.5`)
+- **Category:** Advanced Research | **Estimated Duration:** 4–5 weeks | **Milestone:** M2 — Security Intelligence
+- **Objective:** Model how individual assets, identities, trust boundaries, and weaknesses chain into plausible compromise paths.
+
+### Graph Architecture Tasks
+- [ ] **P5-01** Design typed attack graph schema (nodes, edges, attributes, confidence weights).
+- [ ] **P5-02** Define asset nodes.
+- [ ] **P5-03** Define vulnerability/weakness nodes.
+- [ ] **P5-04** Define identity and privilege nodes.
+- [ ] **P5-05** Define trust-boundary nodes.
+- [ ] **P5-06** Define service, network reachability, and dependency edges.
+- [ ] **P5-07** Define evidence provenance edges.
+- [ ] **P5-08** Implement incremental graph construction from assessment state.
+- [ ] **P5-09** Implement dynamic graph updates as validation refutes or confirms hypotheses.
+- [ ] **P5-10** Implement graph consistency and cycle/invariant checks.
+
+### Analysis Engine & Advanced Research Tasks
+- [ ] **P5-11** Implement NetworkX baseline engine (plus optional Neo4j persistence adapter when complexity warrants).
+- [ ] **P5-12** Implement Attack Graph Agent.
+- [ ] **P5-13** Implement multi-hop path exploration algorithms.
+- [ ] **P5-14** Implement heuristic path prioritization and ranking baseline.
+- [ ] **P5-15** Implement relationship confidence propagation.
+- [ ] **P5-16** Implement structured natural-language + evidence-backed attack-path explanation.
+- [ ] **P5-17** Implement downstream security impact estimation.
+- [ ] **P5-18** Implement contradictory-evidence path pruning/penalization.
+- [ ] **P5-19** Implement graph visualization JSON APIs (React Flow & D3 compatible).
+- [ ] **P5-20** Research: Evaluate graph embeddings on benchmark graphs.
+- [ ] **P5-21** Research: Evaluate GraphSAGE path/node ranking.
+- [ ] **P5-22** Research: Evaluate GAT (Graph Attention Network) ranking.
+- [ ] **P5-23** Research: Compare GNN ranking against strong NetworkX heuristics and run ablations.
+
+### Deliverable (`v0.5`)
+- [ ] Attack graph engine that discovers, ranks, and explains multi-step security-compromise paths over correlated findings.
+
+---
+
+## Phase 6 — Controlled Vulnerability Validation Laboratory (`v0.6`)
+- **Category:** Critical Engineering Phase | **Estimated Duration:** 4–6 weeks | **Milestone:** M3 — Working Assessment Engine
+- **Objective:** Establish reproducible, non-destructive proof of vulnerability and impact inside isolated Docker environments.
+
+### Laboratory Infrastructure Tasks
+- [ ] **P6-01** Establish isolated Docker laboratory network topology (zero external egress).
+- [ ] **P6-02** Build laboratory environment orchestrator and scenario registry.
+- [ ] **P6-03** Integrate OWASP Juice Shop scenario container.
+- [ ] **P6-04** Integrate DVWA (Damn Vulnerable Web Application) scenario container.
+- [ ] **P6-05** Integrate WebGoat scenario container.
+- [ ] **P6-06** Create custom intentionally vulnerable API scenario environment (access control, IDOR, auth flaws).
+- [ ] **P6-07** Create infrastructure/container misconfiguration scenarios.
+- [ ] **P6-08** Implement reproducible laboratory snapshots and deterministic seeding.
+- [ ] **P6-09** Implement automated laboratory reset/teardown functionality.
+- [ ] **P6-10** Enforce strict container test isolation, network restrictions, CPU/memory/PID quotas, and execution time limits.
+
+### Validation Engine & Impact Assessment Tasks
+- [ ] **P6-11** Define validation task schemas and safety pre-checks.
+- [ ] **P6-12** Define approved non-destructive test-case contracts.
+- [ ] **P6-13** Implement non-destructive validation adapters (HTTP/API replay, authz boundary check, template probe, config verifier).
+- [ ] **P6-14** Implement deterministic pass/fail/inconclusive result checkers.
+- [ ] **P6-15** Implement Validation Agent with controlled proof-of-concept execution.
+- [ ] **P6-16** Implement validation outcome classification (`Validated`, `Refuted`, `Inconclusive`, `Blocked`).
+- [ ] **P6-17** Implement full raw/sanitized evidence capture during validation.
+- [ ] **P6-18** Implement post-test cleanup and laboratory state restoration.
+- [ ] **P6-19** Implement automated validation reproducibility checks (repeat-run verification).
+- [ ] **P6-20** Implement Impact Assessment Agent (Confidentiality, Integrity, Availability, demonstrated access boundaries, theoretical vs. demonstrated impact separation, explicit validation limitations).
+
+### Deliverable (`v0.6`)
+- [ ] Controlled validation laboratory and validation engine establishing reproducible, non-destructive proof of vulnerability in isolated environments.
+
+---
+
+## Phase 7 — Evidence and Verification Intelligence (`v0.7`)
+- **Category:** Trust and Reliability | **Estimated Duration:** 3 weeks | **Milestone:** M3 — Working Assessment Engine
+- **Objective:** Make every APATE finding cryptographically traceable and scientifically defensible.
+
+### Evidence System Tasks
+- [ ] **P7-01** Define immutable `EvidenceObject` and `ExecutionReceipt` schemas.
+- [ ] **P7-02** Implement Evidence Collection Agent and object storage integration (local/S3-compatible).
+- [ ] **P7-03** Persist original tool observations alongside normalized records.
+- [ ] **P7-04** Record full execution metadata (assessment config, tool versions, model versions, timestamps, assessment/task IDs).
+- [ ] **P7-05** Implement SHA-256 cryptographic hashing and tamper-evident receipt chains for all artifacts.
+- [ ] **P7-06** Implement artifact provenance graph linking findings → validation runs → raw observations.
+- [ ] **P7-07** Implement authenticated evidence retrieval and integrity verification APIs.
+
+### Independent Verification Tasks
+- [ ] **P7-08** Implement full deterministic + LLM Critic Verification pipeline.
+- [ ] **P7-09** Implement cross-agent duplicate finding detection and merging.
+- [ ] **P7-10** Implement evidence confidence calibration (strictly separate from exploitation probability).
+- [ ] **P7-11** Implement unsupported-claim and hallucinated-CVE detector.
+- [ ] **P7-12** Implement contradictory-evidence resolution protocol.
+- [ ] **P7-13** Implement automated false-positive rejection with rationale logging.
+- [ ] **P7-14** Enforce strict finding state machine: `Hypothesized → Under Investigation → Validated | Rejected | Inconclusive`.
+
+### Deliverable (`v0.7`)
+- [ ] End-to-end evidence and verification layer where every reported finding traces deterministically to cryptographically hashed observations and validation receipts.
+
+---
+
+## Phase 8 — Adaptive Intelligence and Model Specialization (`v0.8`)
+- **Category:** AI Research | **Estimated Duration:** 5–7 weeks | **Milestone:** M4 — Intelligent Platform
+- **Objective:** Specialize core ML components, implement 4-tier memory, and optimize bounded investigation strategy.
+
+### Model Gateway & Specialized ML Tasks
+- [ ] **P8-01** Evaluate candidate foundation model families (Qwen, Llama, Mistral, hosted GPT-class models) on structured output and tool-use reliability.
+- [ ] **P8-02** Establish local model inference integration (`vLLM` / `Ollama`).
+- [ ] **P8-03** Establish hosted cloud model inference integration.
+- [ ] **P8-04** Implement full Unified Model Gateway (capability/cost/latency/privacy routing, usage tracking, retries).
+- [ ] **P8-05** Implement strict structured-output validation and schema repair.
+- [ ] **P8-06** Build curated vulnerability classification dataset (NVD/CVE/CWE/CVEfixes/Big-Vul/OWASP Benchmark).
+- [ ] **P8-07** Train baseline vulnerability classifier (TF-IDF/linear + Scikit-learn).
+- [ ] **P8-08** Fine-tune and evaluate encoder classifiers (`DeBERTa` / `ModernBERT`) for CWE/category/relevance prediction.
+- [ ] **P8-09** Build finding-confidence dataset from laboratory runs.
+- [ ] **P8-10** Train and calibrate finding-confidence estimation model.
+- [ ] **P8-11** Integrate best-performing attack-graph ranker (heuristic baseline vs. validated GNN).
+
+### Agent Learning & 4-Tier Memory Tasks
+- [ ] **P8-12** Build agent performance telemetry datasets (efficiency, tool selection, validation yield).
+- [ ] **P8-13** Implement historical performance analytics and strategy recommendations.
+- [ ] **P8-14** Evaluate offline contextual bandits for bounded investigation action selection.
+- [ ] **P8-15** Compare adaptive planning against static planning under identical budgets.
+- [ ] **P8-16** Implement Working Memory (Redis-backed active assessment state).
+- [ ] **P8-17** Implement Episodic Memory (PostgreSQL + Qdrant indexed past investigations/results).
+- [ ] **P8-18** Implement Semantic Memory (verified security concepts, CWE/CVE relationships).
+- [ ] **P8-19** Implement Procedural Memory (validated assessment workflows and tool usage policies).
+- [ ] **P8-20** Implement memory deduplication, confidence scoring, provenance tracking, retrieval evaluation, and write-gating (prevent unverified hypotheses from polluting trusted memory).
+
+### Deliverable (`v0.8`)
+- [ ] Adaptive multi-agent intelligence layer with specialized ML models, hybrid cloud/local routing, and provenance-gated 4-tier memory.
+
+---
+
+## Phase 9 — Reporting and Assessment Intelligence (`v0.9` prep)
+- **Category:** Product Layer | **Estimated Duration:** 2–3 weeks | **Milestone:** M4 — Intelligent Platform
+- **Objective:** Transform verified discoveries into enterprise- and publication-grade penetration-testing reports.
+
+### Tasks
+- [ ] **P9-01** Implement Reporting Agent and deterministic report assembly pipeline.
+- [ ] **P9-02** Implement Executive Summary generator (risk overview, scope summary, key validated paths).
+- [ ] **P9-03** Implement standardized Technical Findings cards (Finding ID, Title, Asset, CWE/CVE, Contextual Severity, Evidence Confidence, Root Cause, Evidence Refs, Validation Outcome, Demonstrated Impact, Remediation, Provenance).
+- [ ] **P9-04** Implement Affected Asset Inventory and Coverage section.
+- [ ] **P9-05** Implement CVE/CWE mapping and contextual CVSS calculation.
+- [ ] **P9-06** Implement reproducible Proof-of-Concept evidence reference bundles.
+- [ ] **P9-07** Implement Impact Explanation and Attack Path narratives.
+- [ ] **P9-08** Implement actionable Remediation recommendations.
+- [ ] **P9-09** Implement explicit Limitations, Assumptions, and Inconclusive Findings disclosure section.
+- [ ] **P9-10** Implement chronological Assessment Timeline.
+- [ ] **P9-11** Implement JSON export (machine-readable canonical schema).
+- [ ] **P9-12** Implement HTML export (self-contained interactive report).
+- [ ] **P9-13** Implement PDF export (publication/client-ready layout).
+
+### Deliverable
+- [ ] Automated, evidence-backed technical report generator exporting JSON, HTML, and PDF artifacts.
+
+---
+
+## Phase 10 — Interface and Visualization (`v0.9`)
+- **Category:** Frontend | **Estimated Duration:** 4 weeks | **Milestone:** M4 — Intelligent Platform
+- **Objective:** Build an interactive Next.js dashboard exposing APATE's multi-agent reasoning, attack graphs, and evidence provenance.
+
+### Core Dashboard Tasks
+- [ ] **P10-01** Initialize Next.js + TypeScript + Tailwind CSS + `shadcn/ui` frontend workspace.
+- [ ] **P10-02** Build Project Dashboard and Assessment Status Cards.
+- [ ] **P10-03** Build Assessment Creation and Scope Authorization workflow UI (including operating mode and approval settings).
+- [ ] **P10-04** Build Live Agent Activity Monitor (identity, current task, status, inputs/outputs, duration, confidence, tool calls, approval gates).
+- [ ] **P10-05** Build Asset Explorer (inventory table, tech stack, confidence, scope badges).
+- [ ] **P10-06** Build Vulnerability Explorer (finding lifecycle filters, CWE/CVE, supporting vs. contradictory evidence).
+- [ ] **P10-07** Build Evidence & Provenance Explorer (raw receipts, SHA-256 hash verification, artifact viewer).
+- [ ] **P10-08** Build Assessment Report Viewer and export controls.
+
+### Attack Graph & Cognitive Visualization Tasks
+- [ ] **P10-09** Build interactive Attack Graph Explorer with **React Flow** (asset nodes, vulnerability nodes, trust boundaries, relationship edges, highlighted paths, severity color coding, evidence overlays, interactive node inspector).
+- [ ] **P10-10** Build D3.js analytical views (benchmark comparison charts, confidence calibration plots).
+- [ ] **P10-11** Build Live Execution Timeline and Assessment Replay scrubber.
+- [ ] **P10-12** Build Agent Collaboration Graph & Decision History viewer.
+- [ ] **P10-13** Build Agent Disagreement Viewer (Agent hypothesis vs. Critic challenge & resolution).
+
+### Deliverable (`v0.9`)
+- [ ] Integrated APATE platform with complete research and assessment dashboard.
+
+---
+
+## Phase 11 — Security Hardening and Production Engineering
+- **Category:** Production Readiness | **Estimated Duration:** 3–4 weeks | **Milestone:** M5 — Research Release
+- **Objective:** Harden APATE so the platform itself cannot be abused, hijacked via prompt injection, or leak outside authorized scope.
+
+### Security Controls Tasks
+- [ ] **P11-01** Enforce strict multi-layer target allowlisting (DNS resolution + IP/CIDR verification at execution boundary).
+- [ ] **P11-02** Harden authorization record validation (signed scope tokens / expiration checks).
+- [ ] **P11-03** Implement scope inheritance checks for all delegated subtasks and redirects.
+- [ ] **P11-04** Enforce container network egress restrictions (default-deny firewall / Docker internal networks).
+- [ ] **P11-05** Isolate tool execution workers in ephemeral, non-root, least-privilege containers with strict resource limits.
+- [ ] **P11-06** Implement secret isolation (no tool container or LLM prompt receives platform secrets).
+- [ ] **P11-07** Harden human approval gates, execution cancellation, and global emergency kill-switch.
+- [ ] **P11-08** Verify tamper-evident audit logging and artifact integrity verification end-to-end.
+- [ ] **P11-09** Implement prompt-injection defenses (delimiter isolation, untrusted-data tagging, schema enforcement, indirect injection tests on hostile target responses).
+- [ ] **P11-10** Implement strict tool-output sanitization and malicious document/response handling.
+- [ ] **P11-11** Automate dependency & container vulnerability scanning in CI (Trivy, pip-audit, npm audit).
+- [ ] **P11-12** Conduct internal penetration test and red-team review of APATE itself.
+
+### Reliability & Chaos Testing Tasks
+- [ ] **P11-13** Test agent failures, infinite-loop guards, and malformed LLM outputs.
+- [ ] **P11-14** Test interrupted assessments and checkpoint resume recovery.
+- [ ] **P11-15** Test database/Redis disconnection and recovery.
+- [ ] **P11-16** Test concurrent assessments and resource exhaustion isolation.
+- [ ] **P11-17** Test tool timeouts and orphaned container cleanup.
+- [ ] **P11-18** Run automated negative security tests verifying unauthorized target attempts are deterministically blocked.
+- [ ] **P11-19** Configure Prometheus metrics, Grafana dashboards, and OpenTelemetry distributed tracing.
+
+### Deliverable
+- [ ] Hardened, observable, resilient APATE platform ready for rigorous benchmark evaluation.
+
+---
+
+## Phase 12 — Benchmarking, Research Validation and Release (`v1.0`)
+- **Category:** Research Release | **Estimated Duration:** 4–6 weeks | **Milestone:** M5 — Research Release
+- **Objective:** Quantitatively validate APATE's research hypotheses against baselines and publish a reproducible Research Release 1.0.
+
+### Benchmarking Tasks
+- [ ] **P12-01** Construct reproducible benchmark suite across controlled vulnerable environments.
+- [ ] **P12-02** Establish verified ground-truth vulnerability and attack-path manifests for every scenario.
+- [ ] **P12-03** Run Conventional Scanner baseline (Nmap + Nuclei + ZAP).
+- [ ] **P12-04** Run Single-Agent LLM baseline with identical tools, target scope, and budgets.
+- [ ] **P12-05** Run Full APATE Multi-Agent evaluation across repeated seeds.
+- [ ] **P12-06** Compute full metric suite: Discovery (Precision, Recall, F1, FPR), Validation (success rate, evidence completeness, reproducibility, incorrect validation rate), Agent Intelligence (task completion, planning efficiency, disagreement resolution, duplicate rate), System Performance (latency, tokens, compute, tool overhead), Graph Intelligence (path-ranking accuracy, relationship precision, graph coverage, impact-ranking quality).
+
+### Ablation Experiments
+- [ ] **P12-07** Ablation 1: Single-agent vs. Multi-agent (RQ1).
+- [ ] **P12-08** Ablation 2: Without Critic/Evidence Verification vs. With Verification (RQ2).
+- [ ] **P12-09** Ablation 3: Rule-based Graph Ranking vs. GNN Graph Ranking (RQ3).
+- [ ] **P12-10** Ablation 4: Without Memory vs. With Episodic & Procedural Memory (RQ4).
+- [ ] **P12-11** Ablation 5: Static Planning vs. Adaptive Planning under fixed budgets (RQ5).
+
+### Release Engineering Tasks
+- [ ] **P12-12** Freeze benchmark datasets, splits, and ground-truth manifests.
+- [ ] **P12-13** Freeze model versions, prompt templates, and configuration hashes.
+- [ ] **P12-14** Generate benchmark manifests and experiment ledger (`research/results/`).
+- [ ] **P12-15** Run clean-room reproducibility verification tests.
+- [ ] **P12-16** Publish complete technical documentation and architecture guide.
+- [ ] **P12-17** Draft and prepare research paper and publication figures (`research/papers/`).
+- [ ] **P12-18** Tag reproducible **APATE Research Release `v1.0`**.
+
+### Deliverable (`v1.0`)
+- [ ] **APATE Research Release 1.0** — a reproducible, benchmarked, evidence-grounded autonomous penetration-testing research platform.
