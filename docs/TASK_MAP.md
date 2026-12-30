@@ -216,39 +216,39 @@ Before expanding into advanced model training and full enterprise scale, prove t
 
 ---
 
-## Phase 5 — Attack Graph Intelligence (`v0.5`)
-- **Category:** Advanced Research | **Estimated Duration:** 4–5 weeks | **Milestone:** M2 — Security Intelligence
+## Phase 5 — Attack Graph Intelligence (`v0.5`) ✅
+- **Category:** Advanced Research | **Estimated Duration:** 4–5 weeks | **Milestone:** M2 — Security Intelligence *(Phase 5 Completed)*
 - **Objective:** Model how individual assets, identities, trust boundaries, and weaknesses chain into plausible compromise paths.
 
 ### Graph Architecture Tasks
-- [ ] **P5-01** Design typed attack graph schema (nodes, edges, attributes, confidence weights).
-- [ ] **P5-02** Define asset nodes.
-- [ ] **P5-03** Define vulnerability/weakness nodes.
-- [ ] **P5-04** Define identity and privilege nodes.
-- [ ] **P5-05** Define trust-boundary nodes.
-- [ ] **P5-06** Define service, network reachability, and dependency edges.
-- [ ] **P5-07** Define evidence provenance edges.
-- [ ] **P5-08** Implement incremental graph construction from assessment state.
-- [ ] **P5-09** Implement dynamic graph updates as validation refutes or confirms hypotheses.
-- [ ] **P5-10** Implement graph consistency and cycle/invariant checks.
+- [x] **P5-01** Design typed attack graph schema (nodes, edges, attributes, confidence weights).
+- [x] **P5-02** Define asset nodes.
+- [x] **P5-03** Define vulnerability/weakness nodes.
+- [x] **P5-04** Define identity and privilege nodes.
+- [x] **P5-05** Define trust-boundary nodes.
+- [x] **P5-06** Define service, network reachability, and dependency edges.
+- [x] **P5-07** Define evidence provenance edges.
+- [x] **P5-08** Implement incremental graph construction from assessment state.
+- [x] **P5-09** Implement dynamic graph updates as validation refutes or confirms hypotheses.
+- [x] **P5-10** Implement graph consistency and cycle/invariant checks.
 
 ### Analysis Engine & Advanced Research Tasks
-- [ ] **P5-11** Implement NetworkX baseline engine (plus optional Neo4j persistence adapter when complexity warrants).
-- [ ] **P5-12** Implement Attack Graph Agent.
-- [ ] **P5-13** Implement multi-hop path exploration algorithms.
-- [ ] **P5-14** Implement heuristic path prioritization and ranking baseline.
-- [ ] **P5-15** Implement relationship confidence propagation.
-- [ ] **P5-16** Implement structured natural-language + evidence-backed attack-path explanation.
-- [ ] **P5-17** Implement downstream security impact estimation.
-- [ ] **P5-18** Implement contradictory-evidence path pruning/penalization.
-- [ ] **P5-19** Implement graph visualization JSON APIs (React Flow & D3 compatible).
-- [ ] **P5-20** Research: Evaluate graph embeddings on benchmark graphs.
-- [ ] **P5-21** Research: Evaluate GraphSAGE path/node ranking.
-- [ ] **P5-22** Research: Evaluate GAT (Graph Attention Network) ranking.
-- [ ] **P5-23** Research: Compare GNN ranking against strong NetworkX heuristics and run ablations.
+- [x] **P5-11** Implement NetworkX baseline engine (plus optional Neo4j persistence adapter when complexity warrants).
+- [x] **P5-12** Implement Attack Graph Agent.
+- [x] **P5-13** Implement multi-hop path exploration algorithms.
+- [x] **P5-14** Implement heuristic path prioritization and ranking baseline.
+- [x] **P5-15** Implement relationship confidence propagation.
+- [x] **P5-16** Implement structured natural-language + evidence-backed attack-path explanation.
+- [x] **P5-17** Implement downstream security impact estimation.
+- [x] **P5-18** Implement contradictory-evidence path pruning/penalization.
+- [x] **P5-19** Implement graph visualization JSON APIs (React Flow & D3 compatible).
+- [x] **P5-20** Research: Evaluate graph embeddings on benchmark graphs.
+- [x] **P5-21** Research: Evaluate GraphSAGE path/node ranking.
+- [x] **P5-22** Research: Evaluate GAT (Graph Attention Network) ranking.
+- [x] **P5-23** Research: Compare GNN ranking against strong NetworkX heuristics and run ablations.
 
 ### Deliverable (`v0.5`)
-- [ ] Attack graph engine that discovers, ranks, and explains multi-step security-compromise paths over correlated findings.
+- [x] Attack graph engine that discovers, ranks, and explains multi-step security-compromise paths over correlated findings.
 
 ---
 
