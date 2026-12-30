@@ -1,0 +1,24 @@
+{
+  "dataset_name": "APATE-GroundTruth-v2",
+  "version": "2.0.0-candidate",
+  "generated_at": "2026-12-30T10:07:44.490381+00:00",
+  "dataset_path": "datasets/benchmarks/apate_gt_v2.json",
+  "dataset_sha256": "f83f0341fed28db526354da58b3b7665e8b061c4b669316c61e16290f4be7d48",
+  "total_instances": 180,
+  "positive_instances": 140,
+  "negative_controls_and_decoys": 40,
+  "partition_counts": {
+    "train_dev": 108,
+    "validation": 36,
+    "held_out_eval": 36
+  },
+  "validation_level_counts": {
+    "level_2_behavioral": 155,
+    "level_1_advisory": 25
+  },
+  "review_status_counts": {
+    "pending": 180
+  },
+  "leakage_issues": [],
+  "scientific_status": "Candidate dataset frozen structurally with zero cross-split leakage. Requires independent human review (review_status -> reviewed_verified) and pinned live Docker image digests before publication-grade evaluation."
+}

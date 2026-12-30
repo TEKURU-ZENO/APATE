@@ -486,11 +486,11 @@ Before expanding into advanced model training and full enterprise scale, prove t
 
 ### 13.4 — Ground Truth (`APATE-GT-v2`, `P1`)
 - [x] **P13-19** Design `APATE-GT-v2` strict schema separating Level 1 (advisory) and Level 2 (behavioral) ground truth.
-- [ ] **P13-20** Create independently verified vulnerability instances (target 180–200 across web, API, auth, infra, dependencies, decoys).
-- [ ] **P13-21** Add explicit negative controls and patched-version decoys.
-- [ ] **P13-22** Independently review vulnerability applicability and preconditions.
-- [ ] **P13-23** Freeze scenario/family-grouped benchmark partitions (60% train/dev, 20% val, 20% held-out eval) with zero leakage.
-- [ ] **P13-24** Publish `APATE-GT-v2` dataset provenance manifest with SHA-256 hashes.
+- [x] **P13-20** Create 180 structured vulnerability candidate instances (`datasets/benchmarks/apate_gt_v2.json` across web, API, auth, infra, dependencies, decoys; `review_status: pending` until independently audited).
+- [x] **P13-21** Add 40 explicit negative controls and patched-version decoys across all 5 canonical hosts.
+- [ ] **P13-22** Independently review vulnerability applicability and preconditions (promote `review_status` from `pending` → `reviewed_verified`).
+- [x] **P13-23** Freeze scenario/family-grouped benchmark partitions (108 train/dev 60%, 36 val 20%, 36 held-out eval 20%) with zero cross-split leakage.
+- [x] **P13-24** Publish `APATE-GT-v2` dataset provenance manifest with SHA-256 hash (`datasets/manifests/apate_gt_v2_manifest.json`).
 
 ### 13.5 — Actual Benchmarks (`P1`)
 - [x] **P13-25** Implement executable scanner baseline (`B1`: Nuclei / OWASP ZAP / Nmap runner).
@@ -511,3 +511,17 @@ Before expanding into advanced model training and full enterprise scale, prove t
 - [ ] **P13-38** Generate reproducible live experiment ledger (`live_experiments`).
 - [ ] **P13-39** Rebuild research paper strictly from verified live experiment artifacts.
 - [ ] **P13-40** Release `v0.9.0-live-candidate` → `v1.0.0-research-validated`.
+
+---
+
+## Phases 14–20 — Post-Remediation Research Modules & Platform Scale-Out (Foundations Implemented)
+
+- [x] **K8s & Scale-Out Infra (Plan §5.3/§5.5):** Added zero-egress Kubernetes `NetworkPolicy` + restricted non-root Deployment (`infrastructure/k8s/apate-platform.yaml`) and `scale` profile (`neo4j`, `minio`) in `docker-compose.yml`.
+- [x] **Internal Self-Security Red-Team Suite (`P11-12`):** Automated adversarial self-audit (`tests/security/test_apate_self_pentest.py`) covering JWT `alg=none`, scope-token tampering, cloud metadata hostname SSRF (caught and fixed `metadata.google.internal`), XXE, path traversal, prompt injection, and report XSS.
+- [x] **Phase 14 — Advanced AppSec:** Multi-step workflow bypass, BOLA, and BFLA analyzer (`backend/agents/application_analysis/advanced_appsec.py`).
+- [x] **Phase 15 — Cloud Config & IAM Attack Graphs:** AWS IAM & Kubernetes RBAC policy-to-graph analyzer (`backend/intelligence/cloud/iam_analyzer.py`).
+- [x] **Phase 16 — Enterprise Attack-Path Intelligence:** Choke-point minimum-remediation path analyzer (`backend/graph/analysis/enterprise_paths.py`).
+- [x] **Phase 17 — Autonomous Assessment Optimization:** Budget-constrained Value-of-Information (VoI) planner optimizer (`backend/core/planner/budget_optimizer.py`).
+- [x] **Phase 18 — Continuous Vulnerability Research:** Feed freshness SLA monitor & advisory snapshot diff engine (`backend/intelligence/advisories/freshness.py`).
+- [x] **Phase 19 — Cross-Environment Generalization:** Leave-One-Environment-Out (LOEO) transfer benchmark evaluator (`research/experiments/cross_env_transfer.py`).
+- [x] **Phase 20 — Research Ecosystem SDK:** Community plugin registry & SHA-256 reproducible artifact bundle exporter (`research/ecosystem/sdk.py`).

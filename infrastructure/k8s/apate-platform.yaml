@@ -1,0 +1,104 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: apate-control-plane
+  labels:
+    app.kubernetes.io/part-of: apate
+    pod-security.kubernetes.io/enforce: restricted
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: apate-isolated-lab
+  labels:
+    app.kubernetes.io/part-of: apate
+    apate.security/network-isolation: zero-egress
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: deny-all-external-egress
+  namespace: apate-isolated-lab
+spec:
+  podSelector: {}
+  policyTypes:
+    - Ingress
+    - Egress
+  ingress:
+    - from:
+        - namespaceSelector:
+            matchLabels:
+              app.kubernetes.io/part-of: apate
+  egress:
+    - to:
+        - namespaceSelector:
+            matchLabels:
+              apate.security/network-isolation: zero-egress
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: apate-backend
+  namespace: apate-control-plane
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: apate-backend
+  template:
+    metadata:
+      labels:
+        app: apate-backend
+    spec:
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 65532
+        runAsGroup: 65532
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: backend
+          image: ghcr.io/tekuru-zeno/apate-backend:latest
+          ports:
+            - containerPort: 8000
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]
+          resources:
+            requests:
+              cpu: "250m"
+              memory: "512Mi"
+            limits:
+              cpu: "1000m"
+              memory: "1Gi"
+          env:
+            - name: APATE_ALLOW_EXTERNAL_TARGETS
+              value: "false"
+            - name: APATE_LOG_FORMAT
+              value: "json"
+          livenessProbe:
+            httpGet:
+              path: /api/v1/health
+              port: 8000
+            initialDelaySeconds: 10
+            periodSeconds: 15
+          readinessProbe:
+            httpGet:
+              path: /api/v1/health
+              port: 8000
+            initialDelaySeconds: 5
+            periodSeconds: 10
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: apate-backend
+  namespace: apate-control-plane
+spec:
+  selector:
+    app: apate-backend
+  ports:
+    - port: 8000
+      targetPort: 8000

@@ -28,6 +28,16 @@ _LAB_HOST_SUFFIXES: tuple[str, ...] = (".lab", ".apate.lab", ".local", ".interna
 _LAB_EXACT_HOSTS: frozenset[str] = frozenset(
     {"localhost", "juice-shop", "dvwa", "webgoat", "apate-lab-api", "apate-lab-infra"}
 )
+_FORBIDDEN_HOSTNAMES: frozenset[str] = frozenset(
+    {
+        "metadata",
+        "metadata.goog",
+        "metadata.google.internal",
+        "metadata.azure.com",
+        "instance-data",
+        "instance-data.ec2.internal",
+    }
+)
 
 _FORBIDDEN_NETWORKS: tuple[ipaddress.IPv4Network | ipaddress.IPv6Network, ...] = (
     ipaddress.ip_network("169.254.0.0/16"),  # AWS/GCP/Azure link-local metadata
@@ -176,6 +186,12 @@ class ScopeValidator:
         # Otherwise validate as hostname
         if not _HOSTNAME_RE.match(target):
             violations.append(f"Invalid hostname or IP/CIDR target: {target!r}")
+            return
+
+        if target in _FORBIDDEN_HOSTNAMES or target.endswith(".google.internal"):
+            violations.append(
+                f"Target hostname '{target}' is a forbidden cloud metadata endpoint."
+            )
             return
 
         if mode == OperatingMode.RESEARCH_SIMULATION or not self._allow_external_targets:

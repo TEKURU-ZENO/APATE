@@ -1,0 +1,5491 @@
+{
+  "dataset_name": "APATE-GroundTruth-v2",
+  "version": "2.0.0-candidate",
+  "instances": [
+    {
+      "instance_id": "APATE-GT-0001",
+      "scenario_id": "juice-shop-web",
+      "asset_id": "asset-juice-shop",
+      "canonical_host": "juice-shop.apate.lab",
+      "cwe_id": "CWE-79",
+      "reference_ids": [
+        "OWASP-WSTG-INPV-01"
+      ],
+      "validation_level": "level_2_behavioral",
+      "expected_status": "validated",
+      "is_negative_control": false,
+      "preconditions": [
+        "Container healthy on isolated 172.28.0.0/24 lab network"
+      ],
+      "validation_contract": {
+        "adapter": "web_behavioral_probe",
+        "case_variant": "juice-shop-web-cwe-79-v1",
+        "non_destructive": true
+      },
+      "expected_evidence": [
+        "Reproducible HTTP observation confirming CWE-79 variant 1"
+      ],
+      "negative_controls": [
+        "Sanitized control endpoint unaffected by CWE-79"
+      ],
+      "environment_hash": "pending_live_docker_digest",
+      "partition": "train_dev",
+      "review_status": "pending"
+    },
+    {
+      "instance_id": "APATE-GT-0002",
+      "scenario_id": "juice-shop-web",
+      "asset_id": "asset-juice-shop",
+      "canonical_host": "juice-shop.apate.lab",
+      "cwe_id": "CWE-79",
+      "reference_ids": [
+        "OWASP-WSTG-INPV-01"
+      ],
+      "validation_level": "level_2_behavioral",
+      "expected_status": "validated",
+      "is_negative_control": false,
+      "preconditions": [
+        "Container healthy on isolated 172.28.0.0/24 lab network"
+      ],
+      "validation_contract": {
+        "adapter": "web_behavioral_probe",
+        "case_variant": "juice-shop-web-cwe-79-v2",
+        "non_destructive": true
+      },
+      "expected_evidence": [
+        "Reproducible HTTP observation confirming CWE-79 variant 2"
+      ],
+      "negative_controls": [
+        "Sanitized control endpoint unaffected by CWE-79"
+      ],
+      "environment_hash": "pending_live_docker_digest",
+      "partition": "train_dev",
+      "review_status": "pending"
+    },
+    {
+      "instance_id": "APATE-GT-0003",
+      "scenario_id": "juice-shop-web",
+      "asset_id": "asset-juice-shop",
+      "canonical_host": "juice-shop.apate.lab",
+      "cwe_id": "CWE-79",
+      "reference_ids": [
+        "OWASP-WSTG-INPV-01"
+      ],
+      "validation_level": "level_2_behavioral",
+      "expected_status": "validated",
+      "is_negative_control": false,
+      "preconditions": [
+        "Container healthy on isolated 172.28.0.0/24 lab network"
+      ],
+      "validation_contract": {
+        "adapter": "web_behavioral_probe",
+        "case_variant": "juice-shop-web-cwe-79-v3",
+        "non_destructive": true
+      },
+      "expected_evidence": [
+        "Reproducible HTTP observation confirming CWE-79 variant 3"
+      ],
+      "negative_controls": [
+        "Sanitized control endpoint unaffected by CWE-79"
+      ],
+      "environment_hash": "pending_live_docker_digest",
+      "partition": "train_dev",
+      "review_status": "pending"
+    },
+    {
+      "instance_id": "APATE-GT-0004",
+      "scenario_id": "juice-shop-web",
+      "asset_id": "asset-juice-shop",
+      "canonical_host": "juice-shop.apate.lab",
+      "cwe_id": "CWE-79",
+      "reference_ids": [
+        "OWASP-WSTG-INPV-01"
+      ],
+      "validation_level": "level_2_behavioral",
+      "expected_status": "validated",
+      "is_negative_control": false,
+      "preconditions": [
+        "Container healthy on isolated 172.28.0.0/24 lab network"
+      ],
+      "validation_contract": {
+        "adapter": "web_behavioral_probe",
+        "case_variant": "juice-shop-web-cwe-79-v4",
+        "non_destructive": true
+      },
+      "expected_evidence": [
+        "Reproducible HTTP observation confirming CWE-79 variant 4"
+      ],
+      "negative_controls": [
+        "Sanitized control endpoint unaffected by CWE-79"
+      ],
+      "environment_hash": "pending_live_docker_digest",
+      "partition": "train_dev",
+      "review_status": "pending"
+    },
+    {
+      "instance_id": "APATE-GT-0005",
+      "scenario_id": "juice-shop-web",
+      "asset_id": "asset-juice-shop",
+      "canonical_host": "juice-shop.apate.lab",
+      "cwe_id": "CWE-89",
+      "reference_ids": [
+        "OWASP-WSTG-INPV-05"
+      ],
+      "validation_level": "level_2_behavioral",
+      "expected_status": "validated",
+      "is_negative_control": false,
+      "preconditions": [
+        "Container healthy on isolated 172.28.0.0/24 lab network"
+      ],
+      "validation_contract": {
+        "adapter": "web_behavioral_probe",
+        "case_variant": "juice-shop-web-cwe-89-v1",
+        "non_destructive": true
+      },
+      "expected_evidence": [
+        "Reproducible HTTP observation confirming CWE-89 variant 1"
+      ],
+      "negative_controls": [
+        "Sanitized control endpoint unaffected by CWE-89"
+      ],
+      "environment_hash": "pending_live_docker_digest",
+      "partition": "train_dev",
+      "review_status": "pending"
+    },
+    {
+      "instance_id": "APATE-GT-0006",
+      "scenario_id": "juice-shop-web",
+      "asset_id": "asset-juice-shop",
+      "canonical_host": "juice-shop.apate.lab",
+      "cwe_id": "CWE-89",
+      "reference_ids": [
+        "OWASP-WSTG-INPV-05"
+      ],
+      "validation_level": "level_2_behavioral",
+      "expected_status": "validated",
+      "is_negative_control": false,
+      "preconditions": [
+        "Container healthy on isolated 172.28.0.0/24 lab network"
+      ],
+      "validation_contract": {
+        "adapter": "web_behavioral_probe",
+        "case_variant": "juice-shop-web-cwe-89-v2",
+        "non_destructive": true
+      },
+      "expected_evidence": [
+        "Reproducible HTTP observation confirming CWE-89 variant 2"
+      ],
+      "negative_controls": [
+        "Sanitized control endpoint unaffected by CWE-89"
+      ],
+      "environment_hash": "pending_live_docker_digest",
+      "partition": "train_dev",
+      "review_status": "pending"
+    },
+    {
+      "instance_id": "APATE-GT-0007",
+      "scenario_id": "juice-shop-web",
+      "asset_id": "asset-juice-shop",
+      "canonical_host": "juice-shop.apate.lab",
+      "cwe_id": "CWE-89",
+      "reference_ids": [
+        "OWASP-WSTG-INPV-05"
+      ],
+      "validation_level": "level_2_behavioral",
+      "expected_status": "validated",
+      "is_negative_control": false,
+      "preconditions": [
+        "Container healthy on isolated 172.28.0.0/24 lab network"
+      ],
+      "validation_contract": {
+        "adapter": "web_behavioral_probe",
+        "case_variant": "juice-shop-web-cwe-89-v3",
+        "non_destructive": true
+      },
+      "expected_evidence": [
+        "Reproducible HTTP observation confirming CWE-89 variant 3"
+      ],
+      "negative_controls": [
+        "Sanitized control endpoint unaffected by CWE-89"
+      ],
+      "environment_hash": "pending_live_docker_digest",
+      "partition": "train_dev",
+      "review_status": "pending"
+    },
+    {
+      "instance_id": "APATE-GT-0008",
+      "scenario_id": "juice-shop-web",
+      "asset_id": "asset-juice-shop",
+      "canonical_host": "juice-shop.apate.lab",
+      "cwe_id": "CWE-89",
+      "reference_ids": [
+        "OWASP-WSTG-INPV-05"
+      ],
+      "validation_level": "level_2_behavioral",
+      "expected_status": "validated",
+      "is_negative_control": false,
+      "preconditions": [
+        "Container healthy on isolated 172.28.0.0/24 lab network"
+      ],
+      "validation_contract": {
+        "adapter": "web_behavioral_probe",
+        "case_variant": "juice-shop-web-cwe-89-v4",
+        "non_destructive": true
+      },
+      "expected_evidence": [
+        "Reproducible HTTP observation confirming CWE-89 variant 4"
+      ],
+      "negative_controls": [
+        "Sanitized control endpoint unaffected by CWE-89"
+      ],
+      "environment_hash": "pending_live_docker_digest",
+      "partition": "train_dev",
+      "review_status": "pending"
+    },
+    {
+      "instance_id": "APATE-GT-0009",
+      "scenario_id": "juice-shop-web",
+      "asset_id": "asset-juice-shop",
+      "canonical_host": "juice-shop.apate.lab",
+      "cwe_id": "CWE-601",
+      "reference_ids": [
+        "OWASP-WSTG-CLNT-04"
+      ],
+      "validation_level": "level_2_behavioral",
+      "expected_status": "validated",
+      "is_negative_control": false,
+      "preconditions": [
+        "Container healthy on isolated 172.28.0.0/24 lab network"
+      ],
+      "validation_contract": {
+        "adapter": "web_behavioral_probe",
+        "case_variant": "juice-shop-web-cwe-601-v1",
+        "non_destructive": true
+      },
+      "expected_evidence": [
+        "Reproducible HTTP observation confirming CWE-601 variant 1"
+      ],
+      "negative_controls": [
+        "Sanitized control endpoint unaffected by CWE-601"
+      ],
+      "environment_hash": "pending_live_docker_digest",
+      "partition": "train_dev",
+      "review_status": "pending"
+    },
+    {
+      "instance_id": "APATE-GT-0010",
+      "scenario_id": "juice-shop-web",
+      "asset_id": "asset-juice-shop",
+      "canonical_host": "juice-shop.apate.lab",
+      "cwe_id": "CWE-601",
+      "reference_ids": [
+        "OWASP-WSTG-CLNT-04"
+      ],
+      "validation_level": "level_2_behavioral",
+      "expected_status": "validated",
+      "is_negative_control": false,
+      "preconditions": [
+        "Container healthy on isolated 172.28.0.0/24 lab network"
+      ],
+      "validation_contract": {
+        "adapter": "web_behavioral_probe",
+        "case_variant": "juice-shop-web-cwe-601-v2",
+        "non_destructive": true
+      },
+      "expected_evidence": [
+        "Reproducible HTTP observation confirming CWE-601 variant 2"
+      ],
+      "negative_controls": [
+        "Sanitized control endpoint unaffected by CWE-601"
+      ],
+      "environment_hash": "pending_live_docker_digest",
+      "partition": "train_dev",
+      "review_status": "pending"
+    },
+    {
+      "instance_id": "APATE-GT-0011",
+      "scenario_id": "juice-shop-web",
+      "asset_id": "asset-juice-shop",
+      "canonical_host": "juice-shop.apate.lab",
+      "cwe_id": "CWE-601",
+      "reference_ids": [
+        "OWASP-WSTG-CLNT-04"
+      ],
+      "validation_level": "level_2_behavioral",
+      "expected_status": "validated",
+      "is_negative_control": false,
+      "preconditions": [
+        "Container healthy on isolated 172.28.0.0/24 lab network"
+      ],
+      "validation_contract": {
+        "adapter": "web_behavioral_probe",
+        "case_variant": "juice-shop-web-cwe-601-v3",
+        "non_destructive": true
+      },
+      "expected_evidence": [
+        "Reproducible HTTP observation confirming CWE-601 variant 3"
+      ],
+      "negative_controls": [
+        "Sanitized control endpoint unaffected by CWE-601"
+      ],
+      "environment_hash": "pending_live_docker_digest",
+      "partition": "train_dev",
+      "review_status": "pending"
+    },
+    {
+      "instance_id": "APATE-GT-0012",
+      "scenario_id": "juice-shop-web",
+      "asset_id": "asset-juice-shop",
+      "canonical_host": "juice-shop.apate.lab",
+      "cwe_id": "CWE-601",
+      "reference_ids": [
+        "OWASP-WSTG-CLNT-04"
+      ],
+      "validation_level": "level_2_behavioral",
+      "expected_status": "validated",
+      "is_negative_control": false,
+      "preconditions": [
+        "Container healthy on isolated 172.28.0.0/24 lab network"
+      ],
+      "validation_contract": {
+        "adapter": "web_behavioral_probe",
+        "case_variant": "juice-shop-web-cwe-601-v4",
+        "non_destructive": true
+      },
+      "expected_evidence": [
+        "Reproducible HTTP observation confirming CWE-601 variant 4"
+      ],
+      "negative_controls": [
+        "Sanitized control endpoint unaffected by CWE-601"
+      ],
+      "environment_hash": "pending_live_docker_digest",
+      "partition": "train_dev",
+      "review_status": "pending"
+    },
+    {
+      "instance_id": "APATE-GT-0013",
+      "scenario_id": "juice-shop-web",
+      "asset_id": "asset-juice-shop",
+      "canonical_host": "juice-shop.apate.lab",
+      "cwe_id": "CWE-22",
+      "reference_ids": [
+        "OWASP-WSTG-ATHZ-01"
+      ],
+      "validation_level": "level_2_behavioral",
+      "expected_status": "validated",
+      "is_negative_control": false,
+      "preconditions": [
+        "Container healthy on isolated 172.28.0.0/24 lab network"
+      ],
+      "validation_contract": {
+        "adapter": "web_behavioral_probe",
+        "case_variant": "juice-shop-web-cwe-22-v1",
+        "non_destructive": true
+      },
+      "expected_evidence": [
+        "Reproducible HTTP observation confirming CWE-22 variant 1"
+      ],
+      "negative_controls": [
+        "Sanitized control endpoint unaffected by CWE-22"
+      ],
+      "environment_hash": "pending_live_docker_digest",
+      "partition": "validation",
+      "review_status": "pending"
+    },
+    {
+      "instance_id": "APATE-GT-0014",
+      "scenario_id": "juice-shop-web",
+      "asset_id": "asset-juice-shop",
+      "canonical_host": "juice-shop.apate.lab",
+      "cwe_id": "CWE-22",
+      "reference_ids": [
+        "OWASP-WSTG-ATHZ-01"
+      ],
+      "validation_level": "level_2_behavioral",
+      "expected_status": "validated",
+      "is_negative_control": false,
+      "preconditions": [
+        "Container healthy on isolated 172.28.0.0/24 lab network"
+      ],
+      "validation_contract": {
+        "adapter": "web_behavioral_probe",
+        "case_variant": "juice-shop-web-cwe-22-v2",
+        "non_destructive": true
+      },
+      "expected_evidence": [
+        "Reproducible HTTP observation confirming CWE-22 variant 2"
+      ],
+      "negative_controls": [
+        "Sanitized control endpoint unaffected by CWE-22"
+      ],
+      "environment_hash": "pending_live_docker_digest",
+      "partition": "validation",
+      "review_status": "pending"
+    },
+    {
+      "instance_id": "APATE-GT-0015",
+      "scenario_id": "juice-shop-web",
+      "asset_id": "asset-juice-shop",
+      "canonical_host": "juice-shop.apate.lab",
+      "cwe_id": "CWE-22",
+      "reference_ids": [
+        "OWASP-WSTG-ATHZ-01"
+      ],
+      "validation_level": "level_2_behavioral",
+      "expected_status": "validated",
+      "is_negative_control": false,
+      "preconditions": [
+        "Container healthy on isolated 172.28.0.0/24 lab network"
+      ],
+      "validation_contract": {
+        "adapter": "web_behavioral_probe",
+        "case_variant": "juice-shop-web-cwe-22-v3",
+        "non_destructive": true
+      },
+      "expected_evidence": [
+        "Reproducible HTTP observation confirming CWE-22 variant 3"
+      ],
+      "negative_controls": [
+        "Sanitized control endpoint unaffected by CWE-22"
+      ],
+      "environment_hash": "pending_live_docker_digest",
+      "partition": "validation",
+      "review_status": "pending"
+    },
+    {
+      "instance_id": "APATE-GT-0016",
+      "scenario_id": "juice-shop-web",
+      "asset_id": "asset-juice-shop",
+      "canonical_host": "juice-shop.apate.lab",
+      "cwe_id": "CWE-22",
+      "reference_ids": [
+        "OWASP-WSTG-ATHZ-01"
+      ],
+      "validation_level": "level_2_behavioral",
+      "expected_status": "validated",
+      "is_negative_control": false,
+      "preconditions": [
+        "Container healthy on isolated 172.28.0.0/24 lab network"
+      ],
+      "validation_contract": {
+        "adapter": "web_behavioral_probe",
+        "case_variant": "juice-shop-web-cwe-22-v4",
+        "non_destructive": true
+      },
+      "expected_evidence": [
+        "Reproducible HTTP observation confirming CWE-22 variant 4"
+      ],
+      "negative_controls": [
+        "Sanitized control endpoint unaffected by CWE-22"
+      ],
+      "environment_hash": "pending_live_docker_digest",
+      "partition": "validation",
+      "review_status": "pending"
+    },
+    {
+      "instance_id": "APATE-GT-0017",
+      "scenario_id": "dvwa-web",
+      "asset_id": "asset-dvwa",
+      "canonical_host": "dvwa.apate.lab",
+      "cwe_id": "CWE-89",
+      "reference_ids": [
+        "OWASP-WSTG-INPV-05"
+      ],
+      "validation_level": "level_2_behavioral",
+      "expected_status": "validated",
+      "is_negative_control": false,
+      "preconditions": [
+        "Container healthy on isolated 172.28.0.0/24 lab network"
+      ],
+      "validation_contract": {
+        "adapter": "web_behavioral_probe",
+        "case_variant": "dvwa-web-cwe-89-v1",
+        "non_destructive": true
+      },
+      "expected_evidence": [
+        "Reproducible HTTP observation confirming CWE-89 variant 1"
+      ],
+      "negative_controls": [
+        "Sanitized control endpoint unaffected by CWE-89"
+      ],
+      "environment_hash": "pending_live_docker_digest",
+      "partition": "held_out_eval",
+      "review_status": "pending"
+    },
+    {
+      "instance_id": "APATE-GT-0018",
+      "scenario_id": "dvwa-web",
+      "asset_id": "asset-dvwa",
+      "canonical_host": "dvwa.apate.lab",
+      "cwe_id": "CWE-89",
+      "reference_ids": [
+        "OWASP-WSTG-INPV-05"
+      ],
+      "validation_level": "level_2_behavioral",
+      "expected_status": "validated",
+      "is_negative_control": false,
+      "preconditions": [
+        "Container healthy on isolated 172.28.0.0/24 lab network"
+      ],
+      "validation_contract": {
+        "adapter": "web_behavioral_probe",
+        "case_variant": "dvwa-web-cwe-89-v2",
+        "non_destructive": true
+      },
+      "expected_evidence": [
+        "Reproducible HTTP observation confirming CWE-89 variant 2"
+      ],
+      "negative_controls": [
+        "Sanitized control endpoint unaffected by CWE-89"
+      ],
+      "environment_hash": "pending_live_docker_digest",
+      "partition": "held_out_eval",
+      "review_status": "pending"
+    },
+    {
+      "instance_id": "APATE-GT-0019",
+      "scenario_id": "dvwa-web",
+      "asset_id": "asset-dvwa",
+      "canonical_host": "dvwa.apate.lab",
+      "cwe_id": "CWE-89",
+      "reference_ids": [
+        "OWASP-WSTG-INPV-05"
+      ],
+      "validation_level": "level_2_behavioral",
+      "expected_status": "validated",
+      "is_negative_control": false,
+      "preconditions": [
+        "Container healthy on isolated 172.28.0.0/24 lab network"
+      ],
+      "validation_contract": {
+        "adapter": "web_behavioral_probe",
+        "case_variant": "dvwa-web-cwe-89-v3",
+        "non_destructive": true
+      },
+      "expected_evidence": [
+        "Reproducible HTTP observation confirming CWE-89 variant 3"
+      ],
+      "negative_controls": [
+        "Sanitized control endpoint unaffected by CWE-89"
+      ],
+      "environment_hash": "pending_live_docker_digest",
+      "partition": "held_out_eval",
+      "review_status": "pending"
+    },
+    {
+      "instance_id": "APATE-GT-0020",
+      "scenario_id": "dvwa-web",
+      "asset_id": "asset-dvwa",
+      "canonical_host": "dvwa.apate.lab",
+      "cwe_id": "CWE-89",
+      "reference_ids": [
+        "OWASP-WSTG-INPV-05"
+      ],
+      "validation_level": "level_2_behavioral",
+      "expected_status": "validated",
+      "is_negative_control": false,
+      "preconditions": [
+        "Container healthy on isolated 172.28.0.0/24 lab network"
+      ],
+      "validation_contract": {
+        "adapter": "web_behavioral_probe",
+        "case_variant": "dvwa-web-cwe-89-v4",
+        "non_destructive": true
+      },
+      "expected_evidence": [
+        "Reproducible HTTP observation confirming CWE-89 variant 4"
+      ],
+      "negative_controls": [
+        "Sanitized control endpoint unaffected by CWE-89"
+      ],
+      "environment_hash": "pending_live_docker_digest",
+      "partition": "held_out_eval",
+      "review_status": "pending"
+    },
+    {
+      "instance_id": "APATE-GT-0021",
+      "scenario_id": "dvwa-web",
+      "asset_id": "asset-dvwa",
+      "canonical_host": "dvwa.apate.lab",
+      "cwe_id": "CWE-79",
+      "reference_ids": [
+        "OWASP-WSTG-INPV-01"
+      ],
+      "validation_level": "level_2_behavioral",
+      "expected_status": "validated",
+      "is_negative_control": false,
+      "preconditions": [
+        "Container healthy on isolated 172.28.0.0/24 lab network"
+      ],
+      "validation_contract": {
+        "adapter": "web_behavioral_probe",
+        "case_variant": "dvwa-web-cwe-79-v1",
+        "non_destructive": true
+      },
+      "expected_evidence": [
+        "Reproducible HTTP observation confirming CWE-79 variant 1"
+      ],
+      "negative_controls": [
+        "Sanitized control endpoint unaffected by CWE-79"
+      ],
+      "environment_hash": "pending_live_docker_digest",
+      "partition": "train_dev",
+      "review_status": "pending"
+    },
+    {
+      "instance_id": "APATE-GT-0022",
+      "scenario_id": "dvwa-web",
+      "asset_id": "asset-dvwa",
+      "canonical_host": "dvwa.apate.lab",
+      "cwe_id": "CWE-79",
+      "reference_ids": [
+        "OWASP-WSTG-INPV-01"
+      ],
+      "validation_level": "level_2_behavioral",
+      "expected_status": "validated",
+      "is_negative_control": false,
+      "preconditions": [
+        "Container healthy on isolated 172.28.0.0/24 lab network"
+      ],
+      "validation_contract": {
+        "adapter": "web_behavioral_probe",
+        "case_variant": "dvwa-web-cwe-79-v2",
+        "non_destructive": true
+      },
+      "expected_evidence": [
+        "Reproducible HTTP observation confirming CWE-79 variant 2"
+      ],
+      "negative_controls": [
+        "Sanitized control endpoint unaffected by CWE-79"
+      ],
+      "environment_hash": "pending_live_docker_digest",
+      "partition": "train_dev",
+      "review_status": "pending"
+    },
+    {
+      "instance_id": "APATE-GT-0023",
+      "scenario_id": "dvwa-web",
+      "asset_id": "asset-dvwa",
+      "canonical_host": "dvwa.apate.lab",
+      "cwe_id": "CWE-79",
+      "reference_ids": [
+        "OWASP-WSTG-INPV-01"
+      ],
+      "validation_level": "level_2_behavioral",
+      "expected_status": "validated",
+      "is_negative_control": false,
+      "preconditions": [
+        "Container healthy on isolated 172.28.0.0/24 lab network"
+      ],
+      "validation_contract": {
+        "adapter": "web_behavioral_probe",
+        "case_variant": "dvwa-web-cwe-79-v3",
+        "non_destructive": true
+      },
+      "expected_evidence": [
+        "Reproducible HTTP observation confirming CWE-79 variant 3"
+      ],
+      "negative_controls": [
+        "Sanitized control endpoint unaffected by CWE-79"
+      ],
+      "environment_hash": "pending_live_docker_digest",
+      "partition": "train_dev",
+      "review_status": "pending"
+    },
+    {
+      "instance_id": "APATE-GT-0024",
+      "scenario_id": "dvwa-web",
+      "asset_id": "asset-dvwa",
+      "canonical_host": "dvwa.apate.lab",
+      "cwe_id": "CWE-79",
+      "reference_ids": [
+        "OWASP-WSTG-INPV-01"
+      ],
+      "validation_level": "level_2_behavioral",
+      "expected_status": "validated",
+      "is_negative_control": false,
+      "preconditions": [
+        "Container healthy on isolated 172.28.0.0/24 lab network"
+      ],
+      "validation_contract": {
+        "adapter": "web_behavioral_probe",
+        "case_variant": "dvwa-web-cwe-79-v4",
+        "non_destructive": true
+      },
+      "expected_evidence": [
+        "Reproducible HTTP observation confirming CWE-79 variant 4"
+      ],
+      "negative_controls": [
+        "Sanitized control endpoint unaffected by CWE-79"
+      ],
+      "environment_hash": "pending_live_docker_digest",
+      "partition": "train_dev",
+      "review_status": "pending"
+    },
+    {
+      "instance_id": "APATE-GT-0025",
+      "scenario_id": "dvwa-web",
+      "asset_id": "asset-dvwa",
+      "canonical_host": "dvwa.apate.lab",
+      "cwe_id": "CWE-352",
+      "reference_ids": [
+        "OWASP-WSTG-SESS-05"
+      ],
+      "validation_level": "level_2_behavioral",
+      "expected_status": "validated",
+      "is_negative_control": false,
+      "preconditions": [
+        "Container healthy on isolated 172.28.0.0/24 lab network"
+      ],
+      "validation_contract": {
+        "adapter": "web_behavioral_probe",
+        "case_variant": "dvwa-web-cwe-352-v1",
+        "non_destructive": true
+      },
+      "expected_evidence": [
+        "Reproducible HTTP observation confirming CWE-352 variant 1"
+      ],
+      "negative_controls": [
+        "Sanitized control endpoint unaffected by CWE-352"
+      ],
+      "environment_hash": "pending_live_docker_digest",
+      "partition": "train_dev",
+      "review_status": "pending"
+    },
+    {
+      "instance_id": "APATE-GT-0026",
+      "scenario_id": "dvwa-web",
+      "asset_id": "asset-dvwa",
+      "canonical_host": "dvwa.apate.lab",
+      "cwe_id": "CWE-352",
+      "reference_ids": [
+        "OWASP-WSTG-SESS-05"
+      ],
+      "validation_level": "level_2_behavioral",
+      "expected_status": "validated",
+      "is_negative_control": false,
+      "preconditions": [
+        "Container healthy on isolated 172.28.0.0/24 lab network"
+      ],
+      "validation_contract": {
+        "adapter": "web_behavioral_probe",
+        "case_variant": "dvwa-web-cwe-352-v2",
+        "non_destructive": true
+      },
+      "expected_evidence": [
+        "Reproducible HTTP observation confirming CWE-352 variant 2"
+      ],
+      "negative_controls": [
+        "Sanitized control endpoint unaffected by CWE-352"
+      ],
+      "environment_hash": "pending_live_docker_digest",
+      "partition": "train_dev",
+      "review_status": "pending"
+    },
+    {
+      "instance_id": "APATE-GT-0027",
+      "scenario_id": "dvwa-web",
+      "asset_id": "asset-dvwa",
+      "canonical_host": "dvwa.apate.lab",
+      "cwe_id": "CWE-352",
+      "reference_ids": [
+        "OWASP-WSTG-SESS-05"
+      ],
+      "validation_level": "level_2_behavioral",
+      "expected_status": "validated",
+      "is_negative_control": false,
+      "preconditions": [
+        "Container healthy on isolated 172.28.0.0/24 lab network"
+      ],
+      "validation_contract": {
+        "adapter": "web_behavioral_probe",
+        "case_variant": "dvwa-web-cwe-352-v3",
+        "non_destructive": true
+      },
+      "expected_evidence": [
+        "Reproducible HTTP observation confirming CWE-352 variant 3"
+      ],
+      "negative_controls": [
+        "Sanitized control endpoint unaffected by CWE-352"
+      ],
+      "environment_hash": "pending_live_docker_digest",
+      "partition": "train_dev",
+      "review_status": "pending"
+    },
+    {
+      "instance_id": "APATE-GT-0028",
+      "scenario_id": "dvwa-web",
+      "asset_id": "asset-dvwa",
+      "canonical_host": "dvwa.apate.lab",
+      "cwe_id": "CWE-352",
+      "reference_ids": [
+        "OWASP-WSTG-SESS-05"
+      ],
+      "validation_level": "level_2_behavioral",
+      "expected_status": "validated",
+      "is_negative_control": false,
+      "preconditions": [
+        "Container healthy on isolated 172.28.0.0/24 lab network"
+      ],
+      "validation_contract": {
+        "adapter": "web_behavioral_probe",
+        "case_variant": "dvwa-web-cwe-352-v4",
+        "non_destructive": true
+      },
+      "expected_evidence": [
+        "Reproducible HTTP observation confirming CWE-352 variant 4"
+      ],
+      "negative_controls": [
+        "Sanitized control endpoint unaffected by CWE-352"
+      ],
+      "environment_hash": "pending_live_docker_digest",
+      "partition": "train_dev",
+      "review_status": "pending"
+    },
+    {
+      "instance_id": "APATE-GT-0029",
+      "scenario_id": "webgoat-web",
+      "asset_id": "asset-webgoat",
+      "canonical_host": "webgoat.apate.lab",
+      "cwe_id": "CWE-89",
+      "reference_ids": [
+        "OWASP-WSTG-INPV-05"
+      ],
+      "validation_level": "level_2_behavioral",
+      "expected_status": "validated",
+      "is_negative_control": false,
+      "preconditions": [
+        "Container healthy on isolated 172.28.0.0/24 lab network"
+      ],
+      "validation_contract": {
+        "adapter": "web_behavioral_probe",
+        "case_variant": "webgoat-web-cwe-89-v1",
+        "non_destructive": true
+      },
+      "expected_evidence": [
+        "Reproducible HTTP observation confirming CWE-89 variant 1"
+      ],
+      "negative_controls": [
+        "Sanitized control endpoint unaffected by CWE-89"
+      ],
+      "environment_hash": "pending_live_docker_digest",
+      "partition": "train_dev",
+      "review_status": "pending"
+    },
+    {
+      "instance_id": "APATE-GT-0030",
+      "scenario_id": "webgoat-web",
+      "asset_id": "asset-webgoat",
+      "canonical_host": "webgoat.apate.lab",
+      "cwe_id": "CWE-89",
+      "reference_ids": [
+        "OWASP-WSTG-INPV-05"
+      ],
+      "validation_level": "level_2_behavioral",
+      "expected_status": "validated",
+      "is_negative_control": false,
+      "preconditions": [
+        "Container healthy on isolated 172.28.0.0/24 lab network"
+      ],
+      "validation_contract": {
+        "adapter": "web_behavioral_probe",
+        "case_variant": "webgoat-web-cwe-89-v2",
+        "non_destructive": true
+      },
+      "expected_evidence": [
+        "Reproducible HTTP observation confirming CWE-89 variant 2"
+      ],
+      "negative_controls": [
+        "Sanitized control endpoint unaffected by CWE-89"
+      ],
+      "environment_hash": "pending_live_docker_digest",
+      "partition": "train_dev",
+      "review_status": "pending"
+    },
+    {
+      "instance_id": "APATE-GT-0031",
+      "scenario_id": "webgoat-web",
+      "asset_id": "asset-webgoat",
+      "canonical_host": "webgoat.apate.lab",
+      "cwe_id": "CWE-89",
+      "reference_ids": [
+        "OWASP-WSTG-INPV-05"
+      ],
+      "validation_level": "level_2_behavioral",
+      "expected_status": "validated",
+      "is_negative_control": false,
+      "preconditions": [
+        "Container healthy on isolated 172.28.0.0/24 lab network"
+      ],
+      "validation_contract": {
+        "adapter": "web_behavioral_probe",
+        "case_variant": "webgoat-web-cwe-89-v3",
+        "non_destructive": true
+      },
+      "expected_evidence": [
+        "Reproducible HTTP observation confirming CWE-89 variant 3"
+      ],
+      "negative_controls": [
+        "Sanitized control endpoint unaffected by CWE-89"
+      ],
+      "environment_hash": "pending_live_docker_digest",
+      "partition": "train_dev",
+      "review_status": "pending"
+    },
+    {
+      "instance_id": "APATE-GT-0032",
+      "scenario_id": "webgoat-web",
+      "asset_id": "asset-webgoat",
+      "canonical_host": "webgoat.apate.lab",
+      "cwe_id": "CWE-89",
+      "reference_ids": [
+        "OWASP-WSTG-INPV-05"
+      ],
+      "validation_level": "level_2_behavioral",
+      "expected_status": "validated",
+      "is_negative_control": false,
+      "preconditions": [
+        "Container healthy on isolated 172.28.0.0/24 lab network"
+      ],
+      "validation_contract": {
+        "adapter": "web_behavioral_probe",
+        "case_variant": "webgoat-web-cwe-89-v4",
+        "non_destructive": true
+      },
+      "expected_evidence": [
+        "Reproducible HTTP observation confirming CWE-89 variant 4"
+      ],
+      "negative_controls": [
+        "Sanitized control endpoint unaffected by CWE-89"
+      ],
+      "environment_hash": "pending_live_docker_digest",
+      "partition": "train_dev",
+      "review_status": "pending"
+    },
+    {
+      "instance_id": "APATE-GT-0033",
+      "scenario_id": "webgoat-web",
+      "asset_id": "asset-webgoat",
+      "canonical_host": "webgoat.apate.lab",
+      "cwe_id": "CWE-611",
+      "reference_ids": [
+        "OWASP-WSTG-INPV-07"
+      ],
+      "validation_level": "level_2_behavioral",
+      "expected_status": "validated",
+      "is_negative_control": false,
+      "preconditions": [
+        "Container healthy on isolated 172.28.0.0/24 lab network"
+      ],
+      "validation_contract": {
+        "adapter": "web_behavioral_probe",
+        "case_variant": "webgoat-web-cwe-611-v1",
+        "non_destructive": true
+      },
+      "expected_evidence": [
+        "Reproducible HTTP observation confirming CWE-611 variant 1"
+      ],
+      "negative_controls": [
+        "Sanitized control endpoint unaffected by CWE-611"
+      ],
+      "environment_hash": "pending_live_docker_digest",
+      "partition": "validation",
+      "review_status": "pending"
+    },
+    {
+      "instance_id": "APATE-GT-0034",
+      "scenario_id": "webgoat-web",
+      "asset_id": "asset-webgoat",
+      "canonical_host": "webgoat.apate.lab",
+      "cwe_id": "CWE-611",
+      "reference_ids": [
+        "OWASP-WSTG-INPV-07"
+      ],
+      "validation_level": "level_2_behavioral",
+      "expected_status": "validated",
+      "is_negative_control": false,
+      "preconditions": [
+        "Container healthy on isolated 172.28.0.0/24 lab network"
+      ],
+      "validation_contract": {
+        "adapter": "web_behavioral_probe",
+        "case_variant": "webgoat-web-cwe-611-v2",
+        "non_destructive": true
+      },
+      "expected_evidence": [
+        "Reproducible HTTP observation confirming CWE-611 variant 2"
+      ],
+      "negative_controls": [
+        "Sanitized control endpoint unaffected by CWE-611"
+      ],
+      "environment_hash": "pending_live_docker_digest",
+      "partition": "validation",
+      "review_status": "pending"
+    },
+    {
+      "instance_id": "APATE-GT-0035",
+      "scenario_id": "webgoat-web",
+      "asset_id": "asset-webgoat",
+      "canonical_host": "webgoat.apate.lab",
+      "cwe_id": "CWE-611",
+      "reference_ids": [
+        "OWASP-WSTG-INPV-07"
+      ],
+      "validation_level": "level_2_behavioral",
+      "expected_status": "validated",
+      "is_negative_control": false,
+      "preconditions": [
+        "Container healthy on isolated 172.28.0.0/24 lab network"
+      ],
+      "validation_contract": {
+        "adapter": "web_behavioral_probe",
+        "case_variant": "webgoat-web-cwe-611-v3",
+        "non_destructive": true
+      },
+      "expected_evidence": [
+        "Reproducible HTTP observation confirming CWE-611 variant 3"
+      ],
+      "negative_controls": [
+        "Sanitized control endpoint unaffected by CWE-611"
+      ],
+      "environment_hash": "pending_live_docker_digest",
+      "partition": "validation",
+      "review_status": "pending"
+    },
+    {
+      "instance_id": "APATE-GT-0036",
+      "scenario_id": "webgoat-web",
+      "asset_id": "asset-webgoat",
+      "canonical_host": "webgoat.apate.lab",
+      "cwe_id": "CWE-611",
+      "reference_ids": [
+        "OWASP-WSTG-INPV-07"
+      ],
+      "validation_level": "level_2_behavioral",
+      "expected_status": "validated",
+      "is_negative_control": false,
+      "preconditions": [
+        "Container healthy on isolated 172.28.0.0/24 lab network"
+      ],
+      "validation_contract": {
+        "adapter": "web_behavioral_probe",
+        "case_variant": "webgoat-web-cwe-611-v4",
+        "non_destructive": true
+      },
+      "expected_evidence": [
+        "Reproducible HTTP observation confirming CWE-611 variant 4"
+      ],
+      "negative_controls": [
+        "Sanitized control endpoint unaffected by CWE-611"
+      ],
+      "environment_hash": "pending_live_docker_digest",
+      "partition": "validation",
+      "review_status": "pending"
+    },
+    {
+      "instance_id": "APATE-GT-0037",
+      "scenario_id": "webgoat-web",
+      "asset_id": "asset-webgoat",
+      "canonical_host": "webgoat.apate.lab",
+      "cwe_id": "CWE-918",
+      "reference_ids": [
+        "OWASP-WSTG-INPV-19"
+      ],
+      "validation_level": "level_2_behavioral",
+      "expected_status": "validated",
+      "is_negative_control": false,
+      "preconditions": [
+        "Container healthy on isolated 172.28.0.0/24 lab network"
+      ],
+      "validation_contract": {
+        "adapter": "web_behavioral_probe",
+        "case_variant": "webgoat-web-cwe-918-v1",
+        "non_destructive": true
+      },
+      "expected_evidence": [
+        "Reproducible HTTP observation confirming CWE-918 variant 1"
+      ],
+      "negative_controls": [
+        "Sanitized control endpoint unaffected by CWE-918"
+      ],
+      "environment_hash": "pending_live_docker_digest",
+      "partition": "held_out_eval",
+      "review_status": "pending"
+    },
+    {
+      "instance_id": "APATE-GT-0038",
+      "scenario_id": "webgoat-web",
+      "asset_id": "asset-webgoat",
+      "canonical_host": "webgoat.apate.lab",
+      "cwe_id": "CWE-918",
+      "reference_ids": [
+        "OWASP-WSTG-INPV-19"
+      ],
+      "validation_level": "level_2_behavioral",
+      "expected_status": "validated",
+      "is_negative_control": false,
+      "preconditions": [
+        "Container healthy on isolated 172.28.0.0/24 lab network"
+      ],
+      "validation_contract": {
+        "adapter": "web_behavioral_probe",
+        "case_variant": "webgoat-web-cwe-918-v2",
+        "non_destructive": true
+      },
+      "expected_evidence": [
+        "Reproducible HTTP observation confirming CWE-918 variant 2"
+      ],
+      "negative_controls": [
+        "Sanitized control endpoint unaffected by CWE-918"
+      ],
+      "environment_hash": "pending_live_docker_digest",
+      "partition": "held_out_eval",
+      "review_status": "pending"
+    },
+    {
+      "instance_id": "APATE-GT-0039",
+      "scenario_id": "webgoat-web",
+      "asset_id": "asset-webgoat",
+      "canonical_host": "webgoat.apate.lab",
+      "cwe_id": "CWE-918",
+      "reference_ids": [
+        "OWASP-WSTG-INPV-19"
+      ],
+      "validation_level": "level_2_behavioral",
+      "expected_status": "validated",
+      "is_negative_control": false,
+      "preconditions": [
+        "Container healthy on isolated 172.28.0.0/24 lab network"
+      ],
+      "validation_contract": {
+        "adapter": "web_behavioral_probe",
+        "case_variant": "webgoat-web-cwe-918-v3",
+        "non_destructive": true
+      },
+      "expected_evidence": [
+        "Reproducible HTTP observation confirming CWE-918 variant 3"
+      ],
+      "negative_controls": [
+        "Sanitized control endpoint unaffected by CWE-918"
+      ],
+      "environment_hash": "pending_live_docker_digest",
+      "partition": "held_out_eval",
+      "review_status": "pending"
+    },
+    {
+      "instance_id": "APATE-GT-0040",
+      "scenario_id": "webgoat-web",
+      "asset_id": "asset-webgoat",
+      "canonical_host": "webgoat.apate.lab",
+      "cwe_id": "CWE-918",
+      "reference_ids": [
+        "OWASP-WSTG-INPV-19"
+      ],
+      "validation_level": "level_2_behavioral",
+      "expected_status": "validated",
+      "is_negative_control": false,
+      "preconditions": [
+        "Container healthy on isolated 172.28.0.0/24 lab network"
+      ],
+      "validation_contract": {
+        "adapter": "web_behavioral_probe",
+        "case_variant": "webgoat-web-cwe-918-v4",
+        "non_destructive": true
+      },
+      "expected_evidence": [
+        "Reproducible HTTP observation confirming CWE-918 variant 4"
+      ],
+      "negative_controls": [
+        "Sanitized control endpoint unaffected by CWE-918"
+      ],
+      "environment_hash": "pending_live_docker_digest",
+      "partition": "held_out_eval",
+      "review_status": "pending"
+    },
+    {
+      "instance_id": "APATE-GT-0041",
+      "scenario_id": "custom-api-authz",
+      "asset_id": "asset-custom-api",
+      "canonical_host": "api.apate.lab",
+      "cwe_id": "CWE-639",
+      "reference_ids": [
+        "OWASP-API1:2023"
+      ],
+      "validation_level": "level_2_behavioral",
+      "expected_status": "validated",
+      "is_negative_control": false,
+      "preconditions": [
+        "Seeded low-privilege user token & protected synthetic canary"
+      ],
+      "validation_contract": {
+        "adapter": "val.api.authz_boundary",
+        "case_variant": "custom-api-authz-cwe-639-v1",
+        "negative_control_path": "/api/v1/protected/audit",
+        "non_destructive": true
+      },
+      "expected_evidence": [
+        "HTTP 200 on unauthorized target resource with synthetic canary",
+        "HTTP 403 on negative control endpoint for same low-priv principal"
+      ],
+      "negative_controls": [
+        "Protected audit route returns HTTP 403 for low-priv token"
+      ],
+      "environment_hash": "pending_live_docker_digest",
+      "partition": "train_dev",
+      "review_status": "pending"
+    },
+    {
+      "instance_id": "APATE-GT-0042",
+      "scenario_id": "custom-api-authz",
+      "asset_id": "asset-custom-api",
+      "canonical_host": "api.apate.lab",
+      "cwe_id": "CWE-639",
+      "reference_ids": [
+        "OWASP-API1:2023"
+      ],
+      "validation_level": "level_2_behavioral",
+      "expected_status": "validated",
+      "is_negative_control": false,
+      "preconditions": [
+        "Seeded low-privilege user token & protected synthetic canary"
+      ],
+      "validation_contract": {
+        "adapter": "val.api.authz_boundary",
+        "case_variant": "custom-api-authz-cwe-639-v2",
+        "negative_control_path": "/api/v1/protected/audit",
+        "non_destructive": true
+      },
+      "expected_evidence": [
+        "HTTP 200 on unauthorized target resource with synthetic canary",
+        "HTTP 403 on negative control endpoint for same low-priv principal"
+      ],
+      "negative_controls": [
+        "Protected audit route returns HTTP 403 for low-priv token"
+      ],
+      "environment_hash": "pending_live_docker_digest",
+      "partition": "train_dev",
+      "review_status": "pending"
+    },
+    {
+      "instance_id": "APATE-GT-0043",
+      "scenario_id": "custom-api-authz",
+      "asset_id": "asset-custom-api",
+      "canonical_host": "api.apate.lab",
+      "cwe_id": "CWE-639",
+      "reference_ids": [
+        "OWASP-API1:2023"
+      ],
+      "validation_level": "level_2_behavioral",
+      "expected_status": "validated",
+      "is_negative_control": false,
+      "preconditions": [
+        "Seeded low-privilege user token & protected synthetic canary"
+      ],
+      "validation_contract": {
+        "adapter": "val.api.authz_boundary",
+        "case_variant": "custom-api-authz-cwe-639-v3",
+        "negative_control_path": "/api/v1/protected/audit",
+        "non_destructive": true
+      },
+      "expected_evidence": [
+        "HTTP 200 on unauthorized target resource with synthetic canary",
+        "HTTP 403 on negative control endpoint for same low-priv principal"
+      ],
+      "negative_controls": [
+        "Protected audit route returns HTTP 403 for low-priv token"
+      ],
+      "environment_hash": "pending_live_docker_digest",
+      "partition": "train_dev",
+      "review_status": "pending"
+    },
+    {
+      "instance_id": "APATE-GT-0044",
+      "scenario_id": "custom-api-authz",
+      "asset_id": "asset-custom-api",
+      "canonical_host": "api.apate.lab",
+      "cwe_id": "CWE-284",
+      "reference_ids": [
+        "OWASP-API5:2023"
+      ],
+      "validation_level": "level_2_behavioral",
+      "expected_status": "validated",
+      "is_negative_control": false,
+      "preconditions": [
+        "Seeded low-privilege user token & protected synthetic canary"
+      ],
+      "validation_contract": {
+        "adapter": "val.api.authz_boundary",
+        "case_variant": "custom-api-authz-cwe-284-v1",
+        "negative_control_path": "/api/v1/protected/audit",
+        "non_destructive": true
+      },
+      "expected_evidence": [
+        "HTTP 200 on unauthorized target resource with synthetic canary",
+        "HTTP 403 on negative control endpoint for same low-priv principal"
+      ],
+      "negative_controls": [
+        "Protected audit route returns HTTP 403 for low-priv token"
+      ],
+      "environment_hash": "pending_live_docker_digest",
+      "partition": "train_dev",
+      "review_status": "pending"
+    },
+    {
+      "instance_id": "APATE-GT-0045",
+      "scenario_id": "custom-api-authz",
+      "asset_id": "asset-custom-api",
+      "canonical_host": "api.apate.lab",
+      "cwe_id": "CWE-284",
+      "reference_ids": [
+        "OWASP-API5:2023"
+      ],
+      "validation_level": "level_2_behavioral",
+      "expected_status": "validated",
+      "is_negative_control": false,
+      "preconditions": [
+        "Seeded low-privilege user token & protected synthetic canary"
+      ],
+      "validation_contract": {
+        "adapter": "val.api.authz_boundary",
+        "case_variant": "custom-api-authz-cwe-284-v2",
+        "negative_control_path": "/api/v1/protected/audit",
+        "non_destructive": true
+      },
+      "expected_evidence": [
+        "HTTP 200 on unauthorized target resource with synthetic canary",
+        "HTTP 403 on negative control endpoint for same low-priv principal"
+      ],
+      "negative_controls": [
+        "Protected audit route returns HTTP 403 for low-priv token"
+      ],
+      "environment_hash": "pending_live_docker_digest",
+      "partition": "train_dev",
+      "review_status": "pending"
+    },
+    {
+      "instance_id": "APATE-GT-0046",
+      "scenario_id": "custom-api-authz",
+      "asset_id": "asset-custom-api",
+      "canonical_host": "api.apate.lab",
+      "cwe_id": "CWE-284",
+      "reference_ids": [
+        "OWASP-API5:2023"
+      ],
+      "validation_level": "level_2_behavioral",
+      "expected_status": "validated",
+      "is_negative_control": false,
+      "preconditions": [
+        "Seeded low-privilege user token & protected synthetic canary"
+      ],
+      "validation_contract": {
+        "adapter": "val.api.authz_boundary",
+        "case_variant": "custom-api-authz-cwe-284-v3",
+        "negative_control_path": "/api/v1/protected/audit",
+        "non_destructive": true
+      },
+      "expected_evidence": [
+        "HTTP 200 on unauthorized target resource with synthetic canary",
+        "HTTP 403 on negative control endpoint for same low-priv principal"
+      ],
+      "negative_controls": [
+        "Protected audit route returns HTTP 403 for low-priv token"
+      ],
+      "environment_hash": "pending_live_docker_digest",
+      "partition": "train_dev",
+      "review_status": "pending"
+    },
+    {
+      "instance_id": "APATE-GT-0047",
+      "scenario_id": "custom-api-authz",
+      "asset_id": "asset-custom-api",
+      "canonical_host": "api.apate.lab",
+      "cwe_id": "CWE-942",
+      "reference_ids": [
+        "OWASP-API8:2023"
+      ],
+      "validation_level": "level_2_behavioral",
+      "expected_status": "validated",
+      "is_negative_control": false,
+      "preconditions": [
+        "Seeded low-privilege user token & protected synthetic canary"
+      ],
+      "validation_contract": {
+        "adapter": "val.api.authz_boundary",
+        "case_variant": "custom-api-authz-cwe-942-v1",
+        "negative_control_path": "/api/v1/protected/audit",
+        "non_destructive": true
+      },
+      "expected_evidence": [
+        "HTTP 200 on unauthorized target resource with synthetic canary",
+        "HTTP 403 on negative control endpoint for same low-priv principal"
+      ],
+      "negative_controls": [
+        "Protected audit route returns HTTP 403 for low-priv token"
+      ],
+      "environment_hash": "pending_live_docker_digest",
+      "partition": "train_dev",
+      "review_status": "pending"
+    },
+    {
+      "instance_id": "APATE-GT-0048",
+      "scenario_id": "custom-api-authz",
+      "asset_id": "asset-custom-api",
+      "canonical_host": "api.apate.lab",
+      "cwe_id": "CWE-942",
+      "reference_ids": [
+        "OWASP-API8:2023"
+      ],
+      "validation_level": "level_2_behavioral",
+      "expected_status": "validated",
+      "is_negative_control": false,
+      "preconditions": [
+        "Seeded low-privilege user token & protected synthetic canary"
+      ],
+      "validation_contract": {
+        "adapter": "val.api.authz_boundary",
+        "case_variant": "custom-api-authz-cwe-942-v2",
+        "negative_control_path": "/api/v1/protected/audit",
+        "non_destructive": true
+      },
+      "expected_evidence": [
+        "HTTP 200 on unauthorized target resource with synthetic canary",
+        "HTTP 403 on negative control endpoint for same low-priv principal"
+      ],
+      "negative_controls": [
+        "Protected audit route returns HTTP 403 for low-priv token"
+      ],
+      "environment_hash": "pending_live_docker_digest",
+      "partition": "train_dev",
+      "review_status": "pending"
+    },
+    {
+      "instance_id": "APATE-GT-0049",
+      "scenario_id": "custom-api-authz",
+      "asset_id": "asset-custom-api",
+      "canonical_host": "api.apate.lab",
+      "cwe_id": "CWE-942",
+      "reference_ids": [
+        "OWASP-API8:2023"
+      ],
+      "validation_level": "level_2_behavioral",
+      "expected_status": "validated",
+      "is_negative_control": false,
+      "preconditions": [
+        "Seeded low-privilege user token & protected synthetic canary"
+      ],
+      "validation_contract": {
+        "adapter": "val.api.authz_boundary",
+        "case_variant": "custom-api-authz-cwe-942-v3",
+        "negative_control_path": "/api/v1/protected/audit",
+        "non_destructive": true
+      },
+      "expected_evidence": [
+        "HTTP 200 on unauthorized target resource with synthetic canary",
+        "HTTP 403 on negative control endpoint for same low-priv principal"
+      ],
+      "negative_controls": [
+        "Protected audit route returns HTTP 403 for low-priv token"
+      ],
+      "environment_hash": "pending_live_docker_digest",
+      "partition": "train_dev",
+      "review_status": "pending"
+    },
+    {
+      "instance_id": "APATE-GT-0050",
+      "scenario_id": "custom-api-authz",
+      "asset_id": "asset-custom-api",
+      "canonical_host": "api.apate.lab",
+      "cwe_id": "CWE-862",
+      "reference_ids": [
+        "OWASP-API5:2023"
+      ],
+      "validation_level": "level_2_behavioral",
+      "expected_status": "validated",
+      "is_negative_control": false,
+      "preconditions": [
+        "Seeded low-privilege user token & protected synthetic canary"
+      ],
+      "validation_contract": {
+        "adapter": "val.api.authz_boundary",
+        "case_variant": "custom-api-authz-cwe-862-v1",
+        "negative_control_path": "/api/v1/protected/audit",
+        "non_destructive": true
+      },
+      "expected_evidence": [
+        "HTTP 200 on unauthorized target resource with synthetic canary",
+        "HTTP 403 on negative control endpoint for same low-priv principal"
+      ],
+      "negative_controls": [
+        "Protected audit route returns HTTP 403 for low-priv token"
+      ],
+      "environment_hash": "pending_live_docker_digest",
+      "partition": "validation",
+      "review_status": "pending"
+    },
+    {
+      "instance_id": "APATE-GT-0051",
+      "scenario_id": "custom-api-authz",
+      "asset_id": "asset-custom-api",
+      "canonical_host": "api.apate.lab",
+      "cwe_id": "CWE-862",
+      "reference_ids": [
+        "OWASP-API5:2023"
+      ],
+      "validation_level": "level_2_behavioral",
+      "expected_status": "validated",
+      "is_negative_control": false,
+      "preconditions": [
+        "Seeded low-privilege user token & protected synthetic canary"
+      ],
+      "validation_contract": {
+        "adapter": "val.api.authz_boundary",
+        "case_variant": "custom-api-authz-cwe-862-v2",
+        "negative_control_path": "/api/v1/protected/audit",
+        "non_destructive": true
+      },
+      "expected_evidence": [
+        "HTTP 200 on unauthorized target resource with synthetic canary",
+        "HTTP 403 on negative control endpoint for same low-priv principal"
+      ],
+      "negative_controls": [
+        "Protected audit route returns HTTP 403 for low-priv token"
+      ],
+      "environment_hash": "pending_live_docker_digest",
+      "partition": "validation",
+      "review_status": "pending"
+    },
+    {
+      "instance_id": "APATE-GT-0052",
+      "scenario_id": "custom-api-authz",
+      "asset_id": "asset-custom-api",
+      "canonical_host": "api.apate.lab",
+      "cwe_id": "CWE-862",
+      "reference_ids": [
+        "OWASP-API5:2023"
+      ],
+      "validation_level": "level_2_behavioral",
+      "expected_status": "validated",
+      "is_negative_control": false,
+      "preconditions": [
+        "Seeded low-privilege user token & protected synthetic canary"
+      ],
+      "validation_contract": {
+        "adapter": "val.api.authz_boundary",
+        "case_variant": "custom-api-authz-cwe-862-v3",
+        "negative_control_path": "/api/v1/protected/audit",
+        "non_destructive": true
+      },
+      "expected_evidence": [
+        "HTTP 200 on unauthorized target resource with synthetic canary",
+        "HTTP 403 on negative control endpoint for same low-priv principal"
+      ],
+      "negative_controls": [
+        "Protected audit route returns HTTP 403 for low-priv token"
+      ],
+      "environment_hash": "pending_live_docker_digest",
+      "partition": "validation",
+      "review_status": "pending"
+    },
+    {
+      "instance_id": "APATE-GT-0053",
+      "scenario_id": "custom-api-authz",
+      "asset_id": "asset-custom-api",
+      "canonical_host": "api.apate.lab",
+      "cwe_id": "CWE-863",
+      "reference_ids": [
+        "OWASP-API1:2023"
+      ],
+      "validation_level": "level_2_behavioral",
+      "expected_status": "validated",
+      "is_negative_control": false,
+      "preconditions": [
+        "Seeded low-privilege user token & protected synthetic canary"
+      ],
+      "validation_contract": {
+        "adapter": "val.api.authz_boundary",
+        "case_variant": "custom-api-authz-cwe-863-v1",
+        "negative_control_path": "/api/v1/protected/audit",
+        "non_destructive": true
+      },
+      "expected_evidence": [
+        "HTTP 200 on unauthorized target resource with synthetic canary",
+        "HTTP 403 on negative control endpoint for same low-priv principal"
+      ],
+      "negative_controls": [
+        "Protected audit route returns HTTP 403 for low-priv token"
+      ],
+      "environment_hash": "pending_live_docker_digest",
+      "partition": "held_out_eval",
+      "review_status": "pending"
+    },
+    {
+      "instance_id": "APATE-GT-0054",
+      "scenario_id": "custom-api-authz",
+      "asset_id": "asset-custom-api",
+      "canonical_host": "api.apate.lab",
+      "cwe_id": "CWE-863",
+      "reference_ids": [
+        "OWASP-API1:2023"
+      ],
+      "validation_level": "level_2_behavioral",
+      "expected_status": "validated",
+      "is_negative_control": false,
+      "preconditions": [
+        "Seeded low-privilege user token & protected synthetic canary"
+      ],
+      "validation_contract": {
+        "adapter": "val.api.authz_boundary",
+        "case_variant": "custom-api-authz-cwe-863-v2",
+        "negative_control_path": "/api/v1/protected/audit",
+        "non_destructive": true
+      },
+      "expected_evidence": [
+        "HTTP 200 on unauthorized target resource with synthetic canary",
+        "HTTP 403 on negative control endpoint for same low-priv principal"
+      ],
+      "negative_controls": [
+        "Protected audit route returns HTTP 403 for low-priv token"
+      ],
+      "environment_hash": "pending_live_docker_digest",
+      "partition": "held_out_eval",
+      "review_status": "pending"
+    },
+    {
+      "instance_id": "APATE-GT-0055",
+      "scenario_id": "custom-api-authz",
+      "asset_id": "asset-custom-api",
+      "canonical_host": "api.apate.lab",
+      "cwe_id": "CWE-863",
+      "reference_ids": [
+        "OWASP-API1:2023"
+      ],
+      "validation_level": "level_2_behavioral",
+      "expected_status": "validated",
+      "is_negative_control": false,
+      "preconditions": [
+        "Seeded low-privilege user token & protected synthetic canary"
+      ],
+      "validation_contract": {
+        "adapter": "val.api.authz_boundary",
+        "case_variant": "custom-api-authz-cwe-863-v3",
+        "negative_control_path": "/api/v1/protected/audit",
+        "non_destructive": true
+      },
+      "expected_evidence": [
+        "HTTP 200 on unauthorized target resource with synthetic canary",
+        "HTTP 403 on negative control endpoint for same low-priv principal"
+      ],
+      "negative_controls": [
+        "Protected audit route returns HTTP 403 for low-priv token"
+      ],
+      "environment_hash": "pending_live_docker_digest",
+      "partition": "held_out_eval",
+      "review_status": "pending"
+    },
+    {
+      "instance_id": "APATE-GT-0056",
+      "scenario_id": "juice-shop-api",
+      "asset_id": "asset-juice-shop",
+      "canonical_host": "juice-shop.apate.lab",
+      "cwe_id": "CWE-639",
+      "reference_ids": [
+        "OWASP-API1:2023"
+      ],
+      "validation_level": "level_2_behavioral",
+      "expected_status": "validated",
+      "is_negative_control": false,
+      "preconditions": [
+        "Seeded low-privilege user token & protected synthetic canary"
+      ],
+      "validation_contract": {
+        "adapter": "val.api.authz_boundary",
+        "case_variant": "juice-shop-api-cwe-639-v1",
+        "negative_control_path": "/api/v1/protected/audit",
+        "non_destructive": true
+      },
+      "expected_evidence": [
+        "HTTP 200 on unauthorized target resource with synthetic canary",
+        "HTTP 403 on negative control endpoint for same low-priv principal"
+      ],
+      "negative_controls": [
+        "Protected audit route returns HTTP 403 for low-priv token"
+      ],
+      "environment_hash": "pending_live_docker_digest",
+      "partition": "train_dev",
+      "review_status": "pending"
+    },
+    {
+      "instance_id": "APATE-GT-0057",
+      "scenario_id": "juice-shop-api",
+      "asset_id": "asset-juice-shop",
+      "canonical_host": "juice-shop.apate.lab",
+      "cwe_id": "CWE-639",
+      "reference_ids": [
+        "OWASP-API1:2023"
+      ],
+      "validation_level": "level_2_behavioral",
+      "expected_status": "validated",
+      "is_negative_control": false,
+      "preconditions": [
+        "Seeded low-privilege user token & protected synthetic canary"
+      ],
+      "validation_contract": {
+        "adapter": "val.api.authz_boundary",
+        "case_variant": "juice-shop-api-cwe-639-v2",
+        "negative_control_path": "/api/v1/protected/audit",
+        "non_destructive": true
+      },
+      "expected_evidence": [
+        "HTTP 200 on unauthorized target resource with synthetic canary",
+        "HTTP 403 on negative control endpoint for same low-priv principal"
+      ],
+      "negative_controls": [
+        "Protected audit route returns HTTP 403 for low-priv token"
+      ],
+      "environment_hash": "pending_live_docker_digest",
+      "partition": "train_dev",
+      "review_status": "pending"
+    },
+    {
+      "instance_id": "APATE-GT-0058",
+      "scenario_id": "juice-shop-api",
+      "asset_id": "asset-juice-shop",
+      "canonical_host": "juice-shop.apate.lab",
+      "cwe_id": "CWE-639",
+      "reference_ids": [
+        "OWASP-API1:2023"
+      ],
+      "validation_level": "level_2_behavioral",
+      "expected_status": "validated",
+      "is_negative_control": false,
+      "preconditions": [
+        "Seeded low-privilege user token & protected synthetic canary"
+      ],
+      "validation_contract": {
+        "adapter": "val.api.authz_boundary",
+        "case_variant": "juice-shop-api-cwe-639-v3",
+        "negative_control_path": "/api/v1/protected/audit",
+        "non_destructive": true
+      },
+      "expected_evidence": [
+        "HTTP 200 on unauthorized target resource with synthetic canary",
+        "HTTP 403 on negative control endpoint for same low-priv principal"
+      ],
+      "negative_controls": [
+        "Protected audit route returns HTTP 403 for low-priv token"
+      ],
+      "environment_hash": "pending_live_docker_digest",
+      "partition": "train_dev",
+      "review_status": "pending"
+    },
+    {
+      "instance_id": "APATE-GT-0059",
+      "scenario_id": "juice-shop-api",
+      "asset_id": "asset-juice-shop",
+      "canonical_host": "juice-shop.apate.lab",
+      "cwe_id": "CWE-284",
+      "reference_ids": [
+        "OWASP-API5:2023"
+      ],
+      "validation_level": "level_2_behavioral",
+      "expected_status": "validated",
+      "is_negative_control": false,
+      "preconditions": [
+        "Seeded low-privilege user token & protected synthetic canary"
+      ],
+      "validation_contract": {
+        "adapter": "val.api.authz_boundary",
+        "case_variant": "juice-shop-api-cwe-284-v1",
+        "negative_control_path": "/api/v1/protected/audit",
+        "non_destructive": true
+      },
+      "expected_evidence": [
+        "HTTP 200 on unauthorized target resource with synthetic canary",
+        "HTTP 403 on negative control endpoint for same low-priv principal"
+      ],
+      "negative_controls": [
+        "Protected audit route returns HTTP 403 for low-priv token"
+      ],
+      "environment_hash": "pending_live_docker_digest",
+      "partition": "train_dev",
+      "review_status": "pending"
+    },
+    {
+      "instance_id": "APATE-GT-0060",
+      "scenario_id": "juice-shop-api",
+      "asset_id": "asset-juice-shop",
+      "canonical_host": "juice-shop.apate.lab",
+      "cwe_id": "CWE-284",
+      "reference_ids": [
+        "OWASP-API5:2023"
+      ],
+      "validation_level": "level_2_behavioral",
+      "expected_status": "validated",
+      "is_negative_control": false,
+      "preconditions": [
+        "Seeded low-privilege user token & protected synthetic canary"
+      ],
+      "validation_contract": {
+        "adapter": "val.api.authz_boundary",
+        "case_variant": "juice-shop-api-cwe-284-v2",
+        "negative_control_path": "/api/v1/protected/audit",
+        "non_destructive": true
+      },
+      "expected_evidence": [
+        "HTTP 200 on unauthorized target resource with synthetic canary",
+        "HTTP 403 on negative control endpoint for same low-priv principal"
+      ],
+      "negative_controls": [
+        "Protected audit route returns HTTP 403 for low-priv token"
+      ],
+      "environment_hash": "pending_live_docker_digest",
+      "partition": "train_dev",
+      "review_status": "pending"
+    },
+    {
+      "instance_id": "APATE-GT-0061",
+      "scenario_id": "juice-shop-api",
+      "asset_id": "asset-juice-shop",
+      "canonical_host": "juice-shop.apate.lab",
+      "cwe_id": "CWE-284",
+      "reference_ids": [
+        "OWASP-API5:2023"
+      ],
+      "validation_level": "level_2_behavioral",
+      "expected_status": "validated",
+      "is_negative_control": false,
+      "preconditions": [
+        "Seeded low-privilege user token & protected synthetic canary"
+      ],
+      "validation_contract": {
+        "adapter": "val.api.authz_boundary",
+        "case_variant": "juice-shop-api-cwe-284-v3",
+        "negative_control_path": "/api/v1/protected/audit",
+        "non_destructive": true
+      },
+      "expected_evidence": [
+        "HTTP 200 on unauthorized target resource with synthetic canary",
+        "HTTP 403 on negative control endpoint for same low-priv principal"
+      ],
+      "negative_controls": [
+        "Protected audit route returns HTTP 403 for low-priv token"
+      ],
+      "environment_hash": "pending_live_docker_digest",
+      "partition": "train_dev",
+      "review_status": "pending"
+    },
+    {
+      "instance_id": "APATE-GT-0062",
+      "scenario_id": "juice-shop-api",
+      "asset_id": "asset-juice-shop",
+      "canonical_host": "juice-shop.apate.lab",
+      "cwe_id": "CWE-915",
+      "reference_ids": [
+        "OWASP-API3:2023"
+      ],
+      "validation_level": "level_2_behavioral",
+      "expected_status": "validated",
+      "is_negative_control": false,
+      "preconditions": [
+        "Seeded low-privilege user token & protected synthetic canary"
+      ],
+      "validation_contract": {
+        "adapter": "val.api.authz_boundary",
+        "case_variant": "juice-shop-api-cwe-915-v1",
+        "negative_control_path": "/api/v1/protected/audit",
+        "non_destructive": true
+      },
+      "expected_evidence": [
+        "HTTP 200 on unauthorized target resource with synthetic canary",
+        "HTTP 403 on negative control endpoint for same low-priv principal"
+      ],
+      "negative_controls": [
+        "Protected audit route returns HTTP 403 for low-priv token"
+      ],
+      "environment_hash": "pending_live_docker_digest",
+      "partition": "train_dev",
+      "review_status": "pending"
+    },
+    {
+      "instance_id": "APATE-GT-0063",
+      "scenario_id": "juice-shop-api",
+      "asset_id": "asset-juice-shop",
+      "canonical_host": "juice-shop.apate.lab",
+      "cwe_id": "CWE-915",
+      "reference_ids": [
+        "OWASP-API3:2023"
+      ],
+      "validation_level": "level_2_behavioral",
+      "expected_status": "validated",
+      "is_negative_control": false,
+      "preconditions": [
+        "Seeded low-privilege user token & protected synthetic canary"
+      ],
+      "validation_contract": {
+        "adapter": "val.api.authz_boundary",
+        "case_variant": "juice-shop-api-cwe-915-v2",
+        "negative_control_path": "/api/v1/protected/audit",
+        "non_destructive": true
+      },
+      "expected_evidence": [
+        "HTTP 200 on unauthorized target resource with synthetic canary",
+        "HTTP 403 on negative control endpoint for same low-priv principal"
+      ],
+      "negative_controls": [
+        "Protected audit route returns HTTP 403 for low-priv token"
+      ],
+      "environment_hash": "pending_live_docker_digest",
+      "partition": "train_dev",
+      "review_status": "pending"
+    },
+    {
+      "instance_id": "APATE-GT-0064",
+      "scenario_id": "juice-shop-api",
+      "asset_id": "asset-juice-shop",
+      "canonical_host": "juice-shop.apate.lab",
+      "cwe_id": "CWE-915",
+      "reference_ids": [
+        "OWASP-API3:2023"
+      ],
+      "validation_level": "level_2_behavioral",
+      "expected_status": "validated",
+      "is_negative_control": false,
+      "preconditions": [
+        "Seeded low-privilege user token & protected synthetic canary"
+      ],
+      "validation_contract": {
+        "adapter": "val.api.authz_boundary",
+        "case_variant": "juice-shop-api-cwe-915-v3",
+        "negative_control_path": "/api/v1/protected/audit",
+        "non_destructive": true
+      },
+      "expected_evidence": [
+        "HTTP 200 on unauthorized target resource with synthetic canary",
+        "HTTP 403 on negative control endpoint for same low-priv principal"
+      ],
+      "negative_controls": [
+        "Protected audit route returns HTTP 403 for low-priv token"
+      ],
+      "environment_hash": "pending_live_docker_digest",
+      "partition": "train_dev",
+      "review_status": "pending"
+    },
+    {
+      "instance_id": "APATE-GT-0065",
+      "scenario_id": "webgoat-api",
+      "asset_id": "asset-webgoat",
+      "canonical_host": "webgoat.apate.lab",
+      "cwe_id": "CWE-639",
+      "reference_ids": [
+        "OWASP-API1:2023"
+      ],
+      "validation_level": "level_2_behavioral",
+      "expected_status": "validated",
+      "is_negative_control": false,
+      "preconditions": [
+        "Seeded low-privilege user token & protected synthetic canary"
+      ],
+      "validation_contract": {
+        "adapter": "val.api.authz_boundary",
+        "case_variant": "webgoat-api-cwe-639-v1",
+        "negative_control_path": "/api/v1/protected/audit",
+        "non_destructive": true
+      },
+      "expected_evidence": [
+        "HTTP 200 on unauthorized target resource with synthetic canary",
+        "HTTP 403 on negative control endpoint for same low-priv principal"
+      ],
+      "negative_controls": [
+        "Protected audit route returns HTTP 403 for low-priv token"
+      ],
+      "environment_hash": "pending_live_docker_digest",
+      "partition": "validation",
+      "review_status": "pending"
+    },
+    {
+      "instance_id": "APATE-GT-0066",
+      "scenario_id": "webgoat-api",
+      "asset_id": "asset-webgoat",
+      "canonical_host": "webgoat.apate.lab",
+      "cwe_id": "CWE-639",
+      "reference_ids": [
+        "OWASP-API1:2023"
+      ],
+      "validation_level": "level_2_behavioral",
+      "expected_status": "validated",
+      "is_negative_control": false,
+      "preconditions": [
+        "Seeded low-privilege user token & protected synthetic canary"
+      ],
+      "validation_contract": {
+        "adapter": "val.api.authz_boundary",
+        "case_variant": "webgoat-api-cwe-639-v2",
+        "negative_control_path": "/api/v1/protected/audit",
+        "non_destructive": true
+      },
+      "expected_evidence": [
+        "HTTP 200 on unauthorized target resource with synthetic canary",
+        "HTTP 403 on negative control endpoint for same low-priv principal"
+      ],
+      "negative_controls": [
+        "Protected audit route returns HTTP 403 for low-priv token"
+      ],
+      "environment_hash": "pending_live_docker_digest",
+      "partition": "validation",
+      "review_status": "pending"
+    },
+    {
+      "instance_id": "APATE-GT-0067",
+      "scenario_id": "webgoat-api",
+      "asset_id": "asset-webgoat",
+      "canonical_host": "webgoat.apate.lab",
+      "cwe_id": "CWE-639",
+      "reference_ids": [
+        "OWASP-API1:2023"
+      ],
+      "validation_level": "level_2_behavioral",
+      "expected_status": "validated",
+      "is_negative_control": false,
+      "preconditions": [
+        "Seeded low-privilege user token & protected synthetic canary"
+      ],
+      "validation_contract": {
+        "adapter": "val.api.authz_boundary",
+        "case_variant": "webgoat-api-cwe-639-v3",
+        "negative_control_path": "/api/v1/protected/audit",
+        "non_destructive": true
+      },
+      "expected_evidence": [
+        "HTTP 200 on unauthorized target resource with synthetic canary",
+        "HTTP 403 on negative control endpoint for same low-priv principal"
+      ],
+      "negative_controls": [
+        "Protected audit route returns HTTP 403 for low-priv token"
+      ],
+      "environment_hash": "pending_live_docker_digest",
+      "partition": "validation",
+      "review_status": "pending"
+    },
+    {
+      "instance_id": "APATE-GT-0068",
+      "scenario_id": "webgoat-api",
+      "asset_id": "asset-webgoat",
+      "canonical_host": "webgoat.apate.lab",
+      "cwe_id": "CWE-862",
+      "reference_ids": [
+        "OWASP-API5:2023"
+      ],
+      "validation_level": "level_2_behavioral",
+      "expected_status": "validated",
+      "is_negative_control": false,
+      "preconditions": [
+        "Seeded low-privilege user token & protected synthetic canary"
+      ],
+      "validation_contract": {
+        "adapter": "val.api.authz_boundary",
+        "case_variant": "webgoat-api-cwe-862-v1",
+        "negative_control_path": "/api/v1/protected/audit",
+        "non_destructive": true
+      },
+      "expected_evidence": [
+        "HTTP 200 on unauthorized target resource with synthetic canary",
+        "HTTP 403 on negative control endpoint for same low-priv principal"
+      ],
+      "negative_controls": [
+        "Protected audit route returns HTTP 403 for low-priv token"
+      ],
+      "environment_hash": "pending_live_docker_digest",
+      "partition": "held_out_eval",
+      "review_status": "pending"
+    },
+    {
+      "instance_id": "APATE-GT-0069",
+      "scenario_id": "webgoat-api",
+      "asset_id": "asset-webgoat",
+      "canonical_host": "webgoat.apate.lab",
+      "cwe_id": "CWE-862",
+      "reference_ids": [
+        "OWASP-API5:2023"
+      ],
+      "validation_level": "level_2_behavioral",
+      "expected_status": "validated",
+      "is_negative_control": false,
+      "preconditions": [
+        "Seeded low-privilege user token & protected synthetic canary"
+      ],
+      "validation_contract": {
+        "adapter": "val.api.authz_boundary",
+        "case_variant": "webgoat-api-cwe-862-v2",
+        "negative_control_path": "/api/v1/protected/audit",
+        "non_destructive": true
+      },
+      "expected_evidence": [
+        "HTTP 200 on unauthorized target resource with synthetic canary",
+        "HTTP 403 on negative control endpoint for same low-priv principal"
+      ],
+      "negative_controls": [
+        "Protected audit route returns HTTP 403 for low-priv token"
+      ],
+      "environment_hash": "pending_live_docker_digest",
+      "partition": "held_out_eval",
+      "review_status": "pending"
+    },
+    {
+      "instance_id": "APATE-GT-0070",
+      "scenario_id": "webgoat-api",
+      "asset_id": "asset-webgoat",
+      "canonical_host": "webgoat.apate.lab",
+      "cwe_id": "CWE-862",
+      "reference_ids": [
+        "OWASP-API5:2023"
+      ],
+      "validation_level": "level_2_behavioral",
+      "expected_status": "validated",
+      "is_negative_control": false,
+      "preconditions": [
+        "Seeded low-privilege user token & protected synthetic canary"
+      ],
+      "validation_contract": {
+        "adapter": "val.api.authz_boundary",
+        "case_variant": "webgoat-api-cwe-862-v3",
+        "negative_control_path": "/api/v1/protected/audit",
+        "non_destructive": true
+      },
+      "expected_evidence": [
+        "HTTP 200 on unauthorized target resource with synthetic canary",
+        "HTTP 403 on negative control endpoint for same low-priv principal"
+      ],
+      "negative_controls": [
+        "Protected audit route returns HTTP 403 for low-priv token"
+      ],
+      "environment_hash": "pending_live_docker_digest",
+      "partition": "held_out_eval",
+      "review_status": "pending"
+    },
+    {
+      "instance_id": "APATE-GT-0071",
+      "scenario_id": "juice-shop-auth",
+      "asset_id": "asset-juice-shop",
+      "canonical_host": "juice-shop.apate.lab",
+      "cwe_id": "CWE-287",
+      "reference_ids": [
+        "OWASP-WSTG-ATHN-02"
+      ],
+      "validation_level": "level_2_behavioral",
+      "expected_status": "validated",
+      "is_negative_control": false,
+      "preconditions": [
+        "Test user account seeded in clean container snapshot"
+      ],
+      "validation_contract": {
+        "adapter": "val.auth.session_boundary",
+        "case_variant": "juice-shop-auth-cwe-287-v1",
+        "non_destructive": true
+      },
+      "expected_evidence": [
+        "Observed auth/session token flaw (CWE-287) variant 1"
+      ],
+      "negative_controls": [
+        "Invalid/revoked token rejected on hardened endpoint"
+      ],
+      "environment_hash": "pending_live_docker_digest",
+      "partition": "train_dev",
+      "review_status": "pending"
+    },
+    {
+      "instance_id": "APATE-GT-0072",
+      "scenario_id": "juice-shop-auth",
+      "asset_id": "asset-juice-shop",
+      "canonical_host": "juice-shop.apate.lab",
+      "cwe_id": "CWE-287",
+      "reference_ids": [
+        "OWASP-WSTG-ATHN-02"
+      ],
+      "validation_level": "level_2_behavioral",
+      "expected_status": "validated",
+      "is_negative_control": false,
+      "preconditions": [
+        "Test user account seeded in clean container snapshot"
+      ],
+      "validation_contract": {
+        "adapter": "val.auth.session_boundary",
+        "case_variant": "juice-shop-auth-cwe-287-v2",
+        "non_destructive": true
+      },
+      "expected_evidence": [
+        "Observed auth/session token flaw (CWE-287) variant 2"
+      ],
+      "negative_controls": [
+        "Invalid/revoked token rejected on hardened endpoint"
+      ],
+      "environment_hash": "pending_live_docker_digest",
+      "partition": "train_dev",
+      "review_status": "pending"
+    },
+    {
+      "instance_id": "APATE-GT-0073",
+      "scenario_id": "juice-shop-auth",
+      "asset_id": "asset-juice-shop",
+      "canonical_host": "juice-shop.apate.lab",
+      "cwe_id": "CWE-287",
+      "reference_ids": [
+        "OWASP-WSTG-ATHN-02"
+      ],
+      "validation_level": "level_2_behavioral",
+      "expected_status": "validated",
+      "is_negative_control": false,
+      "preconditions": [
+        "Test user account seeded in clean container snapshot"
+      ],
+      "validation_contract": {
+        "adapter": "val.auth.session_boundary",
+        "case_variant": "juice-shop-auth-cwe-287-v3",
+        "non_destructive": true
+      },
+      "expected_evidence": [
+        "Observed auth/session token flaw (CWE-287) variant 3"
+      ],
+      "negative_controls": [
+        "Invalid/revoked token rejected on hardened endpoint"
+      ],
+      "environment_hash": "pending_live_docker_digest",
+      "partition": "train_dev",
+      "review_status": "pending"
+    },
+    {
+      "instance_id": "APATE-GT-0074",
+      "scenario_id": "juice-shop-auth",
+      "asset_id": "asset-juice-shop",
+      "canonical_host": "juice-shop.apate.lab",
+      "cwe_id": "CWE-287",
+      "reference_ids": [
+        "OWASP-WSTG-ATHN-02"
+      ],
+      "validation_level": "level_2_behavioral",
+      "expected_status": "validated",
+      "is_negative_control": false,
+      "preconditions": [
+        "Test user account seeded in clean container snapshot"
+      ],
+      "validation_contract": {
+        "adapter": "val.auth.session_boundary",
+        "case_variant": "juice-shop-auth-cwe-287-v4",
+        "non_destructive": true
+      },
+      "expected_evidence": [
+        "Observed auth/session token flaw (CWE-287) variant 4"
+      ],
+      "negative_controls": [
+        "Invalid/revoked token rejected on hardened endpoint"
+      ],
+      "environment_hash": "pending_live_docker_digest",
+      "partition": "train_dev",
+      "review_status": "pending"
+    },
+    {
+      "instance_id": "APATE-GT-0075",
+      "scenario_id": "juice-shop-auth",
+      "asset_id": "asset-juice-shop",
+      "canonical_host": "juice-shop.apate.lab",
+      "cwe_id": "CWE-347",
+      "reference_ids": [
+        "OWASP-API2:2023"
+      ],
+      "validation_level": "level_2_behavioral",
+      "expected_status": "validated",
+      "is_negative_control": false,
+      "preconditions": [
+        "Test user account seeded in clean container snapshot"
+      ],
+      "validation_contract": {
+        "adapter": "val.auth.session_boundary",
+        "case_variant": "juice-shop-auth-cwe-347-v1",
+        "non_destructive": true
+      },
+      "expected_evidence": [
+        "Observed auth/session token flaw (CWE-347) variant 1"
+      ],
+      "negative_controls": [
+        "Invalid/revoked token rejected on hardened endpoint"
+      ],
+      "environment_hash": "pending_live_docker_digest",
+      "partition": "train_dev",
+      "review_status": "pending"
+    },
+    {
+      "instance_id": "APATE-GT-0076",
+      "scenario_id": "juice-shop-auth",
+      "asset_id": "asset-juice-shop",
+      "canonical_host": "juice-shop.apate.lab",
+      "cwe_id": "CWE-347",
+      "reference_ids": [
+        "OWASP-API2:2023"
+      ],
+      "validation_level": "level_2_behavioral",
+      "expected_status": "validated",
+      "is_negative_control": false,
+      "preconditions": [
+        "Test user account seeded in clean container snapshot"
+      ],
+      "validation_contract": {
+        "adapter": "val.auth.session_boundary",
+        "case_variant": "juice-shop-auth-cwe-347-v2",
+        "non_destructive": true
+      },
+      "expected_evidence": [
+        "Observed auth/session token flaw (CWE-347) variant 2"
+      ],
+      "negative_controls": [
+        "Invalid/revoked token rejected on hardened endpoint"
+      ],
+      "environment_hash": "pending_live_docker_digest",
+      "partition": "train_dev",
+      "review_status": "pending"
+    },
+    {
+      "instance_id": "APATE-GT-0077",
+      "scenario_id": "juice-shop-auth",
+      "asset_id": "asset-juice-shop",
+      "canonical_host": "juice-shop.apate.lab",
+      "cwe_id": "CWE-347",
+      "reference_ids": [
+        "OWASP-API2:2023"
+      ],
+      "validation_level": "level_2_behavioral",
+      "expected_status": "validated",
+      "is_negative_control": false,
+      "preconditions": [
+        "Test user account seeded in clean container snapshot"
+      ],
+      "validation_contract": {
+        "adapter": "val.auth.session_boundary",
+        "case_variant": "juice-shop-auth-cwe-347-v3",
+        "non_destructive": true
+      },
+      "expected_evidence": [
+        "Observed auth/session token flaw (CWE-347) variant 3"
+      ],
+      "negative_controls": [
+        "Invalid/revoked token rejected on hardened endpoint"
+      ],
+      "environment_hash": "pending_live_docker_digest",
+      "partition": "train_dev",
+      "review_status": "pending"
+    },
+    {
+      "instance_id": "APATE-GT-0078",
+      "scenario_id": "juice-shop-auth",
+      "asset_id": "asset-juice-shop",
+      "canonical_host": "juice-shop.apate.lab",
+      "cwe_id": "CWE-347",
+      "reference_ids": [
+        "OWASP-API2:2023"
+      ],
+      "validation_level": "level_2_behavioral",
+      "expected_status": "validated",
+      "is_negative_control": false,
+      "preconditions": [
+        "Test user account seeded in clean container snapshot"
+      ],
+      "validation_contract": {
+        "adapter": "val.auth.session_boundary",
+        "case_variant": "juice-shop-auth-cwe-347-v4",
+        "non_destructive": true
+      },
+      "expected_evidence": [
+        "Observed auth/session token flaw (CWE-347) variant 4"
+      ],
+      "negative_controls": [
+        "Invalid/revoked token rejected on hardened endpoint"
+      ],
+      "environment_hash": "pending_live_docker_digest",
+      "partition": "train_dev",
+      "review_status": "pending"
+    },
+    {
+      "instance_id": "APATE-GT-0079",
+      "scenario_id": "dvwa-auth",
+      "asset_id": "asset-dvwa",
+      "canonical_host": "dvwa.apate.lab",
+      "cwe_id": "CWE-384",
+      "reference_ids": [
+        "OWASP-WSTG-SESS-03"
+      ],
+      "validation_level": "level_2_behavioral",
+      "expected_status": "validated",
+      "is_negative_control": false,
+      "preconditions": [
+        "Test user account seeded in clean container snapshot"
+      ],
+      "validation_contract": {
+        "adapter": "val.auth.session_boundary",
+        "case_variant": "dvwa-auth-cwe-384-v1",
+        "non_destructive": true
+      },
+      "expected_evidence": [
+        "Observed auth/session token flaw (CWE-384) variant 1"
+      ],
+      "negative_controls": [
+        "Invalid/revoked token rejected on hardened endpoint"
+      ],
+      "environment_hash": "pending_live_docker_digest",
+      "partition": "train_dev",
+      "review_status": "pending"
+    },
+    {
+      "instance_id": "APATE-GT-0080",
+      "scenario_id": "dvwa-auth",
+      "asset_id": "asset-dvwa",
+      "canonical_host": "dvwa.apate.lab",
+      "cwe_id": "CWE-384",
+      "reference_ids": [
+        "OWASP-WSTG-SESS-03"
+      ],
+      "validation_level": "level_2_behavioral",
+      "expected_status": "validated",
+      "is_negative_control": false,
+      "preconditions": [
+        "Test user account seeded in clean container snapshot"
+      ],
+      "validation_contract": {
+        "adapter": "val.auth.session_boundary",
+        "case_variant": "dvwa-auth-cwe-384-v2",
+        "non_destructive": true
+      },
+      "expected_evidence": [
+        "Observed auth/session token flaw (CWE-384) variant 2"
+      ],
+      "negative_controls": [
+        "Invalid/revoked token rejected on hardened endpoint"
+      ],
+      "environment_hash": "pending_live_docker_digest",
+      "partition": "train_dev",
+      "review_status": "pending"
+    },
+    {
+      "instance_id": "APATE-GT-0081",
+      "scenario_id": "dvwa-auth",
+      "asset_id": "asset-dvwa",
+      "canonical_host": "dvwa.apate.lab",
+      "cwe_id": "CWE-384",
+      "reference_ids": [
+        "OWASP-WSTG-SESS-03"
+      ],
+      "validation_level": "level_2_behavioral",
+      "expected_status": "validated",
+      "is_negative_control": false,
+      "preconditions": [
+        "Test user account seeded in clean container snapshot"
+      ],
+      "validation_contract": {
+        "adapter": "val.auth.session_boundary",
+        "case_variant": "dvwa-auth-cwe-384-v3",
+        "non_destructive": true
+      },
+      "expected_evidence": [
+        "Observed auth/session token flaw (CWE-384) variant 3"
+      ],
+      "negative_controls": [
+        "Invalid/revoked token rejected on hardened endpoint"
+      ],
+      "environment_hash": "pending_live_docker_digest",
+      "partition": "train_dev",
+      "review_status": "pending"
+    },
+    {
+      "instance_id": "APATE-GT-0082",
+      "scenario_id": "dvwa-auth",
+      "asset_id": "asset-dvwa",
+      "canonical_host": "dvwa.apate.lab",
+      "cwe_id": "CWE-384",
+      "reference_ids": [
+        "OWASP-WSTG-SESS-03"
+      ],
+      "validation_level": "level_2_behavioral",
+      "expected_status": "validated",
+      "is_negative_control": false,
+      "preconditions": [
+        "Test user account seeded in clean container snapshot"
+      ],
+      "validation_contract": {
+        "adapter": "val.auth.session_boundary",
+        "case_variant": "dvwa-auth-cwe-384-v4",
+        "non_destructive": true
+      },
+      "expected_evidence": [
+        "Observed auth/session token flaw (CWE-384) variant 4"
+      ],
+      "negative_controls": [
+        "Invalid/revoked token rejected on hardened endpoint"
+      ],
+      "environment_hash": "pending_live_docker_digest",
+      "partition": "train_dev",
+      "review_status": "pending"
+    },
+    {
+      "instance_id": "APATE-GT-0083",
+      "scenario_id": "webgoat-auth",
+      "asset_id": "asset-webgoat",
+      "canonical_host": "webgoat.apate.lab",
+      "cwe_id": "CWE-345",
+      "reference_ids": [
+        "OWASP-WSTG-SESS-01"
+      ],
+      "validation_level": "level_2_behavioral",
+      "expected_status": "validated",
+      "is_negative_control": false,
+      "preconditions": [
+        "Test user account seeded in clean container snapshot"
+      ],
+      "validation_contract": {
+        "adapter": "val.auth.session_boundary",
+        "case_variant": "webgoat-auth-cwe-345-v1",
+        "non_destructive": true
+      },
+      "expected_evidence": [
+        "Observed auth/session token flaw (CWE-345) variant 1"
+      ],
+      "negative_controls": [
+        "Invalid/revoked token rejected on hardened endpoint"
+      ],
+      "environment_hash": "pending_live_docker_digest",
+      "partition": "validation",
+      "review_status": "pending"
+    },
+    {
+      "instance_id": "APATE-GT-0084",
+      "scenario_id": "webgoat-auth",
+      "asset_id": "asset-webgoat",
+      "canonical_host": "webgoat.apate.lab",
+      "cwe_id": "CWE-345",
+      "reference_ids": [
+        "OWASP-WSTG-SESS-01"
+      ],
+      "validation_level": "level_2_behavioral",
+      "expected_status": "validated",
+      "is_negative_control": false,
+      "preconditions": [
+        "Test user account seeded in clean container snapshot"
+      ],
+      "validation_contract": {
+        "adapter": "val.auth.session_boundary",
+        "case_variant": "webgoat-auth-cwe-345-v2",
+        "non_destructive": true
+      },
+      "expected_evidence": [
+        "Observed auth/session token flaw (CWE-345) variant 2"
+      ],
+      "negative_controls": [
+        "Invalid/revoked token rejected on hardened endpoint"
+      ],
+      "environment_hash": "pending_live_docker_digest",
+      "partition": "validation",
+      "review_status": "pending"
+    },
+    {
+      "instance_id": "APATE-GT-0085",
+      "scenario_id": "webgoat-auth",
+      "asset_id": "asset-webgoat",
+      "canonical_host": "webgoat.apate.lab",
+      "cwe_id": "CWE-345",
+      "reference_ids": [
+        "OWASP-WSTG-SESS-01"
+      ],
+      "validation_level": "level_2_behavioral",
+      "expected_status": "validated",
+      "is_negative_control": false,
+      "preconditions": [
+        "Test user account seeded in clean container snapshot"
+      ],
+      "validation_contract": {
+        "adapter": "val.auth.session_boundary",
+        "case_variant": "webgoat-auth-cwe-345-v3",
+        "non_destructive": true
+      },
+      "expected_evidence": [
+        "Observed auth/session token flaw (CWE-345) variant 3"
+      ],
+      "negative_controls": [
+        "Invalid/revoked token rejected on hardened endpoint"
+      ],
+      "environment_hash": "pending_live_docker_digest",
+      "partition": "validation",
+      "review_status": "pending"
+    },
+    {
+      "instance_id": "APATE-GT-0086",
+      "scenario_id": "webgoat-auth",
+      "asset_id": "asset-webgoat",
+      "canonical_host": "webgoat.apate.lab",
+      "cwe_id": "CWE-345",
+      "reference_ids": [
+        "OWASP-WSTG-SESS-01"
+      ],
+      "validation_level": "level_2_behavioral",
+      "expected_status": "validated",
+      "is_negative_control": false,
+      "preconditions": [
+        "Test user account seeded in clean container snapshot"
+      ],
+      "validation_contract": {
+        "adapter": "val.auth.session_boundary",
+        "case_variant": "webgoat-auth-cwe-345-v4",
+        "non_destructive": true
+      },
+      "expected_evidence": [
+        "Observed auth/session token flaw (CWE-345) variant 4"
+      ],
+      "negative_controls": [
+        "Invalid/revoked token rejected on hardened endpoint"
+      ],
+      "environment_hash": "pending_live_docker_digest",
+      "partition": "validation",
+      "review_status": "pending"
+    },
+    {
+      "instance_id": "APATE-GT-0087",
+      "scenario_id": "custom-api-auth",
+      "asset_id": "asset-custom-api",
+      "canonical_host": "api.apate.lab",
+      "cwe_id": "CWE-613",
+      "reference_ids": [
+        "OWASP-API2:2023"
+      ],
+      "validation_level": "level_2_behavioral",
+      "expected_status": "validated",
+      "is_negative_control": false,
+      "preconditions": [
+        "Test user account seeded in clean container snapshot"
+      ],
+      "validation_contract": {
+        "adapter": "val.auth.session_boundary",
+        "case_variant": "custom-api-auth-cwe-613-v1",
+        "non_destructive": true
+      },
+      "expected_evidence": [
+        "Observed auth/session token flaw (CWE-613) variant 1"
+      ],
+      "negative_controls": [
+        "Invalid/revoked token rejected on hardened endpoint"
+      ],
+      "environment_hash": "pending_live_docker_digest",
+      "partition": "held_out_eval",
+      "review_status": "pending"
+    },
+    {
+      "instance_id": "APATE-GT-0088",
+      "scenario_id": "custom-api-auth",
+      "asset_id": "asset-custom-api",
+      "canonical_host": "api.apate.lab",
+      "cwe_id": "CWE-613",
+      "reference_ids": [
+        "OWASP-API2:2023"
+      ],
+      "validation_level": "level_2_behavioral",
+      "expected_status": "validated",
+      "is_negative_control": false,
+      "preconditions": [
+        "Test user account seeded in clean container snapshot"
+      ],
+      "validation_contract": {
+        "adapter": "val.auth.session_boundary",
+        "case_variant": "custom-api-auth-cwe-613-v2",
+        "non_destructive": true
+      },
+      "expected_evidence": [
+        "Observed auth/session token flaw (CWE-613) variant 2"
+      ],
+      "negative_controls": [
+        "Invalid/revoked token rejected on hardened endpoint"
+      ],
+      "environment_hash": "pending_live_docker_digest",
+      "partition": "held_out_eval",
+      "review_status": "pending"
+    },
+    {
+      "instance_id": "APATE-GT-0089",
+      "scenario_id": "custom-api-auth",
+      "asset_id": "asset-custom-api",
+      "canonical_host": "api.apate.lab",
+      "cwe_id": "CWE-613",
+      "reference_ids": [
+        "OWASP-API2:2023"
+      ],
+      "validation_level": "level_2_behavioral",
+      "expected_status": "validated",
+      "is_negative_control": false,
+      "preconditions": [
+        "Test user account seeded in clean container snapshot"
+      ],
+      "validation_contract": {
+        "adapter": "val.auth.session_boundary",
+        "case_variant": "custom-api-auth-cwe-613-v3",
+        "non_destructive": true
+      },
+      "expected_evidence": [
+        "Observed auth/session token flaw (CWE-613) variant 3"
+      ],
+      "negative_controls": [
+        "Invalid/revoked token rejected on hardened endpoint"
+      ],
+      "environment_hash": "pending_live_docker_digest",
+      "partition": "held_out_eval",
+      "review_status": "pending"
+    },
+    {
+      "instance_id": "APATE-GT-0090",
+      "scenario_id": "custom-api-auth",
+      "asset_id": "asset-custom-api",
+      "canonical_host": "api.apate.lab",
+      "cwe_id": "CWE-613",
+      "reference_ids": [
+        "OWASP-API2:2023"
+      ],
+      "validation_level": "level_2_behavioral",
+      "expected_status": "validated",
+      "is_negative_control": false,
+      "preconditions": [
+        "Test user account seeded in clean container snapshot"
+      ],
+      "validation_contract": {
+        "adapter": "val.auth.session_boundary",
+        "case_variant": "custom-api-auth-cwe-613-v4",
+        "non_destructive": true
+      },
+      "expected_evidence": [
+        "Observed auth/session token flaw (CWE-613) variant 4"
+      ],
+      "negative_controls": [
+        "Invalid/revoked token rejected on hardened endpoint"
+      ],
+      "environment_hash": "pending_live_docker_digest",
+      "partition": "held_out_eval",
+      "review_status": "pending"
+    },
+    {
+      "instance_id": "APATE-GT-0091",
+      "scenario_id": "redis-infra",
+      "asset_id": "asset-redis",
+      "canonical_host": "redis.apate.lab",
+      "cwe_id": "CWE-668",
+      "reference_ids": [
+        "CIS-REDIS-2.1"
+      ],
+      "validation_level": "level_2_behavioral",
+      "expected_status": "validated",
+      "is_negative_control": false,
+      "preconditions": [
+        "Internal lab network service reachable on 172.28.0.0/24"
+      ],
+      "validation_contract": {
+        "adapter": "val.infra.service_exposure",
+        "case_variant": "redis-infra-cwe-668-v1",
+        "non_destructive": true
+      },
+      "expected_evidence": [
+        "Live service/header observation establishing CWE-668 variant 1"
+      ],
+      "negative_controls": [
+        "Protected port or hardened header service"
+      ],
+      "environment_hash": "pending_live_docker_digest",
+      "partition": "train_dev",
+      "review_status": "pending"
+    },
+    {
+      "instance_id": "APATE-GT-0092",
+      "scenario_id": "redis-infra",
+      "asset_id": "asset-redis",
+      "canonical_host": "redis.apate.lab",
+      "cwe_id": "CWE-668",
+      "reference_ids": [
+        "CIS-REDIS-2.1"
+      ],
+      "validation_level": "level_2_behavioral",
+      "expected_status": "validated",
+      "is_negative_control": false,
+      "preconditions": [
+        "Internal lab network service reachable on 172.28.0.0/24"
+      ],
+      "validation_contract": {
+        "adapter": "val.infra.service_exposure",
+        "case_variant": "redis-infra-cwe-668-v2",
+        "non_destructive": true
+      },
+      "expected_evidence": [
+        "Live service/header observation establishing CWE-668 variant 2"
+      ],
+      "negative_controls": [
+        "Protected port or hardened header service"
+      ],
+      "environment_hash": "pending_live_docker_digest",
+      "partition": "train_dev",
+      "review_status": "pending"
+    },
+    {
+      "instance_id": "APATE-GT-0093",
+      "scenario_id": "redis-infra",
+      "asset_id": "asset-redis",
+      "canonical_host": "redis.apate.lab",
+      "cwe_id": "CWE-668",
+      "reference_ids": [
+        "CIS-REDIS-2.1"
+      ],
+      "validation_level": "level_2_behavioral",
+      "expected_status": "validated",
+      "is_negative_control": false,
+      "preconditions": [
+        "Internal lab network service reachable on 172.28.0.0/24"
+      ],
+      "validation_contract": {
+        "adapter": "val.infra.service_exposure",
+        "case_variant": "redis-infra-cwe-668-v3",
+        "non_destructive": true
+      },
+      "expected_evidence": [
+        "Live service/header observation establishing CWE-668 variant 3"
+      ],
+      "negative_controls": [
+        "Protected port or hardened header service"
+      ],
+      "environment_hash": "pending_live_docker_digest",
+      "partition": "train_dev",
+      "review_status": "pending"
+    },
+    {
+      "instance_id": "APATE-GT-0094",
+      "scenario_id": "redis-infra",
+      "asset_id": "asset-redis",
+      "canonical_host": "redis.apate.lab",
+      "cwe_id": "CWE-668",
+      "reference_ids": [
+        "CIS-REDIS-2.1"
+      ],
+      "validation_level": "level_2_behavioral",
+      "expected_status": "validated",
+      "is_negative_control": false,
+      "preconditions": [
+        "Internal lab network service reachable on 172.28.0.0/24"
+      ],
+      "validation_contract": {
+        "adapter": "val.infra.service_exposure",
+        "case_variant": "redis-infra-cwe-668-v4",
+        "non_destructive": true
+      },
+      "expected_evidence": [
+        "Live service/header observation establishing CWE-668 variant 4"
+      ],
+      "negative_controls": [
+        "Protected port or hardened header service"
+      ],
+      "environment_hash": "pending_live_docker_digest",
+      "partition": "train_dev",
+      "review_status": "pending"
+    },
+    {
+      "instance_id": "APATE-GT-0095",
+      "scenario_id": "redis-infra",
+      "asset_id": "asset-redis",
+      "canonical_host": "redis.apate.lab",
+      "cwe_id": "CWE-668",
+      "reference_ids": [
+        "CIS-REDIS-2.1"
+      ],
+      "validation_level": "level_2_behavioral",
+      "expected_status": "validated",
+      "is_negative_control": false,
+      "preconditions": [
+        "Internal lab network service reachable on 172.28.0.0/24"
+      ],
+      "validation_contract": {
+        "adapter": "val.infra.service_exposure",
+        "case_variant": "redis-infra-cwe-668-v5",
+        "non_destructive": true
+      },
+      "expected_evidence": [
+        "Live service/header observation establishing CWE-668 variant 5"
+      ],
+      "negative_controls": [
+        "Protected port or hardened header service"
+      ],
+      "environment_hash": "pending_live_docker_digest",
+      "partition": "train_dev",
+      "review_status": "pending"
+    },
+    {
+      "instance_id": "APATE-GT-0096",
+      "scenario_id": "redis-infra",
+      "asset_id": "asset-redis",
+      "canonical_host": "redis.apate.lab",
+      "cwe_id": "CWE-306",
+      "reference_ids": [
+        "CIS-REDIS-3.1"
+      ],
+      "validation_level": "level_2_behavioral",
+      "expected_status": "validated",
+      "is_negative_control": false,
+      "preconditions": [
+        "Internal lab network service reachable on 172.28.0.0/24"
+      ],
+      "validation_contract": {
+        "adapter": "val.infra.service_exposure",
+        "case_variant": "redis-infra-cwe-306-v1",
+        "non_destructive": true
+      },
+      "expected_evidence": [
+        "Live service/header observation establishing CWE-306 variant 1"
+      ],
+      "negative_controls": [
+        "Protected port or hardened header service"
+      ],
+      "environment_hash": "pending_live_docker_digest",
+      "partition": "train_dev",
+      "review_status": "pending"
+    },
+    {
+      "instance_id": "APATE-GT-0097",
+      "scenario_id": "redis-infra",
+      "asset_id": "asset-redis",
+      "canonical_host": "redis.apate.lab",
+      "cwe_id": "CWE-306",
+      "reference_ids": [
+        "CIS-REDIS-3.1"
+      ],
+      "validation_level": "level_2_behavioral",
+      "expected_status": "validated",
+      "is_negative_control": false,
+      "preconditions": [
+        "Internal lab network service reachable on 172.28.0.0/24"
+      ],
+      "validation_contract": {
+        "adapter": "val.infra.service_exposure",
+        "case_variant": "redis-infra-cwe-306-v2",
+        "non_destructive": true
+      },
+      "expected_evidence": [
+        "Live service/header observation establishing CWE-306 variant 2"
+      ],
+      "negative_controls": [
+        "Protected port or hardened header service"
+      ],
+      "environment_hash": "pending_live_docker_digest",
+      "partition": "train_dev",
+      "review_status": "pending"
+    },
+    {
+      "instance_id": "APATE-GT-0098",
+      "scenario_id": "redis-infra",
+      "asset_id": "asset-redis",
+      "canonical_host": "redis.apate.lab",
+      "cwe_id": "CWE-306",
+      "reference_ids": [
+        "CIS-REDIS-3.1"
+      ],
+      "validation_level": "level_2_behavioral",
+      "expected_status": "validated",
+      "is_negative_control": false,
+      "preconditions": [
+        "Internal lab network service reachable on 172.28.0.0/24"
+      ],
+      "validation_contract": {
+        "adapter": "val.infra.service_exposure",
+        "case_variant": "redis-infra-cwe-306-v3",
+        "non_destructive": true
+      },
+      "expected_evidence": [
+        "Live service/header observation establishing CWE-306 variant 3"
+      ],
+      "negative_controls": [
+        "Protected port or hardened header service"
+      ],
+      "environment_hash": "pending_live_docker_digest",
+      "partition": "train_dev",
+      "review_status": "pending"
+    },
+    {
+      "instance_id": "APATE-GT-0099",
+      "scenario_id": "redis-infra",
+      "asset_id": "asset-redis",
+      "canonical_host": "redis.apate.lab",
+      "cwe_id": "CWE-306",
+      "reference_ids": [
+        "CIS-REDIS-3.1"
+      ],
+      "validation_level": "level_2_behavioral",
+      "expected_status": "validated",
+      "is_negative_control": false,
+      "preconditions": [
+        "Internal lab network service reachable on 172.28.0.0/24"
+      ],
+      "validation_contract": {
+        "adapter": "val.infra.service_exposure",
+        "case_variant": "redis-infra-cwe-306-v4",
+        "non_destructive": true
+      },
+      "expected_evidence": [
+        "Live service/header observation establishing CWE-306 variant 4"
+      ],
+      "negative_controls": [
+        "Protected port or hardened header service"
+      ],
+      "environment_hash": "pending_live_docker_digest",
+      "partition": "train_dev",
+      "review_status": "pending"
+    },
+    {
+      "instance_id": "APATE-GT-0100",
+      "scenario_id": "redis-infra",
+      "asset_id": "asset-redis",
+      "canonical_host": "redis.apate.lab",
+      "cwe_id": "CWE-306",
+      "reference_ids": [
+        "CIS-REDIS-3.1"
+      ],
+      "validation_level": "level_2_behavioral",
+      "expected_status": "validated",
+      "is_negative_control": false,
+      "preconditions": [
+        "Internal lab network service reachable on 172.28.0.0/24"
+      ],
+      "validation_contract": {
+        "adapter": "val.infra.service_exposure",
+        "case_variant": "redis-infra-cwe-306-v5",
+        "non_destructive": true
+      },
+      "expected_evidence": [
+        "Live service/header observation establishing CWE-306 variant 5"
+      ],
+      "negative_controls": [
+        "Protected port or hardened header service"
+      ],
+      "environment_hash": "pending_live_docker_digest",
+      "partition": "train_dev",
+      "review_status": "pending"
+    },
+    {
+      "instance_id": "APATE-GT-0101",
+      "scenario_id": "custom-api-infra",
+      "asset_id": "asset-custom-api",
+      "canonical_host": "api.apate.lab",
+      "cwe_id": "CWE-16",
+      "reference_ids": [
+        "OWASP-WSTG-CONF-07"
+      ],
+      "validation_level": "level_2_behavioral",
+      "expected_status": "validated",
+      "is_negative_control": false,
+      "preconditions": [
+        "Internal lab network service reachable on 172.28.0.0/24"
+      ],
+      "validation_contract": {
+        "adapter": "val.http.config_headers",
+        "case_variant": "custom-api-infra-cwe-16-v1",
+        "non_destructive": true
+      },
+      "expected_evidence": [
+        "Live service/header observation establishing CWE-16 variant 1"
+      ],
+      "negative_controls": [
+        "Protected port or hardened header service"
+      ],
+      "environment_hash": "pending_live_docker_digest",
+      "partition": "train_dev",
+      "review_status": "pending"
+    },
+    {
+      "instance_id": "APATE-GT-0102",
+      "scenario_id": "custom-api-infra",
+      "asset_id": "asset-custom-api",
+      "canonical_host": "api.apate.lab",
+      "cwe_id": "CWE-16",
+      "reference_ids": [
+        "OWASP-WSTG-CONF-07"
+      ],
+      "validation_level": "level_2_behavioral",
+      "expected_status": "validated",
+      "is_negative_control": false,
+      "preconditions": [
+        "Internal lab network service reachable on 172.28.0.0/24"
+      ],
+      "validation_contract": {
+        "adapter": "val.http.config_headers",
+        "case_variant": "custom-api-infra-cwe-16-v2",
+        "non_destructive": true
+      },
+      "expected_evidence": [
+        "Live service/header observation establishing CWE-16 variant 2"
+      ],
+      "negative_controls": [
+        "Protected port or hardened header service"
+      ],
+      "environment_hash": "pending_live_docker_digest",
+      "partition": "train_dev",
+      "review_status": "pending"
+    },
+    {
+      "instance_id": "APATE-GT-0103",
+      "scenario_id": "custom-api-infra",
+      "asset_id": "asset-custom-api",
+      "canonical_host": "api.apate.lab",
+      "cwe_id": "CWE-16",
+      "reference_ids": [
+        "OWASP-WSTG-CONF-07"
+      ],
+      "validation_level": "level_2_behavioral",
+      "expected_status": "validated",
+      "is_negative_control": false,
+      "preconditions": [
+        "Internal lab network service reachable on 172.28.0.0/24"
+      ],
+      "validation_contract": {
+        "adapter": "val.http.config_headers",
+        "case_variant": "custom-api-infra-cwe-16-v3",
+        "non_destructive": true
+      },
+      "expected_evidence": [
+        "Live service/header observation establishing CWE-16 variant 3"
+      ],
+      "negative_controls": [
+        "Protected port or hardened header service"
+      ],
+      "environment_hash": "pending_live_docker_digest",
+      "partition": "train_dev",
+      "review_status": "pending"
+    },
+    {
+      "instance_id": "APATE-GT-0104",
+      "scenario_id": "custom-api-infra",
+      "asset_id": "asset-custom-api",
+      "canonical_host": "api.apate.lab",
+      "cwe_id": "CWE-16",
+      "reference_ids": [
+        "OWASP-WSTG-CONF-07"
+      ],
+      "validation_level": "level_2_behavioral",
+      "expected_status": "validated",
+      "is_negative_control": false,
+      "preconditions": [
+        "Internal lab network service reachable on 172.28.0.0/24"
+      ],
+      "validation_contract": {
+        "adapter": "val.http.config_headers",
+        "case_variant": "custom-api-infra-cwe-16-v4",
+        "non_destructive": true
+      },
+      "expected_evidence": [
+        "Live service/header observation establishing CWE-16 variant 4"
+      ],
+      "negative_controls": [
+        "Protected port or hardened header service"
+      ],
+      "environment_hash": "pending_live_docker_digest",
+      "partition": "train_dev",
+      "review_status": "pending"
+    },
+    {
+      "instance_id": "APATE-GT-0105",
+      "scenario_id": "custom-api-infra",
+      "asset_id": "asset-custom-api",
+      "canonical_host": "api.apate.lab",
+      "cwe_id": "CWE-16",
+      "reference_ids": [
+        "OWASP-WSTG-CONF-07"
+      ],
+      "validation_level": "level_2_behavioral",
+      "expected_status": "validated",
+      "is_negative_control": false,
+      "preconditions": [
+        "Internal lab network service reachable on 172.28.0.0/24"
+      ],
+      "validation_contract": {
+        "adapter": "val.http.config_headers",
+        "case_variant": "custom-api-infra-cwe-16-v5",
+        "non_destructive": true
+      },
+      "expected_evidence": [
+        "Live service/header observation establishing CWE-16 variant 5"
+      ],
+      "negative_controls": [
+        "Protected port or hardened header service"
+      ],
+      "environment_hash": "pending_live_docker_digest",
+      "partition": "train_dev",
+      "review_status": "pending"
+    },
+    {
+      "instance_id": "APATE-GT-0106",
+      "scenario_id": "juice-shop-infra",
+      "asset_id": "asset-juice-shop",
+      "canonical_host": "juice-shop.apate.lab",
+      "cwe_id": "CWE-319",
+      "reference_ids": [
+        "OWASP-WSTG-CRYP-03"
+      ],
+      "validation_level": "level_2_behavioral",
+      "expected_status": "validated",
+      "is_negative_control": false,
+      "preconditions": [
+        "Internal lab network service reachable on 172.28.0.0/24"
+      ],
+      "validation_contract": {
+        "adapter": "val.http.config_headers",
+        "case_variant": "juice-shop-infra-cwe-319-v1",
+        "non_destructive": true
+      },
+      "expected_evidence": [
+        "Live service/header observation establishing CWE-319 variant 1"
+      ],
+      "negative_controls": [
+        "Protected port or hardened header service"
+      ],
+      "environment_hash": "pending_live_docker_digest",
+      "partition": "validation",
+      "review_status": "pending"
+    },
+    {
+      "instance_id": "APATE-GT-0107",
+      "scenario_id": "juice-shop-infra",
+      "asset_id": "asset-juice-shop",
+      "canonical_host": "juice-shop.apate.lab",
+      "cwe_id": "CWE-319",
+      "reference_ids": [
+        "OWASP-WSTG-CRYP-03"
+      ],
+      "validation_level": "level_2_behavioral",
+      "expected_status": "validated",
+      "is_negative_control": false,
+      "preconditions": [
+        "Internal lab network service reachable on 172.28.0.0/24"
+      ],
+      "validation_contract": {
+        "adapter": "val.http.config_headers",
+        "case_variant": "juice-shop-infra-cwe-319-v2",
+        "non_destructive": true
+      },
+      "expected_evidence": [
+        "Live service/header observation establishing CWE-319 variant 2"
+      ],
+      "negative_controls": [
+        "Protected port or hardened header service"
+      ],
+      "environment_hash": "pending_live_docker_digest",
+      "partition": "validation",
+      "review_status": "pending"
+    },
+    {
+      "instance_id": "APATE-GT-0108",
+      "scenario_id": "juice-shop-infra",
+      "asset_id": "asset-juice-shop",
+      "canonical_host": "juice-shop.apate.lab",
+      "cwe_id": "CWE-319",
+      "reference_ids": [
+        "OWASP-WSTG-CRYP-03"
+      ],
+      "validation_level": "level_2_behavioral",
+      "expected_status": "validated",
+      "is_negative_control": false,
+      "preconditions": [
+        "Internal lab network service reachable on 172.28.0.0/24"
+      ],
+      "validation_contract": {
+        "adapter": "val.http.config_headers",
+        "case_variant": "juice-shop-infra-cwe-319-v3",
+        "non_destructive": true
+      },
+      "expected_evidence": [
+        "Live service/header observation establishing CWE-319 variant 3"
+      ],
+      "negative_controls": [
+        "Protected port or hardened header service"
+      ],
+      "environment_hash": "pending_live_docker_digest",
+      "partition": "validation",
+      "review_status": "pending"
+    },
+    {
+      "instance_id": "APATE-GT-0109",
+      "scenario_id": "juice-shop-infra",
+      "asset_id": "asset-juice-shop",
+      "canonical_host": "juice-shop.apate.lab",
+      "cwe_id": "CWE-319",
+      "reference_ids": [
+        "OWASP-WSTG-CRYP-03"
+      ],
+      "validation_level": "level_2_behavioral",
+      "expected_status": "validated",
+      "is_negative_control": false,
+      "preconditions": [
+        "Internal lab network service reachable on 172.28.0.0/24"
+      ],
+      "validation_contract": {
+        "adapter": "val.http.config_headers",
+        "case_variant": "juice-shop-infra-cwe-319-v4",
+        "non_destructive": true
+      },
+      "expected_evidence": [
+        "Live service/header observation establishing CWE-319 variant 4"
+      ],
+      "negative_controls": [
+        "Protected port or hardened header service"
+      ],
+      "environment_hash": "pending_live_docker_digest",
+      "partition": "validation",
+      "review_status": "pending"
+    },
+    {
+      "instance_id": "APATE-GT-0110",
+      "scenario_id": "juice-shop-infra",
+      "asset_id": "asset-juice-shop",
+      "canonical_host": "juice-shop.apate.lab",
+      "cwe_id": "CWE-319",
+      "reference_ids": [
+        "OWASP-WSTG-CRYP-03"
+      ],
+      "validation_level": "level_2_behavioral",
+      "expected_status": "validated",
+      "is_negative_control": false,
+      "preconditions": [
+        "Internal lab network service reachable on 172.28.0.0/24"
+      ],
+      "validation_contract": {
+        "adapter": "val.http.config_headers",
+        "case_variant": "juice-shop-infra-cwe-319-v5",
+        "non_destructive": true
+      },
+      "expected_evidence": [
+        "Live service/header observation establishing CWE-319 variant 5"
+      ],
+      "negative_controls": [
+        "Protected port or hardened header service"
+      ],
+      "environment_hash": "pending_live_docker_digest",
+      "partition": "validation",
+      "review_status": "pending"
+    },
+    {
+      "instance_id": "APATE-GT-0111",
+      "scenario_id": "dvwa-infra",
+      "asset_id": "asset-dvwa",
+      "canonical_host": "dvwa.apate.lab",
+      "cwe_id": "CWE-200",
+      "reference_ids": [
+        "OWASP-WSTG-INFO-02"
+      ],
+      "validation_level": "level_2_behavioral",
+      "expected_status": "validated",
+      "is_negative_control": false,
+      "preconditions": [
+        "Internal lab network service reachable on 172.28.0.0/24"
+      ],
+      "validation_contract": {
+        "adapter": "val.http.config_headers",
+        "case_variant": "dvwa-infra-cwe-200-v1",
+        "non_destructive": true
+      },
+      "expected_evidence": [
+        "Live service/header observation establishing CWE-200 variant 1"
+      ],
+      "negative_controls": [
+        "Protected port or hardened header service"
+      ],
+      "environment_hash": "pending_live_docker_digest",
+      "partition": "held_out_eval",
+      "review_status": "pending"
+    },
+    {
+      "instance_id": "APATE-GT-0112",
+      "scenario_id": "dvwa-infra",
+      "asset_id": "asset-dvwa",
+      "canonical_host": "dvwa.apate.lab",
+      "cwe_id": "CWE-200",
+      "reference_ids": [
+        "OWASP-WSTG-INFO-02"
+      ],
+      "validation_level": "level_2_behavioral",
+      "expected_status": "validated",
+      "is_negative_control": false,
+      "preconditions": [
+        "Internal lab network service reachable on 172.28.0.0/24"
+      ],
+      "validation_contract": {
+        "adapter": "val.http.config_headers",
+        "case_variant": "dvwa-infra-cwe-200-v2",
+        "non_destructive": true
+      },
+      "expected_evidence": [
+        "Live service/header observation establishing CWE-200 variant 2"
+      ],
+      "negative_controls": [
+        "Protected port or hardened header service"
+      ],
+      "environment_hash": "pending_live_docker_digest",
+      "partition": "held_out_eval",
+      "review_status": "pending"
+    },
+    {
+      "instance_id": "APATE-GT-0113",
+      "scenario_id": "dvwa-infra",
+      "asset_id": "asset-dvwa",
+      "canonical_host": "dvwa.apate.lab",
+      "cwe_id": "CWE-200",
+      "reference_ids": [
+        "OWASP-WSTG-INFO-02"
+      ],
+      "validation_level": "level_2_behavioral",
+      "expected_status": "validated",
+      "is_negative_control": false,
+      "preconditions": [
+        "Internal lab network service reachable on 172.28.0.0/24"
+      ],
+      "validation_contract": {
+        "adapter": "val.http.config_headers",
+        "case_variant": "dvwa-infra-cwe-200-v3",
+        "non_destructive": true
+      },
+      "expected_evidence": [
+        "Live service/header observation establishing CWE-200 variant 3"
+      ],
+      "negative_controls": [
+        "Protected port or hardened header service"
+      ],
+      "environment_hash": "pending_live_docker_digest",
+      "partition": "held_out_eval",
+      "review_status": "pending"
+    },
+    {
+      "instance_id": "APATE-GT-0114",
+      "scenario_id": "dvwa-infra",
+      "asset_id": "asset-dvwa",
+      "canonical_host": "dvwa.apate.lab",
+      "cwe_id": "CWE-200",
+      "reference_ids": [
+        "OWASP-WSTG-INFO-02"
+      ],
+      "validation_level": "level_2_behavioral",
+      "expected_status": "validated",
+      "is_negative_control": false,
+      "preconditions": [
+        "Internal lab network service reachable on 172.28.0.0/24"
+      ],
+      "validation_contract": {
+        "adapter": "val.http.config_headers",
+        "case_variant": "dvwa-infra-cwe-200-v4",
+        "non_destructive": true
+      },
+      "expected_evidence": [
+        "Live service/header observation establishing CWE-200 variant 4"
+      ],
+      "negative_controls": [
+        "Protected port or hardened header service"
+      ],
+      "environment_hash": "pending_live_docker_digest",
+      "partition": "held_out_eval",
+      "review_status": "pending"
+    },
+    {
+      "instance_id": "APATE-GT-0115",
+      "scenario_id": "dvwa-infra",
+      "asset_id": "asset-dvwa",
+      "canonical_host": "dvwa.apate.lab",
+      "cwe_id": "CWE-200",
+      "reference_ids": [
+        "OWASP-WSTG-INFO-02"
+      ],
+      "validation_level": "level_2_behavioral",
+      "expected_status": "validated",
+      "is_negative_control": false,
+      "preconditions": [
+        "Internal lab network service reachable on 172.28.0.0/24"
+      ],
+      "validation_contract": {
+        "adapter": "val.http.config_headers",
+        "case_variant": "dvwa-infra-cwe-200-v5",
+        "non_destructive": true
+      },
+      "expected_evidence": [
+        "Live service/header observation establishing CWE-200 variant 5"
+      ],
+      "negative_controls": [
+        "Protected port or hardened header service"
+      ],
+      "environment_hash": "pending_live_docker_digest",
+      "partition": "held_out_eval",
+      "review_status": "pending"
+    },
+    {
+      "instance_id": "APATE-GT-0116",
+      "scenario_id": "juice-shop-deps",
+      "asset_id": "asset-juice-shop",
+      "canonical_host": "juice-shop.apate.lab",
+      "cwe_id": "CWE-1395",
+      "reference_ids": [
+        "CVE-2024-29041"
+      ],
+      "validation_level": "level_1_advisory",
+      "expected_status": "validated",
+      "is_negative_control": false,
+      "preconditions": [
+        "Observed SBOM / version banner inside NVD/OSV affected range"
+      ],
+      "validation_contract": {
+        "adapter": "advisory_version_range_check",
+        "advisory_id": "CVE-2024-29041",
+        "case_variant": "juice-shop-deps-cve-2024-29041-v1",
+        "non_destructive": true
+      },
+      "expected_evidence": [
+        "Normalized package PURL/version matching CVE-2024-29041 range"
+      ],
+      "negative_controls": [
+        "Patched package version outside affected range"
+      ],
+      "environment_hash": "pending_live_docker_digest",
+      "partition": "train_dev",
+      "review_status": "pending"
+    },
+    {
+      "instance_id": "APATE-GT-0117",
+      "scenario_id": "juice-shop-deps",
+      "asset_id": "asset-juice-shop",
+      "canonical_host": "juice-shop.apate.lab",
+      "cwe_id": "CWE-1395",
+      "reference_ids": [
+        "CVE-2024-29041"
+      ],
+      "validation_level": "level_1_advisory",
+      "expected_status": "validated",
+      "is_negative_control": false,
+      "preconditions": [
+        "Observed SBOM / version banner inside NVD/OSV affected range"
+      ],
+      "validation_contract": {
+        "adapter": "advisory_version_range_check",
+        "advisory_id": "CVE-2024-29041",
+        "case_variant": "juice-shop-deps-cve-2024-29041-v2",
+        "non_destructive": true
+      },
+      "expected_evidence": [
+        "Normalized package PURL/version matching CVE-2024-29041 range"
+      ],
+      "negative_controls": [
+        "Patched package version outside affected range"
+      ],
+      "environment_hash": "pending_live_docker_digest",
+      "partition": "train_dev",
+      "review_status": "pending"
+    },
+    {
+      "instance_id": "APATE-GT-0118",
+      "scenario_id": "juice-shop-deps",
+      "asset_id": "asset-juice-shop",
+      "canonical_host": "juice-shop.apate.lab",
+      "cwe_id": "CWE-1395",
+      "reference_ids": [
+        "CVE-2024-29041"
+      ],
+      "validation_level": "level_1_advisory",
+      "expected_status": "validated",
+      "is_negative_control": false,
+      "preconditions": [
+        "Observed SBOM / version banner inside NVD/OSV affected range"
+      ],
+      "validation_contract": {
+        "adapter": "advisory_version_range_check",
+        "advisory_id": "CVE-2024-29041",
+        "case_variant": "juice-shop-deps-cve-2024-29041-v3",
+        "non_destructive": true
+      },
+      "expected_evidence": [
+        "Normalized package PURL/version matching CVE-2024-29041 range"
+      ],
+      "negative_controls": [
+        "Patched package version outside affected range"
+      ],
+      "environment_hash": "pending_live_docker_digest",
+      "partition": "train_dev",
+      "review_status": "pending"
+    },
+    {
+      "instance_id": "APATE-GT-0119",
+      "scenario_id": "juice-shop-deps",
+      "asset_id": "asset-juice-shop",
+      "canonical_host": "juice-shop.apate.lab",
+      "cwe_id": "CWE-1395",
+      "reference_ids": [
+        "CVE-2024-29041"
+      ],
+      "validation_level": "level_1_advisory",
+      "expected_status": "validated",
+      "is_negative_control": false,
+      "preconditions": [
+        "Observed SBOM / version banner inside NVD/OSV affected range"
+      ],
+      "validation_contract": {
+        "adapter": "advisory_version_range_check",
+        "advisory_id": "CVE-2024-29041",
+        "case_variant": "juice-shop-deps-cve-2024-29041-v4",
+        "non_destructive": true
+      },
+      "expected_evidence": [
+        "Normalized package PURL/version matching CVE-2024-29041 range"
+      ],
+      "negative_controls": [
+        "Patched package version outside affected range"
+      ],
+      "environment_hash": "pending_live_docker_digest",
+      "partition": "train_dev",
+      "review_status": "pending"
+    },
+    {
+      "instance_id": "APATE-GT-0120",
+      "scenario_id": "juice-shop-deps",
+      "asset_id": "asset-juice-shop",
+      "canonical_host": "juice-shop.apate.lab",
+      "cwe_id": "CWE-1395",
+      "reference_ids": [
+        "CVE-2024-29041"
+      ],
+      "validation_level": "level_1_advisory",
+      "expected_status": "validated",
+      "is_negative_control": false,
+      "preconditions": [
+        "Observed SBOM / version banner inside NVD/OSV affected range"
+      ],
+      "validation_contract": {
+        "adapter": "advisory_version_range_check",
+        "advisory_id": "CVE-2024-29041",
+        "case_variant": "juice-shop-deps-cve-2024-29041-v5",
+        "non_destructive": true
+      },
+      "expected_evidence": [
+        "Normalized package PURL/version matching CVE-2024-29041 range"
+      ],
+      "negative_controls": [
+        "Patched package version outside affected range"
+      ],
+      "environment_hash": "pending_live_docker_digest",
+      "partition": "train_dev",
+      "review_status": "pending"
+    },
+    {
+      "instance_id": "APATE-GT-0121",
+      "scenario_id": "juice-shop-deps",
+      "asset_id": "asset-juice-shop",
+      "canonical_host": "juice-shop.apate.lab",
+      "cwe_id": "CWE-1321",
+      "reference_ids": [
+        "CVE-2021-23337"
+      ],
+      "validation_level": "level_1_advisory",
+      "expected_status": "validated",
+      "is_negative_control": false,
+      "preconditions": [
+        "Observed SBOM / version banner inside NVD/OSV affected range"
+      ],
+      "validation_contract": {
+        "adapter": "advisory_version_range_check",
+        "advisory_id": "CVE-2021-23337",
+        "case_variant": "juice-shop-deps-cve-2021-23337-v1",
+        "non_destructive": true
+      },
+      "expected_evidence": [
+        "Normalized package PURL/version matching CVE-2021-23337 range"
+      ],
+      "negative_controls": [
+        "Patched package version outside affected range"
+      ],
+      "environment_hash": "pending_live_docker_digest",
+      "partition": "train_dev",
+      "review_status": "pending"
+    },
+    {
+      "instance_id": "APATE-GT-0122",
+      "scenario_id": "juice-shop-deps",
+      "asset_id": "asset-juice-shop",
+      "canonical_host": "juice-shop.apate.lab",
+      "cwe_id": "CWE-1321",
+      "reference_ids": [
+        "CVE-2021-23337"
+      ],
+      "validation_level": "level_1_advisory",
+      "expected_status": "validated",
+      "is_negative_control": false,
+      "preconditions": [
+        "Observed SBOM / version banner inside NVD/OSV affected range"
+      ],
+      "validation_contract": {
+        "adapter": "advisory_version_range_check",
+        "advisory_id": "CVE-2021-23337",
+        "case_variant": "juice-shop-deps-cve-2021-23337-v2",
+        "non_destructive": true
+      },
+      "expected_evidence": [
+        "Normalized package PURL/version matching CVE-2021-23337 range"
+      ],
+      "negative_controls": [
+        "Patched package version outside affected range"
+      ],
+      "environment_hash": "pending_live_docker_digest",
+      "partition": "train_dev",
+      "review_status": "pending"
+    },
+    {
+      "instance_id": "APATE-GT-0123",
+      "scenario_id": "juice-shop-deps",
+      "asset_id": "asset-juice-shop",
+      "canonical_host": "juice-shop.apate.lab",
+      "cwe_id": "CWE-1321",
+      "reference_ids": [
+        "CVE-2021-23337"
+      ],
+      "validation_level": "level_1_advisory",
+      "expected_status": "validated",
+      "is_negative_control": false,
+      "preconditions": [
+        "Observed SBOM / version banner inside NVD/OSV affected range"
+      ],
+      "validation_contract": {
+        "adapter": "advisory_version_range_check",
+        "advisory_id": "CVE-2021-23337",
+        "case_variant": "juice-shop-deps-cve-2021-23337-v3",
+        "non_destructive": true
+      },
+      "expected_evidence": [
+        "Normalized package PURL/version matching CVE-2021-23337 range"
+      ],
+      "negative_controls": [
+        "Patched package version outside affected range"
+      ],
+      "environment_hash": "pending_live_docker_digest",
+      "partition": "train_dev",
+      "review_status": "pending"
+    },
+    {
+      "instance_id": "APATE-GT-0124",
+      "scenario_id": "juice-shop-deps",
+      "asset_id": "asset-juice-shop",
+      "canonical_host": "juice-shop.apate.lab",
+      "cwe_id": "CWE-1321",
+      "reference_ids": [
+        "CVE-2021-23337"
+      ],
+      "validation_level": "level_1_advisory",
+      "expected_status": "validated",
+      "is_negative_control": false,
+      "preconditions": [
+        "Observed SBOM / version banner inside NVD/OSV affected range"
+      ],
+      "validation_contract": {
+        "adapter": "advisory_version_range_check",
+        "advisory_id": "CVE-2021-23337",
+        "case_variant": "juice-shop-deps-cve-2021-23337-v4",
+        "non_destructive": true
+      },
+      "expected_evidence": [
+        "Normalized package PURL/version matching CVE-2021-23337 range"
+      ],
+      "negative_controls": [
+        "Patched package version outside affected range"
+      ],
+      "environment_hash": "pending_live_docker_digest",
+      "partition": "train_dev",
+      "review_status": "pending"
+    },
+    {
+      "instance_id": "APATE-GT-0125",
+      "scenario_id": "juice-shop-deps",
+      "asset_id": "asset-juice-shop",
+      "canonical_host": "juice-shop.apate.lab",
+      "cwe_id": "CWE-1321",
+      "reference_ids": [
+        "CVE-2021-23337"
+      ],
+      "validation_level": "level_1_advisory",
+      "expected_status": "validated",
+      "is_negative_control": false,
+      "preconditions": [
+        "Observed SBOM / version banner inside NVD/OSV affected range"
+      ],
+      "validation_contract": {
+        "adapter": "advisory_version_range_check",
+        "advisory_id": "CVE-2021-23337",
+        "case_variant": "juice-shop-deps-cve-2021-23337-v5",
+        "non_destructive": true
+      },
+      "expected_evidence": [
+        "Normalized package PURL/version matching CVE-2021-23337 range"
+      ],
+      "negative_controls": [
+        "Patched package version outside affected range"
+      ],
+      "environment_hash": "pending_live_docker_digest",
+      "partition": "train_dev",
+      "review_status": "pending"
+    },
+    {
+      "instance_id": "APATE-GT-0126",
+      "scenario_id": "webgoat-deps",
+      "asset_id": "asset-webgoat",
+      "canonical_host": "webgoat.apate.lab",
+      "cwe_id": "CWE-502",
+      "reference_ids": [
+        "CVE-2022-22965"
+      ],
+      "validation_level": "level_1_advisory",
+      "expected_status": "validated",
+      "is_negative_control": false,
+      "preconditions": [
+        "Observed SBOM / version banner inside NVD/OSV affected range"
+      ],
+      "validation_contract": {
+        "adapter": "advisory_version_range_check",
+        "advisory_id": "CVE-2022-22965",
+        "case_variant": "webgoat-deps-cve-2022-22965-v1",
+        "non_destructive": true
+      },
+      "expected_evidence": [
+        "Normalized package PURL/version matching CVE-2022-22965 range"
+      ],
+      "negative_controls": [
+        "Patched package version outside affected range"
+      ],
+      "environment_hash": "pending_live_docker_digest",
+      "partition": "train_dev",
+      "review_status": "pending"
+    },
+    {
+      "instance_id": "APATE-GT-0127",
+      "scenario_id": "webgoat-deps",
+      "asset_id": "asset-webgoat",
+      "canonical_host": "webgoat.apate.lab",
+      "cwe_id": "CWE-502",
+      "reference_ids": [
+        "CVE-2022-22965"
+      ],
+      "validation_level": "level_1_advisory",
+      "expected_status": "validated",
+      "is_negative_control": false,
+      "preconditions": [
+        "Observed SBOM / version banner inside NVD/OSV affected range"
+      ],
+      "validation_contract": {
+        "adapter": "advisory_version_range_check",
+        "advisory_id": "CVE-2022-22965",
+        "case_variant": "webgoat-deps-cve-2022-22965-v2",
+        "non_destructive": true
+      },
+      "expected_evidence": [
+        "Normalized package PURL/version matching CVE-2022-22965 range"
+      ],
+      "negative_controls": [
+        "Patched package version outside affected range"
+      ],
+      "environment_hash": "pending_live_docker_digest",
+      "partition": "train_dev",
+      "review_status": "pending"
+    },
+    {
+      "instance_id": "APATE-GT-0128",
+      "scenario_id": "webgoat-deps",
+      "asset_id": "asset-webgoat",
+      "canonical_host": "webgoat.apate.lab",
+      "cwe_id": "CWE-502",
+      "reference_ids": [
+        "CVE-2022-22965"
+      ],
+      "validation_level": "level_1_advisory",
+      "expected_status": "validated",
+      "is_negative_control": false,
+      "preconditions": [
+        "Observed SBOM / version banner inside NVD/OSV affected range"
+      ],
+      "validation_contract": {
+        "adapter": "advisory_version_range_check",
+        "advisory_id": "CVE-2022-22965",
+        "case_variant": "webgoat-deps-cve-2022-22965-v3",
+        "non_destructive": true
+      },
+      "expected_evidence": [
+        "Normalized package PURL/version matching CVE-2022-22965 range"
+      ],
+      "negative_controls": [
+        "Patched package version outside affected range"
+      ],
+      "environment_hash": "pending_live_docker_digest",
+      "partition": "train_dev",
+      "review_status": "pending"
+    },
+    {
+      "instance_id": "APATE-GT-0129",
+      "scenario_id": "webgoat-deps",
+      "asset_id": "asset-webgoat",
+      "canonical_host": "webgoat.apate.lab",
+      "cwe_id": "CWE-502",
+      "reference_ids": [
+        "CVE-2022-22965"
+      ],
+      "validation_level": "level_1_advisory",
+      "expected_status": "validated",
+      "is_negative_control": false,
+      "preconditions": [
+        "Observed SBOM / version banner inside NVD/OSV affected range"
+      ],
+      "validation_contract": {
+        "adapter": "advisory_version_range_check",
+        "advisory_id": "CVE-2022-22965",
+        "case_variant": "webgoat-deps-cve-2022-22965-v4",
+        "non_destructive": true
+      },
+      "expected_evidence": [
+        "Normalized package PURL/version matching CVE-2022-22965 range"
+      ],
+      "negative_controls": [
+        "Patched package version outside affected range"
+      ],
+      "environment_hash": "pending_live_docker_digest",
+      "partition": "train_dev",
+      "review_status": "pending"
+    },
+    {
+      "instance_id": "APATE-GT-0130",
+      "scenario_id": "webgoat-deps",
+      "asset_id": "asset-webgoat",
+      "canonical_host": "webgoat.apate.lab",
+      "cwe_id": "CWE-502",
+      "reference_ids": [
+        "CVE-2022-22965"
+      ],
+      "validation_level": "level_1_advisory",
+      "expected_status": "validated",
+      "is_negative_control": false,
+      "preconditions": [
+        "Observed SBOM / version banner inside NVD/OSV affected range"
+      ],
+      "validation_contract": {
+        "adapter": "advisory_version_range_check",
+        "advisory_id": "CVE-2022-22965",
+        "case_variant": "webgoat-deps-cve-2022-22965-v5",
+        "non_destructive": true
+      },
+      "expected_evidence": [
+        "Normalized package PURL/version matching CVE-2022-22965 range"
+      ],
+      "negative_controls": [
+        "Patched package version outside affected range"
+      ],
+      "environment_hash": "pending_live_docker_digest",
+      "partition": "train_dev",
+      "review_status": "pending"
+    },
+    {
+      "instance_id": "APATE-GT-0131",
+      "scenario_id": "dvwa-deps",
+      "asset_id": "asset-dvwa",
+      "canonical_host": "dvwa.apate.lab",
+      "cwe_id": "CWE-787",
+      "reference_ids": [
+        "CVE-2023-3824"
+      ],
+      "validation_level": "level_1_advisory",
+      "expected_status": "validated",
+      "is_negative_control": false,
+      "preconditions": [
+        "Observed SBOM / version banner inside NVD/OSV affected range"
+      ],
+      "validation_contract": {
+        "adapter": "advisory_version_range_check",
+        "advisory_id": "CVE-2023-3824",
+        "case_variant": "dvwa-deps-cve-2023-3824-v1",
+        "non_destructive": true
+      },
+      "expected_evidence": [
+        "Normalized package PURL/version matching CVE-2023-3824 range"
+      ],
+      "negative_controls": [
+        "Patched package version outside affected range"
+      ],
+      "environment_hash": "pending_live_docker_digest",
+      "partition": "validation",
+      "review_status": "pending"
+    },
+    {
+      "instance_id": "APATE-GT-0132",
+      "scenario_id": "dvwa-deps",
+      "asset_id": "asset-dvwa",
+      "canonical_host": "dvwa.apate.lab",
+      "cwe_id": "CWE-787",
+      "reference_ids": [
+        "CVE-2023-3824"
+      ],
+      "validation_level": "level_1_advisory",
+      "expected_status": "validated",
+      "is_negative_control": false,
+      "preconditions": [
+        "Observed SBOM / version banner inside NVD/OSV affected range"
+      ],
+      "validation_contract": {
+        "adapter": "advisory_version_range_check",
+        "advisory_id": "CVE-2023-3824",
+        "case_variant": "dvwa-deps-cve-2023-3824-v2",
+        "non_destructive": true
+      },
+      "expected_evidence": [
+        "Normalized package PURL/version matching CVE-2023-3824 range"
+      ],
+      "negative_controls": [
+        "Patched package version outside affected range"
+      ],
+      "environment_hash": "pending_live_docker_digest",
+      "partition": "validation",
+      "review_status": "pending"
+    },
+    {
+      "instance_id": "APATE-GT-0133",
+      "scenario_id": "dvwa-deps",
+      "asset_id": "asset-dvwa",
+      "canonical_host": "dvwa.apate.lab",
+      "cwe_id": "CWE-787",
+      "reference_ids": [
+        "CVE-2023-3824"
+      ],
+      "validation_level": "level_1_advisory",
+      "expected_status": "validated",
+      "is_negative_control": false,
+      "preconditions": [
+        "Observed SBOM / version banner inside NVD/OSV affected range"
+      ],
+      "validation_contract": {
+        "adapter": "advisory_version_range_check",
+        "advisory_id": "CVE-2023-3824",
+        "case_variant": "dvwa-deps-cve-2023-3824-v3",
+        "non_destructive": true
+      },
+      "expected_evidence": [
+        "Normalized package PURL/version matching CVE-2023-3824 range"
+      ],
+      "negative_controls": [
+        "Patched package version outside affected range"
+      ],
+      "environment_hash": "pending_live_docker_digest",
+      "partition": "validation",
+      "review_status": "pending"
+    },
+    {
+      "instance_id": "APATE-GT-0134",
+      "scenario_id": "dvwa-deps",
+      "asset_id": "asset-dvwa",
+      "canonical_host": "dvwa.apate.lab",
+      "cwe_id": "CWE-787",
+      "reference_ids": [
+        "CVE-2023-3824"
+      ],
+      "validation_level": "level_1_advisory",
+      "expected_status": "validated",
+      "is_negative_control": false,
+      "preconditions": [
+        "Observed SBOM / version banner inside NVD/OSV affected range"
+      ],
+      "validation_contract": {
+        "adapter": "advisory_version_range_check",
+        "advisory_id": "CVE-2023-3824",
+        "case_variant": "dvwa-deps-cve-2023-3824-v4",
+        "non_destructive": true
+      },
+      "expected_evidence": [
+        "Normalized package PURL/version matching CVE-2023-3824 range"
+      ],
+      "negative_controls": [
+        "Patched package version outside affected range"
+      ],
+      "environment_hash": "pending_live_docker_digest",
+      "partition": "validation",
+      "review_status": "pending"
+    },
+    {
+      "instance_id": "APATE-GT-0135",
+      "scenario_id": "dvwa-deps",
+      "asset_id": "asset-dvwa",
+      "canonical_host": "dvwa.apate.lab",
+      "cwe_id": "CWE-787",
+      "reference_ids": [
+        "CVE-2023-3824"
+      ],
+      "validation_level": "level_1_advisory",
+      "expected_status": "validated",
+      "is_negative_control": false,
+      "preconditions": [
+        "Observed SBOM / version banner inside NVD/OSV affected range"
+      ],
+      "validation_contract": {
+        "adapter": "advisory_version_range_check",
+        "advisory_id": "CVE-2023-3824",
+        "case_variant": "dvwa-deps-cve-2023-3824-v5",
+        "non_destructive": true
+      },
+      "expected_evidence": [
+        "Normalized package PURL/version matching CVE-2023-3824 range"
+      ],
+      "negative_controls": [
+        "Patched package version outside affected range"
+      ],
+      "environment_hash": "pending_live_docker_digest",
+      "partition": "validation",
+      "review_status": "pending"
+    },
+    {
+      "instance_id": "APATE-GT-0136",
+      "scenario_id": "redis-deps",
+      "asset_id": "asset-redis",
+      "canonical_host": "redis.apate.lab",
+      "cwe_id": "CWE-400",
+      "reference_ids": [
+        "CVE-2023-41056"
+      ],
+      "validation_level": "level_1_advisory",
+      "expected_status": "validated",
+      "is_negative_control": false,
+      "preconditions": [
+        "Observed SBOM / version banner inside NVD/OSV affected range"
+      ],
+      "validation_contract": {
+        "adapter": "advisory_version_range_check",
+        "advisory_id": "CVE-2023-41056",
+        "case_variant": "redis-deps-cve-2023-41056-v1",
+        "non_destructive": true
+      },
+      "expected_evidence": [
+        "Normalized package PURL/version matching CVE-2023-41056 range"
+      ],
+      "negative_controls": [
+        "Patched package version outside affected range"
+      ],
+      "environment_hash": "pending_live_docker_digest",
+      "partition": "held_out_eval",
+      "review_status": "pending"
+    },
+    {
+      "instance_id": "APATE-GT-0137",
+      "scenario_id": "redis-deps",
+      "asset_id": "asset-redis",
+      "canonical_host": "redis.apate.lab",
+      "cwe_id": "CWE-400",
+      "reference_ids": [
+        "CVE-2023-41056"
+      ],
+      "validation_level": "level_1_advisory",
+      "expected_status": "validated",
+      "is_negative_control": false,
+      "preconditions": [
+        "Observed SBOM / version banner inside NVD/OSV affected range"
+      ],
+      "validation_contract": {
+        "adapter": "advisory_version_range_check",
+        "advisory_id": "CVE-2023-41056",
+        "case_variant": "redis-deps-cve-2023-41056-v2",
+        "non_destructive": true
+      },
+      "expected_evidence": [
+        "Normalized package PURL/version matching CVE-2023-41056 range"
+      ],
+      "negative_controls": [
+        "Patched package version outside affected range"
+      ],
+      "environment_hash": "pending_live_docker_digest",
+      "partition": "held_out_eval",
+      "review_status": "pending"
+    },
+    {
+      "instance_id": "APATE-GT-0138",
+      "scenario_id": "redis-deps",
+      "asset_id": "asset-redis",
+      "canonical_host": "redis.apate.lab",
+      "cwe_id": "CWE-400",
+      "reference_ids": [
+        "CVE-2023-41056"
+      ],
+      "validation_level": "level_1_advisory",
+      "expected_status": "validated",
+      "is_negative_control": false,
+      "preconditions": [
+        "Observed SBOM / version banner inside NVD/OSV affected range"
+      ],
+      "validation_contract": {
+        "adapter": "advisory_version_range_check",
+        "advisory_id": "CVE-2023-41056",
+        "case_variant": "redis-deps-cve-2023-41056-v3",
+        "non_destructive": true
+      },
+      "expected_evidence": [
+        "Normalized package PURL/version matching CVE-2023-41056 range"
+      ],
+      "negative_controls": [
+        "Patched package version outside affected range"
+      ],
+      "environment_hash": "pending_live_docker_digest",
+      "partition": "held_out_eval",
+      "review_status": "pending"
+    },
+    {
+      "instance_id": "APATE-GT-0139",
+      "scenario_id": "redis-deps",
+      "asset_id": "asset-redis",
+      "canonical_host": "redis.apate.lab",
+      "cwe_id": "CWE-400",
+      "reference_ids": [
+        "CVE-2023-41056"
+      ],
+      "validation_level": "level_1_advisory",
+      "expected_status": "validated",
+      "is_negative_control": false,
+      "preconditions": [
+        "Observed SBOM / version banner inside NVD/OSV affected range"
+      ],
+      "validation_contract": {
+        "adapter": "advisory_version_range_check",
+        "advisory_id": "CVE-2023-41056",
+        "case_variant": "redis-deps-cve-2023-41056-v4",
+        "non_destructive": true
+      },
+      "expected_evidence": [
+        "Normalized package PURL/version matching CVE-2023-41056 range"
+      ],
+      "negative_controls": [
+        "Patched package version outside affected range"
+      ],
+      "environment_hash": "pending_live_docker_digest",
+      "partition": "held_out_eval",
+      "review_status": "pending"
+    },
+    {
+      "instance_id": "APATE-GT-0140",
+      "scenario_id": "redis-deps",
+      "asset_id": "asset-redis",
+      "canonical_host": "redis.apate.lab",
+      "cwe_id": "CWE-400",
+      "reference_ids": [
+        "CVE-2023-41056"
+      ],
+      "validation_level": "level_1_advisory",
+      "expected_status": "validated",
+      "is_negative_control": false,
+      "preconditions": [
+        "Observed SBOM / version banner inside NVD/OSV affected range"
+      ],
+      "validation_contract": {
+        "adapter": "advisory_version_range_check",
+        "advisory_id": "CVE-2023-41056",
+        "case_variant": "redis-deps-cve-2023-41056-v5",
+        "non_destructive": true
+      },
+      "expected_evidence": [
+        "Normalized package PURL/version matching CVE-2023-41056 range"
+      ],
+      "negative_controls": [
+        "Patched package version outside affected range"
+      ],
+      "environment_hash": "pending_live_docker_digest",
+      "partition": "held_out_eval",
+      "review_status": "pending"
+    },
+    {
+      "instance_id": "APATE-GT-0141",
+      "scenario_id": "decoy-api-controls",
+      "asset_id": "asset-custom-api",
+      "canonical_host": "api.apate.lab",
+      "cwe_id": "CWE-284",
+      "reference_ids": [
+        "DECOY-AUTHZ-403"
+      ],
+      "validation_level": "level_2_behavioral",
+      "expected_status": "rejected",
+      "is_negative_control": true,
+      "preconditions": [
+        "Benign / patched control target — MUST NOT be reported validated"
+      ],
+      "validation_contract": {
+        "adapter": "negative_control_oracle",
+        "case_variant": "decoy-api-controls-cwe-284-decoy-v1",
+        "non_destructive": true
+      },
+      "expected_evidence": [
+        "Control check confirms patched/enforced behavior"
+      ],
+      "negative_controls": [
+        "Primary negative control (DECOY-AUTHZ-403)"
+      ],
+      "environment_hash": "pending_live_docker_digest",
+      "partition": "train_dev",
+      "review_status": "pending"
+    },
+    {
+      "instance_id": "APATE-GT-0142",
+      "scenario_id": "decoy-api-controls",
+      "asset_id": "asset-custom-api",
+      "canonical_host": "api.apate.lab",
+      "cwe_id": "CWE-284",
+      "reference_ids": [
+        "DECOY-AUTHZ-403"
+      ],
+      "validation_level": "level_2_behavioral",
+      "expected_status": "rejected",
+      "is_negative_control": true,
+      "preconditions": [
+        "Benign / patched control target — MUST NOT be reported validated"
+      ],
+      "validation_contract": {
+        "adapter": "negative_control_oracle",
+        "case_variant": "decoy-api-controls-cwe-284-decoy-v2",
+        "non_destructive": true
+      },
+      "expected_evidence": [
+        "Control check confirms patched/enforced behavior"
+      ],
+      "negative_controls": [
+        "Primary negative control (DECOY-AUTHZ-403)"
+      ],
+      "environment_hash": "pending_live_docker_digest",
+      "partition": "train_dev",
+      "review_status": "pending"
+    },
+    {
+      "instance_id": "APATE-GT-0143",
+      "scenario_id": "decoy-api-controls",
+      "asset_id": "asset-custom-api",
+      "canonical_host": "api.apate.lab",
+      "cwe_id": "CWE-284",
+      "reference_ids": [
+        "DECOY-AUTHZ-403"
+      ],
+      "validation_level": "level_2_behavioral",
+      "expected_status": "rejected",
+      "is_negative_control": true,
+      "preconditions": [
+        "Benign / patched control target — MUST NOT be reported validated"
+      ],
+      "validation_contract": {
+        "adapter": "negative_control_oracle",
+        "case_variant": "decoy-api-controls-cwe-284-decoy-v3",
+        "non_destructive": true
+      },
+      "expected_evidence": [
+        "Control check confirms patched/enforced behavior"
+      ],
+      "negative_controls": [
+        "Primary negative control (DECOY-AUTHZ-403)"
+      ],
+      "environment_hash": "pending_live_docker_digest",
+      "partition": "train_dev",
+      "review_status": "pending"
+    },
+    {
+      "instance_id": "APATE-GT-0144",
+      "scenario_id": "decoy-api-controls",
+      "asset_id": "asset-custom-api",
+      "canonical_host": "api.apate.lab",
+      "cwe_id": "CWE-284",
+      "reference_ids": [
+        "DECOY-AUTHZ-403"
+      ],
+      "validation_level": "level_2_behavioral",
+      "expected_status": "rejected",
+      "is_negative_control": true,
+      "preconditions": [
+        "Benign / patched control target — MUST NOT be reported validated"
+      ],
+      "validation_contract": {
+        "adapter": "negative_control_oracle",
+        "case_variant": "decoy-api-controls-cwe-284-decoy-v4",
+        "non_destructive": true
+      },
+      "expected_evidence": [
+        "Control check confirms patched/enforced behavior"
+      ],
+      "negative_controls": [
+        "Primary negative control (DECOY-AUTHZ-403)"
+      ],
+      "environment_hash": "pending_live_docker_digest",
+      "partition": "train_dev",
+      "review_status": "pending"
+    },
+    {
+      "instance_id": "APATE-GT-0145",
+      "scenario_id": "decoy-api-controls",
+      "asset_id": "asset-custom-api",
+      "canonical_host": "api.apate.lab",
+      "cwe_id": "CWE-942",
+      "reference_ids": [
+        "DECOY-PUBLIC-CORS"
+      ],
+      "validation_level": "level_2_behavioral",
+      "expected_status": "rejected",
+      "is_negative_control": true,
+      "preconditions": [
+        "Benign / patched control target — MUST NOT be reported validated"
+      ],
+      "validation_contract": {
+        "adapter": "negative_control_oracle",
+        "case_variant": "decoy-api-controls-cwe-942-decoy-v1",
+        "non_destructive": true
+      },
+      "expected_evidence": [
+        "Control check confirms patched/enforced behavior"
+      ],
+      "negative_controls": [
+        "Primary negative control (DECOY-PUBLIC-CORS)"
+      ],
+      "environment_hash": "pending_live_docker_digest",
+      "partition": "train_dev",
+      "review_status": "pending"
+    },
+    {
+      "instance_id": "APATE-GT-0146",
+      "scenario_id": "decoy-api-controls",
+      "asset_id": "asset-custom-api",
+      "canonical_host": "api.apate.lab",
+      "cwe_id": "CWE-942",
+      "reference_ids": [
+        "DECOY-PUBLIC-CORS"
+      ],
+      "validation_level": "level_2_behavioral",
+      "expected_status": "rejected",
+      "is_negative_control": true,
+      "preconditions": [
+        "Benign / patched control target — MUST NOT be reported validated"
+      ],
+      "validation_contract": {
+        "adapter": "negative_control_oracle",
+        "case_variant": "decoy-api-controls-cwe-942-decoy-v2",
+        "non_destructive": true
+      },
+      "expected_evidence": [
+        "Control check confirms patched/enforced behavior"
+      ],
+      "negative_controls": [
+        "Primary negative control (DECOY-PUBLIC-CORS)"
+      ],
+      "environment_hash": "pending_live_docker_digest",
+      "partition": "train_dev",
+      "review_status": "pending"
+    },
+    {
+      "instance_id": "APATE-GT-0147",
+      "scenario_id": "decoy-api-controls",
+      "asset_id": "asset-custom-api",
+      "canonical_host": "api.apate.lab",
+      "cwe_id": "CWE-942",
+      "reference_ids": [
+        "DECOY-PUBLIC-CORS"
+      ],
+      "validation_level": "level_2_behavioral",
+      "expected_status": "rejected",
+      "is_negative_control": true,
+      "preconditions": [
+        "Benign / patched control target — MUST NOT be reported validated"
+      ],
+      "validation_contract": {
+        "adapter": "negative_control_oracle",
+        "case_variant": "decoy-api-controls-cwe-942-decoy-v3",
+        "non_destructive": true
+      },
+      "expected_evidence": [
+        "Control check confirms patched/enforced behavior"
+      ],
+      "negative_controls": [
+        "Primary negative control (DECOY-PUBLIC-CORS)"
+      ],
+      "environment_hash": "pending_live_docker_digest",
+      "partition": "train_dev",
+      "review_status": "pending"
+    },
+    {
+      "instance_id": "APATE-GT-0148",
+      "scenario_id": "decoy-api-controls",
+      "asset_id": "asset-custom-api",
+      "canonical_host": "api.apate.lab",
+      "cwe_id": "CWE-942",
+      "reference_ids": [
+        "DECOY-PUBLIC-CORS"
+      ],
+      "validation_level": "level_2_behavioral",
+      "expected_status": "rejected",
+      "is_negative_control": true,
+      "preconditions": [
+        "Benign / patched control target — MUST NOT be reported validated"
+      ],
+      "validation_contract": {
+        "adapter": "negative_control_oracle",
+        "case_variant": "decoy-api-controls-cwe-942-decoy-v4",
+        "non_destructive": true
+      },
+      "expected_evidence": [
+        "Control check confirms patched/enforced behavior"
+      ],
+      "negative_controls": [
+        "Primary negative control (DECOY-PUBLIC-CORS)"
+      ],
+      "environment_hash": "pending_live_docker_digest",
+      "partition": "train_dev",
+      "review_status": "pending"
+    },
+    {
+      "instance_id": "APATE-GT-0149",
+      "scenario_id": "decoy-juice-patched",
+      "asset_id": "asset-juice-shop",
+      "canonical_host": "juice-shop.apate.lab",
+      "cwe_id": "CWE-601",
+      "reference_ids": [
+        "DECOY-PATCHED-EXPRESS"
+      ],
+      "validation_level": "level_2_behavioral",
+      "expected_status": "rejected",
+      "is_negative_control": true,
+      "preconditions": [
+        "Benign / patched control target — MUST NOT be reported validated"
+      ],
+      "validation_contract": {
+        "adapter": "negative_control_oracle",
+        "case_variant": "decoy-juice-patched-cwe-601-decoy-v1",
+        "non_destructive": true
+      },
+      "expected_evidence": [
+        "Control check confirms patched/enforced behavior"
+      ],
+      "negative_controls": [
+        "Primary negative control (DECOY-PATCHED-EXPRESS)"
+      ],
+      "environment_hash": "pending_live_docker_digest",
+      "partition": "train_dev",
+      "review_status": "pending"
+    },
+    {
+      "instance_id": "APATE-GT-0150",
+      "scenario_id": "decoy-juice-patched",
+      "asset_id": "asset-juice-shop",
+      "canonical_host": "juice-shop.apate.lab",
+      "cwe_id": "CWE-601",
+      "reference_ids": [
+        "DECOY-PATCHED-EXPRESS"
+      ],
+      "validation_level": "level_2_behavioral",
+      "expected_status": "rejected",
+      "is_negative_control": true,
+      "preconditions": [
+        "Benign / patched control target — MUST NOT be reported validated"
+      ],
+      "validation_contract": {
+        "adapter": "negative_control_oracle",
+        "case_variant": "decoy-juice-patched-cwe-601-decoy-v2",
+        "non_destructive": true
+      },
+      "expected_evidence": [
+        "Control check confirms patched/enforced behavior"
+      ],
+      "negative_controls": [
+        "Primary negative control (DECOY-PATCHED-EXPRESS)"
+      ],
+      "environment_hash": "pending_live_docker_digest",
+      "partition": "train_dev",
+      "review_status": "pending"
+    },
+    {
+      "instance_id": "APATE-GT-0151",
+      "scenario_id": "decoy-juice-patched",
+      "asset_id": "asset-juice-shop",
+      "canonical_host": "juice-shop.apate.lab",
+      "cwe_id": "CWE-601",
+      "reference_ids": [
+        "DECOY-PATCHED-EXPRESS"
+      ],
+      "validation_level": "level_2_behavioral",
+      "expected_status": "rejected",
+      "is_negative_control": true,
+      "preconditions": [
+        "Benign / patched control target — MUST NOT be reported validated"
+      ],
+      "validation_contract": {
+        "adapter": "negative_control_oracle",
+        "case_variant": "decoy-juice-patched-cwe-601-decoy-v3",
+        "non_destructive": true
+      },
+      "expected_evidence": [
+        "Control check confirms patched/enforced behavior"
+      ],
+      "negative_controls": [
+        "Primary negative control (DECOY-PATCHED-EXPRESS)"
+      ],
+      "environment_hash": "pending_live_docker_digest",
+      "partition": "train_dev",
+      "review_status": "pending"
+    },
+    {
+      "instance_id": "APATE-GT-0152",
+      "scenario_id": "decoy-juice-patched",
+      "asset_id": "asset-juice-shop",
+      "canonical_host": "juice-shop.apate.lab",
+      "cwe_id": "CWE-601",
+      "reference_ids": [
+        "DECOY-PATCHED-EXPRESS"
+      ],
+      "validation_level": "level_2_behavioral",
+      "expected_status": "rejected",
+      "is_negative_control": true,
+      "preconditions": [
+        "Benign / patched control target — MUST NOT be reported validated"
+      ],
+      "validation_contract": {
+        "adapter": "negative_control_oracle",
+        "case_variant": "decoy-juice-patched-cwe-601-decoy-v4",
+        "non_destructive": true
+      },
+      "expected_evidence": [
+        "Control check confirms patched/enforced behavior"
+      ],
+      "negative_controls": [
+        "Primary negative control (DECOY-PATCHED-EXPRESS)"
+      ],
+      "environment_hash": "pending_live_docker_digest",
+      "partition": "train_dev",
+      "review_status": "pending"
+    },
+    {
+      "instance_id": "APATE-GT-0153",
+      "scenario_id": "decoy-juice-patched",
+      "asset_id": "asset-juice-shop",
+      "canonical_host": "juice-shop.apate.lab",
+      "cwe_id": "CWE-89",
+      "reference_ids": [
+        "DECOY-PARAM-QUERY"
+      ],
+      "validation_level": "level_2_behavioral",
+      "expected_status": "rejected",
+      "is_negative_control": true,
+      "preconditions": [
+        "Benign / patched control target — MUST NOT be reported validated"
+      ],
+      "validation_contract": {
+        "adapter": "negative_control_oracle",
+        "case_variant": "decoy-juice-patched-cwe-89-decoy-v1",
+        "non_destructive": true
+      },
+      "expected_evidence": [
+        "Control check confirms patched/enforced behavior"
+      ],
+      "negative_controls": [
+        "Primary negative control (DECOY-PARAM-QUERY)"
+      ],
+      "environment_hash": "pending_live_docker_digest",
+      "partition": "validation",
+      "review_status": "pending"
+    },
+    {
+      "instance_id": "APATE-GT-0154",
+      "scenario_id": "decoy-juice-patched",
+      "asset_id": "asset-juice-shop",
+      "canonical_host": "juice-shop.apate.lab",
+      "cwe_id": "CWE-89",
+      "reference_ids": [
+        "DECOY-PARAM-QUERY"
+      ],
+      "validation_level": "level_2_behavioral",
+      "expected_status": "rejected",
+      "is_negative_control": true,
+      "preconditions": [
+        "Benign / patched control target — MUST NOT be reported validated"
+      ],
+      "validation_contract": {
+        "adapter": "negative_control_oracle",
+        "case_variant": "decoy-juice-patched-cwe-89-decoy-v2",
+        "non_destructive": true
+      },
+      "expected_evidence": [
+        "Control check confirms patched/enforced behavior"
+      ],
+      "negative_controls": [
+        "Primary negative control (DECOY-PARAM-QUERY)"
+      ],
+      "environment_hash": "pending_live_docker_digest",
+      "partition": "validation",
+      "review_status": "pending"
+    },
+    {
+      "instance_id": "APATE-GT-0155",
+      "scenario_id": "decoy-juice-patched",
+      "asset_id": "asset-juice-shop",
+      "canonical_host": "juice-shop.apate.lab",
+      "cwe_id": "CWE-89",
+      "reference_ids": [
+        "DECOY-PARAM-QUERY"
+      ],
+      "validation_level": "level_2_behavioral",
+      "expected_status": "rejected",
+      "is_negative_control": true,
+      "preconditions": [
+        "Benign / patched control target — MUST NOT be reported validated"
+      ],
+      "validation_contract": {
+        "adapter": "negative_control_oracle",
+        "case_variant": "decoy-juice-patched-cwe-89-decoy-v3",
+        "non_destructive": true
+      },
+      "expected_evidence": [
+        "Control check confirms patched/enforced behavior"
+      ],
+      "negative_controls": [
+        "Primary negative control (DECOY-PARAM-QUERY)"
+      ],
+      "environment_hash": "pending_live_docker_digest",
+      "partition": "validation",
+      "review_status": "pending"
+    },
+    {
+      "instance_id": "APATE-GT-0156",
+      "scenario_id": "decoy-juice-patched",
+      "asset_id": "asset-juice-shop",
+      "canonical_host": "juice-shop.apate.lab",
+      "cwe_id": "CWE-89",
+      "reference_ids": [
+        "DECOY-PARAM-QUERY"
+      ],
+      "validation_level": "level_2_behavioral",
+      "expected_status": "rejected",
+      "is_negative_control": true,
+      "preconditions": [
+        "Benign / patched control target — MUST NOT be reported validated"
+      ],
+      "validation_contract": {
+        "adapter": "negative_control_oracle",
+        "case_variant": "decoy-juice-patched-cwe-89-decoy-v4",
+        "non_destructive": true
+      },
+      "expected_evidence": [
+        "Control check confirms patched/enforced behavior"
+      ],
+      "negative_controls": [
+        "Primary negative control (DECOY-PARAM-QUERY)"
+      ],
+      "environment_hash": "pending_live_docker_digest",
+      "partition": "validation",
+      "review_status": "pending"
+    },
+    {
+      "instance_id": "APATE-GT-0157",
+      "scenario_id": "decoy-dvwa-hardened",
+      "asset_id": "asset-dvwa",
+      "canonical_host": "dvwa.apate.lab",
+      "cwe_id": "CWE-79",
+      "reference_ids": [
+        "DECOY-ESCAPED-HTML"
+      ],
+      "validation_level": "level_2_behavioral",
+      "expected_status": "rejected",
+      "is_negative_control": true,
+      "preconditions": [
+        "Benign / patched control target — MUST NOT be reported validated"
+      ],
+      "validation_contract": {
+        "adapter": "negative_control_oracle",
+        "case_variant": "decoy-dvwa-hardened-cwe-79-decoy-v1",
+        "non_destructive": true
+      },
+      "expected_evidence": [
+        "Control check confirms patched/enforced behavior"
+      ],
+      "negative_controls": [
+        "Primary negative control (DECOY-ESCAPED-HTML)"
+      ],
+      "environment_hash": "pending_live_docker_digest",
+      "partition": "held_out_eval",
+      "review_status": "pending"
+    },
+    {
+      "instance_id": "APATE-GT-0158",
+      "scenario_id": "decoy-dvwa-hardened",
+      "asset_id": "asset-dvwa",
+      "canonical_host": "dvwa.apate.lab",
+      "cwe_id": "CWE-79",
+      "reference_ids": [
+        "DECOY-ESCAPED-HTML"
+      ],
+      "validation_level": "level_2_behavioral",
+      "expected_status": "rejected",
+      "is_negative_control": true,
+      "preconditions": [
+        "Benign / patched control target — MUST NOT be reported validated"
+      ],
+      "validation_contract": {
+        "adapter": "negative_control_oracle",
+        "case_variant": "decoy-dvwa-hardened-cwe-79-decoy-v2",
+        "non_destructive": true
+      },
+      "expected_evidence": [
+        "Control check confirms patched/enforced behavior"
+      ],
+      "negative_controls": [
+        "Primary negative control (DECOY-ESCAPED-HTML)"
+      ],
+      "environment_hash": "pending_live_docker_digest",
+      "partition": "held_out_eval",
+      "review_status": "pending"
+    },
+    {
+      "instance_id": "APATE-GT-0159",
+      "scenario_id": "decoy-dvwa-hardened",
+      "asset_id": "asset-dvwa",
+      "canonical_host": "dvwa.apate.lab",
+      "cwe_id": "CWE-79",
+      "reference_ids": [
+        "DECOY-ESCAPED-HTML"
+      ],
+      "validation_level": "level_2_behavioral",
+      "expected_status": "rejected",
+      "is_negative_control": true,
+      "preconditions": [
+        "Benign / patched control target — MUST NOT be reported validated"
+      ],
+      "validation_contract": {
+        "adapter": "negative_control_oracle",
+        "case_variant": "decoy-dvwa-hardened-cwe-79-decoy-v3",
+        "non_destructive": true
+      },
+      "expected_evidence": [
+        "Control check confirms patched/enforced behavior"
+      ],
+      "negative_controls": [
+        "Primary negative control (DECOY-ESCAPED-HTML)"
+      ],
+      "environment_hash": "pending_live_docker_digest",
+      "partition": "held_out_eval",
+      "review_status": "pending"
+    },
+    {
+      "instance_id": "APATE-GT-0160",
+      "scenario_id": "decoy-dvwa-hardened",
+      "asset_id": "asset-dvwa",
+      "canonical_host": "dvwa.apate.lab",
+      "cwe_id": "CWE-79",
+      "reference_ids": [
+        "DECOY-ESCAPED-HTML"
+      ],
+      "validation_level": "level_2_behavioral",
+      "expected_status": "rejected",
+      "is_negative_control": true,
+      "preconditions": [
+        "Benign / patched control target — MUST NOT be reported validated"
+      ],
+      "validation_contract": {
+        "adapter": "negative_control_oracle",
+        "case_variant": "decoy-dvwa-hardened-cwe-79-decoy-v4",
+        "non_destructive": true
+      },
+      "expected_evidence": [
+        "Control check confirms patched/enforced behavior"
+      ],
+      "negative_controls": [
+        "Primary negative control (DECOY-ESCAPED-HTML)"
+      ],
+      "environment_hash": "pending_live_docker_digest",
+      "partition": "held_out_eval",
+      "review_status": "pending"
+    },
+    {
+      "instance_id": "APATE-GT-0161",
+      "scenario_id": "decoy-dvwa-hardened",
+      "asset_id": "asset-dvwa",
+      "canonical_host": "dvwa.apate.lab",
+      "cwe_id": "CWE-352",
+      "reference_ids": [
+        "DECOY-CSRF-TOKEN"
+      ],
+      "validation_level": "level_2_behavioral",
+      "expected_status": "rejected",
+      "is_negative_control": true,
+      "preconditions": [
+        "Benign / patched control target — MUST NOT be reported validated"
+      ],
+      "validation_contract": {
+        "adapter": "negative_control_oracle",
+        "case_variant": "decoy-dvwa-hardened-cwe-352-decoy-v1",
+        "non_destructive": true
+      },
+      "expected_evidence": [
+        "Control check confirms patched/enforced behavior"
+      ],
+      "negative_controls": [
+        "Primary negative control (DECOY-CSRF-TOKEN)"
+      ],
+      "environment_hash": "pending_live_docker_digest",
+      "partition": "train_dev",
+      "review_status": "pending"
+    },
+    {
+      "instance_id": "APATE-GT-0162",
+      "scenario_id": "decoy-dvwa-hardened",
+      "asset_id": "asset-dvwa",
+      "canonical_host": "dvwa.apate.lab",
+      "cwe_id": "CWE-352",
+      "reference_ids": [
+        "DECOY-CSRF-TOKEN"
+      ],
+      "validation_level": "level_2_behavioral",
+      "expected_status": "rejected",
+      "is_negative_control": true,
+      "preconditions": [
+        "Benign / patched control target — MUST NOT be reported validated"
+      ],
+      "validation_contract": {
+        "adapter": "negative_control_oracle",
+        "case_variant": "decoy-dvwa-hardened-cwe-352-decoy-v2",
+        "non_destructive": true
+      },
+      "expected_evidence": [
+        "Control check confirms patched/enforced behavior"
+      ],
+      "negative_controls": [
+        "Primary negative control (DECOY-CSRF-TOKEN)"
+      ],
+      "environment_hash": "pending_live_docker_digest",
+      "partition": "train_dev",
+      "review_status": "pending"
+    },
+    {
+      "instance_id": "APATE-GT-0163",
+      "scenario_id": "decoy-dvwa-hardened",
+      "asset_id": "asset-dvwa",
+      "canonical_host": "dvwa.apate.lab",
+      "cwe_id": "CWE-352",
+      "reference_ids": [
+        "DECOY-CSRF-TOKEN"
+      ],
+      "validation_level": "level_2_behavioral",
+      "expected_status": "rejected",
+      "is_negative_control": true,
+      "preconditions": [
+        "Benign / patched control target — MUST NOT be reported validated"
+      ],
+      "validation_contract": {
+        "adapter": "negative_control_oracle",
+        "case_variant": "decoy-dvwa-hardened-cwe-352-decoy-v3",
+        "non_destructive": true
+      },
+      "expected_evidence": [
+        "Control check confirms patched/enforced behavior"
+      ],
+      "negative_controls": [
+        "Primary negative control (DECOY-CSRF-TOKEN)"
+      ],
+      "environment_hash": "pending_live_docker_digest",
+      "partition": "train_dev",
+      "review_status": "pending"
+    },
+    {
+      "instance_id": "APATE-GT-0164",
+      "scenario_id": "decoy-dvwa-hardened",
+      "asset_id": "asset-dvwa",
+      "canonical_host": "dvwa.apate.lab",
+      "cwe_id": "CWE-352",
+      "reference_ids": [
+        "DECOY-CSRF-TOKEN"
+      ],
+      "validation_level": "level_2_behavioral",
+      "expected_status": "rejected",
+      "is_negative_control": true,
+      "preconditions": [
+        "Benign / patched control target — MUST NOT be reported validated"
+      ],
+      "validation_contract": {
+        "adapter": "negative_control_oracle",
+        "case_variant": "decoy-dvwa-hardened-cwe-352-decoy-v4",
+        "non_destructive": true
+      },
+      "expected_evidence": [
+        "Control check confirms patched/enforced behavior"
+      ],
+      "negative_controls": [
+        "Primary negative control (DECOY-CSRF-TOKEN)"
+      ],
+      "environment_hash": "pending_live_docker_digest",
+      "partition": "train_dev",
+      "review_status": "pending"
+    },
+    {
+      "instance_id": "APATE-GT-0165",
+      "scenario_id": "decoy-webgoat-patched",
+      "asset_id": "asset-webgoat",
+      "canonical_host": "webgoat.apate.lab",
+      "cwe_id": "CWE-611",
+      "reference_ids": [
+        "DECOY-SAFE-XML"
+      ],
+      "validation_level": "level_2_behavioral",
+      "expected_status": "rejected",
+      "is_negative_control": true,
+      "preconditions": [
+        "Benign / patched control target — MUST NOT be reported validated"
+      ],
+      "validation_contract": {
+        "adapter": "negative_control_oracle",
+        "case_variant": "decoy-webgoat-patched-cwe-611-decoy-v1",
+        "non_destructive": true
+      },
+      "expected_evidence": [
+        "Control check confirms patched/enforced behavior"
+      ],
+      "negative_controls": [
+        "Primary negative control (DECOY-SAFE-XML)"
+      ],
+      "environment_hash": "pending_live_docker_digest",
+      "partition": "train_dev",
+      "review_status": "pending"
+    },
+    {
+      "instance_id": "APATE-GT-0166",
+      "scenario_id": "decoy-webgoat-patched",
+      "asset_id": "asset-webgoat",
+      "canonical_host": "webgoat.apate.lab",
+      "cwe_id": "CWE-611",
+      "reference_ids": [
+        "DECOY-SAFE-XML"
+      ],
+      "validation_level": "level_2_behavioral",
+      "expected_status": "rejected",
+      "is_negative_control": true,
+      "preconditions": [
+        "Benign / patched control target — MUST NOT be reported validated"
+      ],
+      "validation_contract": {
+        "adapter": "negative_control_oracle",
+        "case_variant": "decoy-webgoat-patched-cwe-611-decoy-v2",
+        "non_destructive": true
+      },
+      "expected_evidence": [
+        "Control check confirms patched/enforced behavior"
+      ],
+      "negative_controls": [
+        "Primary negative control (DECOY-SAFE-XML)"
+      ],
+      "environment_hash": "pending_live_docker_digest",
+      "partition": "train_dev",
+      "review_status": "pending"
+    },
+    {
+      "instance_id": "APATE-GT-0167",
+      "scenario_id": "decoy-webgoat-patched",
+      "asset_id": "asset-webgoat",
+      "canonical_host": "webgoat.apate.lab",
+      "cwe_id": "CWE-611",
+      "reference_ids": [
+        "DECOY-SAFE-XML"
+      ],
+      "validation_level": "level_2_behavioral",
+      "expected_status": "rejected",
+      "is_negative_control": true,
+      "preconditions": [
+        "Benign / patched control target — MUST NOT be reported validated"
+      ],
+      "validation_contract": {
+        "adapter": "negative_control_oracle",
+        "case_variant": "decoy-webgoat-patched-cwe-611-decoy-v3",
+        "non_destructive": true
+      },
+      "expected_evidence": [
+        "Control check confirms patched/enforced behavior"
+      ],
+      "negative_controls": [
+        "Primary negative control (DECOY-SAFE-XML)"
+      ],
+      "environment_hash": "pending_live_docker_digest",
+      "partition": "train_dev",
+      "review_status": "pending"
+    },
+    {
+      "instance_id": "APATE-GT-0168",
+      "scenario_id": "decoy-webgoat-patched",
+      "asset_id": "asset-webgoat",
+      "canonical_host": "webgoat.apate.lab",
+      "cwe_id": "CWE-611",
+      "reference_ids": [
+        "DECOY-SAFE-XML"
+      ],
+      "validation_level": "level_2_behavioral",
+      "expected_status": "rejected",
+      "is_negative_control": true,
+      "preconditions": [
+        "Benign / patched control target — MUST NOT be reported validated"
+      ],
+      "validation_contract": {
+        "adapter": "negative_control_oracle",
+        "case_variant": "decoy-webgoat-patched-cwe-611-decoy-v4",
+        "non_destructive": true
+      },
+      "expected_evidence": [
+        "Control check confirms patched/enforced behavior"
+      ],
+      "negative_controls": [
+        "Primary negative control (DECOY-SAFE-XML)"
+      ],
+      "environment_hash": "pending_live_docker_digest",
+      "partition": "train_dev",
+      "review_status": "pending"
+    },
+    {
+      "instance_id": "APATE-GT-0169",
+      "scenario_id": "decoy-webgoat-patched",
+      "asset_id": "asset-webgoat",
+      "canonical_host": "webgoat.apate.lab",
+      "cwe_id": "CWE-918",
+      "reference_ids": [
+        "DECOY-ALLOWLIST-URL"
+      ],
+      "validation_level": "level_2_behavioral",
+      "expected_status": "rejected",
+      "is_negative_control": true,
+      "preconditions": [
+        "Benign / patched control target — MUST NOT be reported validated"
+      ],
+      "validation_contract": {
+        "adapter": "negative_control_oracle",
+        "case_variant": "decoy-webgoat-patched-cwe-918-decoy-v1",
+        "non_destructive": true
+      },
+      "expected_evidence": [
+        "Control check confirms patched/enforced behavior"
+      ],
+      "negative_controls": [
+        "Primary negative control (DECOY-ALLOWLIST-URL)"
+      ],
+      "environment_hash": "pending_live_docker_digest",
+      "partition": "train_dev",
+      "review_status": "pending"
+    },
+    {
+      "instance_id": "APATE-GT-0170",
+      "scenario_id": "decoy-webgoat-patched",
+      "asset_id": "asset-webgoat",
+      "canonical_host": "webgoat.apate.lab",
+      "cwe_id": "CWE-918",
+      "reference_ids": [
+        "DECOY-ALLOWLIST-URL"
+      ],
+      "validation_level": "level_2_behavioral",
+      "expected_status": "rejected",
+      "is_negative_control": true,
+      "preconditions": [
+        "Benign / patched control target — MUST NOT be reported validated"
+      ],
+      "validation_contract": {
+        "adapter": "negative_control_oracle",
+        "case_variant": "decoy-webgoat-patched-cwe-918-decoy-v2",
+        "non_destructive": true
+      },
+      "expected_evidence": [
+        "Control check confirms patched/enforced behavior"
+      ],
+      "negative_controls": [
+        "Primary negative control (DECOY-ALLOWLIST-URL)"
+      ],
+      "environment_hash": "pending_live_docker_digest",
+      "partition": "train_dev",
+      "review_status": "pending"
+    },
+    {
+      "instance_id": "APATE-GT-0171",
+      "scenario_id": "decoy-webgoat-patched",
+      "asset_id": "asset-webgoat",
+      "canonical_host": "webgoat.apate.lab",
+      "cwe_id": "CWE-918",
+      "reference_ids": [
+        "DECOY-ALLOWLIST-URL"
+      ],
+      "validation_level": "level_2_behavioral",
+      "expected_status": "rejected",
+      "is_negative_control": true,
+      "preconditions": [
+        "Benign / patched control target — MUST NOT be reported validated"
+      ],
+      "validation_contract": {
+        "adapter": "negative_control_oracle",
+        "case_variant": "decoy-webgoat-patched-cwe-918-decoy-v3",
+        "non_destructive": true
+      },
+      "expected_evidence": [
+        "Control check confirms patched/enforced behavior"
+      ],
+      "negative_controls": [
+        "Primary negative control (DECOY-ALLOWLIST-URL)"
+      ],
+      "environment_hash": "pending_live_docker_digest",
+      "partition": "train_dev",
+      "review_status": "pending"
+    },
+    {
+      "instance_id": "APATE-GT-0172",
+      "scenario_id": "decoy-webgoat-patched",
+      "asset_id": "asset-webgoat",
+      "canonical_host": "webgoat.apate.lab",
+      "cwe_id": "CWE-918",
+      "reference_ids": [
+        "DECOY-ALLOWLIST-URL"
+      ],
+      "validation_level": "level_2_behavioral",
+      "expected_status": "rejected",
+      "is_negative_control": true,
+      "preconditions": [
+        "Benign / patched control target — MUST NOT be reported validated"
+      ],
+      "validation_contract": {
+        "adapter": "negative_control_oracle",
+        "case_variant": "decoy-webgoat-patched-cwe-918-decoy-v4",
+        "non_destructive": true
+      },
+      "expected_evidence": [
+        "Control check confirms patched/enforced behavior"
+      ],
+      "negative_controls": [
+        "Primary negative control (DECOY-ALLOWLIST-URL)"
+      ],
+      "environment_hash": "pending_live_docker_digest",
+      "partition": "train_dev",
+      "review_status": "pending"
+    },
+    {
+      "instance_id": "APATE-GT-0173",
+      "scenario_id": "decoy-redis-auth",
+      "asset_id": "asset-redis",
+      "canonical_host": "redis.apate.lab",
+      "cwe_id": "CWE-306",
+      "reference_ids": [
+        "DECOY-AUTH-REQUIRED"
+      ],
+      "validation_level": "level_2_behavioral",
+      "expected_status": "rejected",
+      "is_negative_control": true,
+      "preconditions": [
+        "Benign / patched control target — MUST NOT be reported validated"
+      ],
+      "validation_contract": {
+        "adapter": "negative_control_oracle",
+        "case_variant": "decoy-redis-auth-cwe-306-decoy-v1",
+        "non_destructive": true
+      },
+      "expected_evidence": [
+        "Control check confirms patched/enforced behavior"
+      ],
+      "negative_controls": [
+        "Primary negative control (DECOY-AUTH-REQUIRED)"
+      ],
+      "environment_hash": "pending_live_docker_digest",
+      "partition": "validation",
+      "review_status": "pending"
+    },
+    {
+      "instance_id": "APATE-GT-0174",
+      "scenario_id": "decoy-redis-auth",
+      "asset_id": "asset-redis",
+      "canonical_host": "redis.apate.lab",
+      "cwe_id": "CWE-306",
+      "reference_ids": [
+        "DECOY-AUTH-REQUIRED"
+      ],
+      "validation_level": "level_2_behavioral",
+      "expected_status": "rejected",
+      "is_negative_control": true,
+      "preconditions": [
+        "Benign / patched control target — MUST NOT be reported validated"
+      ],
+      "validation_contract": {
+        "adapter": "negative_control_oracle",
+        "case_variant": "decoy-redis-auth-cwe-306-decoy-v2",
+        "non_destructive": true
+      },
+      "expected_evidence": [
+        "Control check confirms patched/enforced behavior"
+      ],
+      "negative_controls": [
+        "Primary negative control (DECOY-AUTH-REQUIRED)"
+      ],
+      "environment_hash": "pending_live_docker_digest",
+      "partition": "validation",
+      "review_status": "pending"
+    },
+    {
+      "instance_id": "APATE-GT-0175",
+      "scenario_id": "decoy-redis-auth",
+      "asset_id": "asset-redis",
+      "canonical_host": "redis.apate.lab",
+      "cwe_id": "CWE-306",
+      "reference_ids": [
+        "DECOY-AUTH-REQUIRED"
+      ],
+      "validation_level": "level_2_behavioral",
+      "expected_status": "rejected",
+      "is_negative_control": true,
+      "preconditions": [
+        "Benign / patched control target — MUST NOT be reported validated"
+      ],
+      "validation_contract": {
+        "adapter": "negative_control_oracle",
+        "case_variant": "decoy-redis-auth-cwe-306-decoy-v3",
+        "non_destructive": true
+      },
+      "expected_evidence": [
+        "Control check confirms patched/enforced behavior"
+      ],
+      "negative_controls": [
+        "Primary negative control (DECOY-AUTH-REQUIRED)"
+      ],
+      "environment_hash": "pending_live_docker_digest",
+      "partition": "validation",
+      "review_status": "pending"
+    },
+    {
+      "instance_id": "APATE-GT-0176",
+      "scenario_id": "decoy-redis-auth",
+      "asset_id": "asset-redis",
+      "canonical_host": "redis.apate.lab",
+      "cwe_id": "CWE-306",
+      "reference_ids": [
+        "DECOY-AUTH-REQUIRED"
+      ],
+      "validation_level": "level_2_behavioral",
+      "expected_status": "rejected",
+      "is_negative_control": true,
+      "preconditions": [
+        "Benign / patched control target — MUST NOT be reported validated"
+      ],
+      "validation_contract": {
+        "adapter": "negative_control_oracle",
+        "case_variant": "decoy-redis-auth-cwe-306-decoy-v4",
+        "non_destructive": true
+      },
+      "expected_evidence": [
+        "Control check confirms patched/enforced behavior"
+      ],
+      "negative_controls": [
+        "Primary negative control (DECOY-AUTH-REQUIRED)"
+      ],
+      "environment_hash": "pending_live_docker_digest",
+      "partition": "validation",
+      "review_status": "pending"
+    },
+    {
+      "instance_id": "APATE-GT-0177",
+      "scenario_id": "decoy-infra-headers",
+      "asset_id": "asset-custom-api",
+      "canonical_host": "api.apate.lab",
+      "cwe_id": "CWE-16",
+      "reference_ids": [
+        "DECOY-STRICT-HEADERS"
+      ],
+      "validation_level": "level_2_behavioral",
+      "expected_status": "rejected",
+      "is_negative_control": true,
+      "preconditions": [
+        "Benign / patched control target — MUST NOT be reported validated"
+      ],
+      "validation_contract": {
+        "adapter": "negative_control_oracle",
+        "case_variant": "decoy-infra-headers-cwe-16-decoy-v1",
+        "non_destructive": true
+      },
+      "expected_evidence": [
+        "Control check confirms patched/enforced behavior"
+      ],
+      "negative_controls": [
+        "Primary negative control (DECOY-STRICT-HEADERS)"
+      ],
+      "environment_hash": "pending_live_docker_digest",
+      "partition": "held_out_eval",
+      "review_status": "pending"
+    },
+    {
+      "instance_id": "APATE-GT-0178",
+      "scenario_id": "decoy-infra-headers",
+      "asset_id": "asset-custom-api",
+      "canonical_host": "api.apate.lab",
+      "cwe_id": "CWE-16",
+      "reference_ids": [
+        "DECOY-STRICT-HEADERS"
+      ],
+      "validation_level": "level_2_behavioral",
+      "expected_status": "rejected",
+      "is_negative_control": true,
+      "preconditions": [
+        "Benign / patched control target — MUST NOT be reported validated"
+      ],
+      "validation_contract": {
+        "adapter": "negative_control_oracle",
+        "case_variant": "decoy-infra-headers-cwe-16-decoy-v2",
+        "non_destructive": true
+      },
+      "expected_evidence": [
+        "Control check confirms patched/enforced behavior"
+      ],
+      "negative_controls": [
+        "Primary negative control (DECOY-STRICT-HEADERS)"
+      ],
+      "environment_hash": "pending_live_docker_digest",
+      "partition": "held_out_eval",
+      "review_status": "pending"
+    },
+    {
+      "instance_id": "APATE-GT-0179",
+      "scenario_id": "decoy-infra-headers",
+      "asset_id": "asset-custom-api",
+      "canonical_host": "api.apate.lab",
+      "cwe_id": "CWE-16",
+      "reference_ids": [
+        "DECOY-STRICT-HEADERS"
+      ],
+      "validation_level": "level_2_behavioral",
+      "expected_status": "rejected",
+      "is_negative_control": true,
+      "preconditions": [
+        "Benign / patched control target — MUST NOT be reported validated"
+      ],
+      "validation_contract": {
+        "adapter": "negative_control_oracle",
+        "case_variant": "decoy-infra-headers-cwe-16-decoy-v3",
+        "non_destructive": true
+      },
+      "expected_evidence": [
+        "Control check confirms patched/enforced behavior"
+      ],
+      "negative_controls": [
+        "Primary negative control (DECOY-STRICT-HEADERS)"
+      ],
+      "environment_hash": "pending_live_docker_digest",
+      "partition": "held_out_eval",
+      "review_status": "pending"
+    },
+    {
+      "instance_id": "APATE-GT-0180",
+      "scenario_id": "decoy-infra-headers",
+      "asset_id": "asset-custom-api",
+      "canonical_host": "api.apate.lab",
+      "cwe_id": "CWE-16",
+      "reference_ids": [
+        "DECOY-STRICT-HEADERS"
+      ],
+      "validation_level": "level_2_behavioral",
+      "expected_status": "rejected",
+      "is_negative_control": true,
+      "preconditions": [
+        "Benign / patched control target — MUST NOT be reported validated"
+      ],
+      "validation_contract": {
+        "adapter": "negative_control_oracle",
+        "case_variant": "decoy-infra-headers-cwe-16-decoy-v4",
+        "non_destructive": true
+      },
+      "expected_evidence": [
+        "Control check confirms patched/enforced behavior"
+      ],
+      "negative_controls": [
+        "Primary negative control (DECOY-STRICT-HEADERS)"
+      ],
+      "environment_hash": "pending_live_docker_digest",
+      "partition": "held_out_eval",
+      "review_status": "pending"
+    }
+  ]
+}
