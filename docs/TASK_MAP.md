@@ -427,33 +427,87 @@ Before expanding into advanced model training and full enterprise scale, prove t
 
 ---
 
-## Phase 12 — Benchmarking, Research Validation and Release (`v1.0`) ✅
-- **Category:** Research Release | **Estimated Duration:** 4–6 weeks | **Milestone:** M5 — Research Release *(Phase 12 Completed)*
-- **Objective:** Quantitatively validate APATE's research hypotheses against baselines and publish a reproducible Research Release 1.0.
+## Phase 12 — Benchmarking, Research Validation and Release (`v1.0` — Historical Synthetic Simulation; Audit Remediated in Phase 13)
+- **Category:** Research Release | **Estimated Duration:** 4–6 weeks | **Milestone:** M5 — Research Release *(Software Simulation Archived; Live Validation Moved to Phase 13)*
+- **Audit Note (2026-12-30):** Phase 12 produced a working software-level benchmark harness and manifest infrastructure, but an audit confirmed it relied on inline Nmap fixtures, `httpx.MockTransport`, a 7-item ground-truth set, and predefined competitor sets rather than live Docker executions. Its ledger is preserved in `research/results/historical/synthetic_v1_experiment_ledger.json`, all empirical comparative claims have been withdrawn, and genuine live experimental validation is tracked in **Phase 13** below.
 
 ### Benchmarking Tasks
-- [x] **P12-01** Construct reproducible benchmark suite across controlled vulnerable environments.
-- [x] **P12-02** Establish verified ground-truth vulnerability and attack-path manifests for every scenario.
-- [x] **P12-03** Run Conventional Scanner baseline (Nmap + Nuclei + ZAP).
-- [x] **P12-04** Run Single-Agent LLM baseline with identical tools, target scope, and budgets.
-- [x] **P12-05** Run Full APATE Multi-Agent evaluation across repeated seeds.
-- [x] **P12-06** Compute full metric suite: Discovery (Precision, Recall, F1, FPR), Validation (success rate, evidence completeness, reproducibility, incorrect validation rate), Agent Intelligence (task completion, planning efficiency, disagreement resolution, duplicate rate), System Performance (latency, tokens, compute, tool overhead), Graph Intelligence (path-ranking accuracy, relationship precision, graph coverage, impact-ranking quality).
+- [x] **P12-01** Construct reproducible benchmark suite harness (synthetic simulation archived; live runner built in Phase 13.5).
+- [x] **P12-02** Establish initial ground-truth manifest (superseded by `APATE-GT-v2` in Phase 13.4).
+- [ ] **P12-03** Run executable Conventional Scanner baseline against live Docker lab *(moved to P13.5)*.
+- [ ] **P12-04** Run executable Single-Agent LLM baseline against live Docker lab *(moved to P13.5)*.
+- [ ] **P12-05** Run Full APATE Multi-Agent evaluation against live Docker lab across repeated clean snapshots *(moved to P13.5)*.
+- [x] **P12-06** Implement metric calculation suite (extended with bootstrap 95% CIs in Phase 13.5).
 
-### Ablation Experiments
-- [x] **P12-07** Ablation 1: Single-agent vs. Multi-agent (RQ1).
-- [x] **P12-08** Ablation 2: Without Critic/Evidence Verification vs. With Verification (RQ2).
-- [x] **P12-09** Ablation 3: Rule-based Graph Ranking vs. GNN Graph Ranking (RQ3).
-- [x] **P12-10** Ablation 4: Without Memory vs. With Episodic & Procedural Memory (RQ4).
-- [x] **P12-11** Ablation 5: Static Planning vs. Adaptive Planning under fixed budgets (RQ5).
+### Ablation Experiments *(Live Execution Moved to Phase 13.5)*
+- [ ] **P12-07** Ablation 1: Single-agent vs. Multi-agent (RQ1) on live lab.
+- [ ] **P12-08** Ablation 2: Without Critic/Evidence Verification vs. With Verification (RQ2) on live lab.
+- [ ] **P12-09** Ablation 3: Rule-based Graph Ranking vs. GNN Graph Ranking (RQ3) on held-out graphs.
+- [ ] **P12-10** Ablation 4: Without Memory vs. With Episodic & Procedural Memory (RQ4) on live repeated runs.
+- [ ] **P12-11** Ablation 5: Static Planning vs. Adaptive Planning under fixed budgets (RQ5) on live runs.
 
 ### Release Engineering Tasks
-- [x] **P12-12** Freeze benchmark datasets, splits, and ground-truth manifests.
+- [x] **P12-12** Freeze initial benchmark manifest format.
 - [x] **P12-13** Freeze model versions, prompt templates, and configuration hashes.
-- [x] **P12-14** Generate benchmark manifests and experiment ledger (`research/results/`).
-- [x] **P12-15** Run clean-room reproducibility verification tests.
-- [x] **P12-16** Publish complete technical documentation and architecture guide.
-- [x] **P12-17** Draft and prepare research paper and publication figures (`research/papers/`).
-- [x] **P12-18** Tag reproducible **APATE Research Release `v1.0`**.
+- [x] **P12-14** Generate experiment ledger infrastructure (`research/results/`).
+- [x] **P12-15** Implement clean-room reproducibility verification tests.
+- [x] **P12-16** Publish technical documentation and architecture guide (`docs/TECHNICAL_GUIDE.md`).
+- [x] **P12-17** Draft research paper methodology (`research/papers/APATE_Research_Paper_Draft.md` — empirical claims withdrawn pending Phase 13).
+- [x] **P12-18** Tag historical prototype `v1.0` *(superseded by Phase 13 `v0.9.0-live-candidate` → `v1.0.0-research-validated`)*.
 
-### Deliverable (`v1.0`)
-- [x] **APATE Research Release 1.0** — a reproducible, benchmarked, evidence-grounded autonomous penetration-testing research platform.
+---
+
+## Phase 13 — Scientific Remediation & Live Validation (40-Item Recovery Master Tracker)
+- **Category:** Scientific Remediation & Live Validation | **Objective:** Transform APATE from an extensively implemented architecture into an experimentally demonstrated, statistically rigorous offensive security research platform.
+
+### 13.1 — Scientific Remediation (`P0`)
+- [x] **P13-01** Withdraw unsupported metrics and comparative claims from paper, README, and public docs.
+- [x] **P13-02** Preserve historical synthetic ledger (`research/results/historical/synthetic_v1_experiment_ledger.json`).
+- [x] **P13-03** Update paper and README research status honestly.
+- [x] **P13-04** Separate synthetic and live experiment records (production ledger enforces `synthetic_records_permitted: false`).
+- [x] **P13-05** Audit benchmark provenance and reject non-live runs in the live benchmark runner.
+
+### 13.2 — Live Laboratory (`P0`)
+- [ ] **P13-06** Inspect Docker services and live runtime image identities.
+- [ ] **P13-07** Pin vulnerable application images and record runtime image digests.
+- [x] **P13-08** Unify canonical hostnames (`juice-shop.apate.lab`, `dvwa.apate.lab`, `webgoat.apate.lab`, `api.apate.lab`, `redis.apate.lab`) across Docker Compose, catalog, and ground truth.
+- [ ] **P13-09** Verify internal Docker network (`172.28.0.0/24`) and zero external egress isolation at runtime.
+- [x] **P13-10** Implement actual Docker container lifecycle management (`DockerRuntimeController`).
+- [ ] **P13-11** Implement real container snapshot and restore verification.
+- [ ] **P13-12** Run live laboratory readiness and smoke tests against running Docker daemon.
+
+### 13.3 — Live Execution & Security Wiring (`P1`)
+- [x] **P13-13** Separate `live` and `fixture` adapter modes explicitly (zero silent fallback to fixtures).
+- [x] **P13-14** Wire `ScopeTokenSigner`, `ScopeInheritanceEnforcer`, and `PromptInjectionAndOutputSanitizer` directly into `CapabilityExecutionEngine.execute()`.
+- [ ] **P13-15** Connect real service discovery (`nmap` + `httpx` + TCP Redis probe) with execution-mode provenance in receipts.
+- [ ] **P13-16** Integrate live vulnerability observations & separate live vs. fixture feeds.
+- [ ] **P13-17** Connect agents to real live lab evidence without mock transport.
+- [x] **P13-18** Tighten validation adapters (credentialed CORS context, low-priv authz oracle, live TCP service probe) with independent checks.
+
+### 13.4 — Ground Truth (`APATE-GT-v2`, `P1`)
+- [x] **P13-19** Design `APATE-GT-v2` strict schema separating Level 1 (advisory) and Level 2 (behavioral) ground truth.
+- [ ] **P13-20** Create independently verified vulnerability instances (target 180–200 across web, API, auth, infra, dependencies, decoys).
+- [ ] **P13-21** Add explicit negative controls and patched-version decoys.
+- [ ] **P13-22** Independently review vulnerability applicability and preconditions.
+- [ ] **P13-23** Freeze scenario/family-grouped benchmark partitions (60% train/dev, 20% val, 20% held-out eval) with zero leakage.
+- [ ] **P13-24** Publish `APATE-GT-v2` dataset provenance manifest with SHA-256 hashes.
+
+### 13.5 — Actual Benchmarks (`P1`)
+- [x] **P13-25** Implement executable scanner baseline (`B1`: Nuclei / OWASP ZAP / Nmap runner).
+- [x] **P13-26** Implement executable single-agent LLM baseline (`B2`) over identical `CapabilityExecutionEngine` and budget.
+- [ ] **P13-27** Run live memory ablation (`B3` vs. `B5`).
+- [ ] **P13-28** Run live critic ablation (`B4` vs. `B5`).
+- [ ] **P13-29** Run complete APATE (`B5`) against live Docker lab.
+- [ ] **P13-30** Repeat across clean restored snapshots and multiple seeds.
+- [ ] **P13-31** Capture genuine wall-clock times, token consumption, and tool receipts.
+- [x] **P13-32** Calculate hierarchical bootstrap 95% confidence intervals and paired baseline comparisons.
+
+### 13.6 — CI Remediation, Release & Publication (`P0`/`P1`)
+- [x] **P13-33** Resolve Bandit `B314` XML parsing finding (`defusedxml` in `nmap_adapter.py`).
+- [x] **P13-34** Make CI dependency audits blocking (remove `|| true` from `pip-audit`).
+- [x] **P13-35** Run complete test suite including Phase 13 hardening & schema tests.
+- [ ] **P13-36** Verify GitHub Actions CI workflow succeeds end-to-end.
+- [ ] **P13-37** Perform independent research audit of live runs.
+- [ ] **P13-38** Generate reproducible live experiment ledger (`live_experiments`).
+- [ ] **P13-39** Rebuild research paper strictly from verified live experiment artifacts.
+- [ ] **P13-40** Release `v0.9.0-live-candidate` → `v1.0.0-research-validated`.

@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import uuid
 from datetime import datetime
-from typing import Any, Protocol
+from typing import Any, Literal, Protocol
 
 from pydantic import Field
 
@@ -45,6 +45,8 @@ class CapabilityReceipt(StrictModel):
     tool_name: str
     tool_version: str
     target: str
+    execution_mode: Literal["live", "fixture"] = "live"
+    prompt_injection_detected: bool = False
     content_sha256: str
     duration_ms: float
     executed_at: datetime = Field(default_factory=utcnow)

@@ -5,7 +5,7 @@ from __future__ import annotations
 import uuid
 from datetime import datetime
 from enum import StrEnum
-from typing import Any
+from typing import Any, Literal
 
 from pydantic import Field
 
@@ -70,6 +70,7 @@ class ValidationRunRecord(StrictModel):
 
     run_index: int
     outcome: ValidationOutcome
+    execution_mode: Literal["live", "fixture"] = "live"
     deterministic_check_passed: bool
     evidence_sha256: str
     raw_excerpt: str = ""

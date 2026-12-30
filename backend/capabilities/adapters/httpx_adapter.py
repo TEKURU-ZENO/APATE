@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import re
-from typing import Any
+from typing import Any, Literal
 
 import httpx
 
@@ -29,6 +29,9 @@ class HTTPServiceAdapter:
 
     def __init__(self, *, transport: httpx.AsyncBaseTransport | None = None) -> None:
         self._transport = transport
+        self.execution_mode: Literal["live", "fixture"] = (
+            "fixture" if isinstance(transport, httpx.MockTransport) else "live"
+        )
 
     async def execute(self, request: CapabilityRequest) -> tuple[dict[str, Any], str]:
         url = self._normalize_url(request.target, request.port)
@@ -37,6 +40,7 @@ class HTTPServiceAdapter:
         async with httpx.AsyncClient(
             transport=self._transport,
             follow_redirects=False,  # Explicit no auto-redirect prevents SSRF/scope-escape (T-02)
+            trust_env=False,  # Never route isolated lab requests through ambient proxy env vars
             timeout=timeout,
             headers={"User-Agent": "APATE-Recon/0.3 (Authorized-Lab-Assessment)"},
         ) as client:

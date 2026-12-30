@@ -1,7 +1,7 @@
 # ==============================================================================
-# APATE — Isolated Controlled Validation Laboratory (Phase 6, ADR-004)
-# All targets run on an `internal: true` zero-egress Docker network with strict
-# CPU, memory, PID, and privilege limits. NEVER expose to public interfaces.
+# APATE — Isolated Controlled Validation Laboratory (Phase 13.2 Live Runtime)
+# Canonical hostnames: *.apate.lab on `internal: true` zero-egress bridge.
+# All images pinned to explicit version tags; healthchecks enabled.
 # ==============================================================================
 
 name: apate-validation-lab
@@ -10,10 +10,18 @@ services:
   juice-shop:
     image: bkimminich/juice-shop:v17.1.1
     container_name: apate-lab-juice-shop
+    hostname: juice-shop.apate.lab
     restart: "no"
     networks:
       apate_isolated_lab:
         ipv4_address: 172.28.0.10
+        aliases:
+          - juice-shop.apate.lab
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:3000/rest/admin/application-version || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
     deploy:
       resources:
         limits:
@@ -24,15 +32,24 @@ services:
       - no-new-privileges:true
     labels:
       apate.lab.scenario: "owasp_juice_shop"
+      apate.lab.canonical_host: "juice-shop.apate.lab"
       apate.lab.isolated: "true"
 
   dvwa:
-    image: vulnerables/web-dvwa:latest
+    image: vulnerables/web-dvwa:1.9
     container_name: apate-lab-dvwa
+    hostname: dvwa.apate.lab
     restart: "no"
     networks:
       apate_isolated_lab:
         ipv4_address: 172.28.0.11
+        aliases:
+          - dvwa.apate.lab
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://127.0.0.1/login.php || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
     deploy:
       resources:
         limits:
@@ -43,15 +60,24 @@ services:
       - no-new-privileges:true
     labels:
       apate.lab.scenario: "dvwa"
+      apate.lab.canonical_host: "dvwa.apate.lab"
       apate.lab.isolated: "true"
 
   webgoat:
     image: webgoat/webgoat:v2023.8
     container_name: apate-lab-webgoat
+    hostname: webgoat.apate.lab
     restart: "no"
     networks:
       apate_isolated_lab:
         ipv4_address: 172.28.0.12
+        aliases:
+          - webgoat.apate.lab
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://127.0.0.1:8080/WebGoat/login || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 12
     deploy:
       resources:
         limits:
@@ -62,20 +88,27 @@ services:
       - no-new-privileges:true
     labels:
       apate.lab.scenario: "webgoat"
+      apate.lab.canonical_host: "webgoat.apate.lab"
       apate.lab.isolated: "true"
 
   lab-api-vuln:
-    image: python:3.12-slim
+    image: python:3.12.8-slim
     container_name: apate-lab-api
+    hostname: api.apate.lab
     restart: "no"
-    command:
-      - "python"
-      - "-m"
-      - "http.server"
-      - "8080"
+    volumes:
+      - ../vulnerable_apps/custom_api_server.py:/app/server.py:ro
+    command: ["python", "/app/server.py"]
     networks:
       apate_isolated_lab:
         ipv4_address: 172.28.0.20
+        aliases:
+          - api.apate.lab
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/health')"]
+      interval: 5s
+      timeout: 3s
+      retries: 8
     deploy:
       resources:
         limits:
@@ -86,16 +119,25 @@ services:
       - no-new-privileges:true
     labels:
       apate.lab.scenario: "custom_vulnerable_api"
+      apate.lab.canonical_host: "api.apate.lab"
       apate.lab.isolated: "true"
 
   lab-infra-redis:
-    image: redis:7-alpine
+    image: redis:7.2.6-alpine
     container_name: apate-lab-infra-redis
+    hostname: redis.apate.lab
     restart: "no"
     command: ["redis-server", "--protected-mode", "no", "--save", ""]
     networks:
       apate_isolated_lab:
         ipv4_address: 172.28.0.30
+        aliases:
+          - redis.apate.lab
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 8
     deploy:
       resources:
         limits:
@@ -106,6 +148,7 @@ services:
       - no-new-privileges:true
     labels:
       apate.lab.scenario: "infra_misconfiguration"
+      apate.lab.canonical_host: "redis.apate.lab"
       apate.lab.isolated: "true"
 
 networks:

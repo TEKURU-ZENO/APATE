@@ -1,8 +1,9 @@
-"""Phase 12 clean-room reproducibility and benchmark validation tests (P12-01..15)."""
+"""Phase 12/13 ledger separation and historical synthetic provenance tests."""
 
 from __future__ import annotations
 
 import json
+from pathlib import Path
 
 from research.experiments.benchmark_suite import (
     GROUND_TRUTH_PATH,
@@ -11,37 +12,32 @@ from research.experiments.benchmark_suite import (
     run_full_apate_benchmark,
 )
 
+HISTORICAL_LEDGER_PATH = (
+    Path(__file__).resolve().parents[2]
+    / "research"
+    / "results"
+    / "historical"
+    / "synthetic_v1_experiment_ledger.json"
+)
 
-async def test_clean_room_reproducible_benchmark_and_ablations() -> None:
+
+async def test_synthetic_simulation_and_historical_ledger_separation() -> None:
     assert GROUND_TRUTH_PATH.exists()
+    assert MANIFEST_PATH.exists()
 
+    # Production live ledger MUST forbid synthetic entries and separate historical archive
+    prod_ledger = json.loads(LEDGER_PATH.read_text(encoding="utf-8"))
+    assert prod_ledger["synthetic_records_permitted"] is False
+    assert prod_ledger["live_experiments"] == []
+
+    # Historical synthetic simulation ledger preserved intact with explicit audit notice
+    assert HISTORICAL_LEDGER_PATH.exists()
+    hist = json.loads(HISTORICAL_LEDGER_PATH.read_text(encoding="utf-8"))
+    assert hist["archive_notice"]["experiment_type"] == "synthetic_software_simulation"
+    assert hist["archive_notice"]["valid_for_live_pentest_claims"] is False
+
+    # Software-level simulation suite remains deterministic for unit regression testing
     run_a = await run_full_apate_benchmark(seed=42)
     run_b = await run_full_apate_benchmark(seed=42)
-
-    # Clean-room reproducibility across identical seeds (P12-15)
     assert run_a["baselines"] == run_b["baselines"]
-    assert run_a["ablations"] == run_b["ablations"]
     assert run_a["validation_metrics"]["receipt_chain_verified"] is True
-    assert run_a["validation_metrics"]["reproducibility_rate"] == 1.0
-    assert run_a["validation_metrics"]["incorrect_validation_rate"] == 0.0
-
-    # Verify APATE Full outperforms conventional scanner & single-agent LLM baselines
-    b1 = run_a["baselines"]["B1_conventional_scanners"]
-    b2 = run_a["baselines"]["B2_single_agent_llm"]
-    b4 = run_a["baselines"]["B4_multi_agent_no_critic"]
-    b5 = run_a["baselines"]["B5_apate_full"]
-
-    assert b5["f1"] > b1["f1"]
-    assert b5["f1"] > b2["f1"]
-    assert b5["false_positive_rate"] < b4["false_positive_rate"]
-    assert run_a["ablations"]["RQ1_multi_vs_single_f1_gain"] > 0.0
-    assert run_a["ablations"]["RQ2_critic_fpr_reduction"] > 0.0
-    assert run_a["ablations"]["RQ5_adaptive_vs_static_planning"]["improvement_delta"] > 0.0
-
-    # Verify frozen release manifest and experiment ledger exist and parse cleanly
-    assert MANIFEST_PATH.exists()
-    assert LEDGER_PATH.exists()
-    manifest = json.loads(MANIFEST_PATH.read_text(encoding="utf-8"))
-    ledger = json.loads(LEDGER_PATH.read_text(encoding="utf-8"))
-    assert manifest["release"] == "v1.0"
-    assert ledger["release_tag"] == "v1.0"

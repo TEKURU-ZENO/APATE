@@ -4,9 +4,10 @@ from __future__ import annotations
 
 import asyncio
 import shutil
-import xml.etree.ElementTree as ET
-from typing import Any
+from typing import Any, Literal
 from urllib.parse import urlparse
+
+from defusedxml import ElementTree as DefusedET
 
 from backend.capabilities.registry.capability_registry import (
     CapabilityDefinition,
@@ -21,8 +22,8 @@ _ALLOWED_PROFILES: dict[str, list[str]] = {
 
 
 def parse_nmap_xml(xml_text: str) -> dict[str, Any]:
-    """Deterministically parse Nmap XML output into structured host & service records."""
-    root = ET.fromstring(xml_text)  # noqa: S314  # Trusted local Nmap subprocess XML output
+    """Deterministically parse Nmap XML output with defusedxml (hardened against XXE)."""
+    root = DefusedET.fromstring(xml_text)
     hosts: list[dict[str, Any]] = []
 
     for host_el in root.findall("host"):
@@ -97,15 +98,20 @@ class NmapDiscoveryAdapter:
 
     def __init__(self, *, fixture_xml_by_target: dict[str, str] | None = None) -> None:
         self._fixtures = fixture_xml_by_target or {}
+        self.execution_mode: Literal["live", "fixture"] = (
+            "fixture" if self._fixtures else "live"
+        )
 
     async def execute(self, request: CapabilityRequest) -> tuple[dict[str, Any], str]:
         target_host = self._extract_host(request.target)
-        if target_host in self._fixtures:
-            xml_text = self._fixtures[target_host]
-            return parse_nmap_xml(xml_text), xml_text
-        if request.target in self._fixtures:
-            xml_text = self._fixtures[request.target]
-            return parse_nmap_xml(xml_text), xml_text
+        if self.execution_mode == "fixture":
+            if target_host in self._fixtures:
+                xml_text = self._fixtures[target_host]
+                return parse_nmap_xml(xml_text), xml_text
+            if request.target in self._fixtures:
+                xml_text = self._fixtures[request.target]
+                return parse_nmap_xml(xml_text), xml_text
+            raise KeyError(f"No Nmap fixture registered for target '{request.target}'.")
 
         nmap_bin = shutil.which("nmap")
         if not nmap_bin:
