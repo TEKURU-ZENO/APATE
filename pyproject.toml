@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "apate"
-version = "0.1.0"
+version = "1.0.0"
 description = "APATE — Autonomous Penetration Assessment, Testing & Evaluation"
 readme = "README.md"
 requires-python = ">=3.12"
@@ -35,12 +35,12 @@ dev = [
 ]
 
 [tool.setuptools.packages.find]
-include = ["backend*", "models*"]
+include = ["backend*", "models*", "research*"]
 
 [tool.ruff]
 target-version = "py312"
 line-length = 100
-src = ["backend", "models", "tests", "alembic"]
+src = ["backend", "models", "research", "tests", "alembic"]
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "N", "W", "UP", "B", "SIM", "S", "ASYNC"]

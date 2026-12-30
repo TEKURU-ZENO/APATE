@@ -1,0 +1,20 @@
+{
+  "release": "v1.0",
+  "project": "APATE \u2014 Autonomous Penetration Assessment, Testing & Evaluation",
+  "frozen_at": "2026-12-30T08:01:16.162468+00:00",
+  "git_commit_sha": "6707c61760ae2188508b9a9f2f1943e0316ca3d9",
+  "pyproject_config_sha256": "0b57808c810565da4c2fabf7fc75060f7e7430ca9827ece57ab8fa9d1a3fe8ad",
+  "datasets": [
+    {
+      "path": "datasets/benchmarks/ground_truth_suite.json",
+      "sha256": "d6dd7cfd2fb2fcca95c0d7837e32fa2aeb68ff7b9a09f2717324b30ece089c7f",
+      "scenarios": 3
+    }
+  ],
+  "models": {
+    "vulnerability_classifier": "TFIDFBaselineClassifier + ModernBERT-base spec",
+    "confidence_model": "FindingConfidenceModel-L2Logistic-v0.8",
+    "graph_ranker": "networkx_heuristic",
+    "bandit_policy": "LinUCBContextualBandit-v0.8"
+  }
+}

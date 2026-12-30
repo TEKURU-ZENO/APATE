@@ -23,7 +23,7 @@ class Settings(BaseSettings):
     # Application
     env: Literal["development", "testing", "staging", "production"] = "development"
     app_name: str = "APATE"
-    app_version: str = "0.1.0"
+    app_version: str = "1.0.0"
     api_prefix: str = "/api/v1"
     debug: bool = False
     log_level: Literal["DEBUG", "INFO", "WARNING", "ERROR", "CRITICAL"] = "INFO"

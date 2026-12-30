@@ -1,0 +1,81 @@
+{
+  "ledger_version": "1.0.0",
+  "release_tag": "v1.0",
+  "git_commit_sha": "6707c61760ae2188508b9a9f2f1943e0316ca3d9",
+  "ground_truth_sha256": "d6dd7cfd2fb2fcca95c0d7837e32fa2aeb68ff7b9a09f2717324b30ece089c7f",
+  "recorded_at": "2026-12-30T08:01:16.162489+00:00",
+  "experiments": [
+    {
+      "seed": 42,
+      "duration_ms": 53.16,
+      "ground_truth_count": 7,
+      "baselines": {
+        "B1_conventional_scanners": {
+          "tp": 3.0,
+          "fp": 2.0,
+          "fn": 4.0,
+          "precision": 0.6,
+          "recall": 0.4286,
+          "f1": 0.5,
+          "false_positive_rate": 0.4
+        },
+        "B2_single_agent_llm": {
+          "tp": 4.0,
+          "fp": 1.0,
+          "fn": 3.0,
+          "precision": 0.8,
+          "recall": 0.5714,
+          "f1": 0.6667,
+          "false_positive_rate": 0.2
+        },
+        "B4_multi_agent_no_critic": {
+          "tp": 7.0,
+          "fp": 5.0,
+          "fn": 0.0,
+          "precision": 0.5833,
+          "recall": 1.0,
+          "f1": 0.7368,
+          "false_positive_rate": 0.4167
+        },
+        "B5_apate_full": {
+          "tp": 7.0,
+          "fp": 3.0,
+          "fn": 0.0,
+          "precision": 0.7,
+          "recall": 1.0,
+          "f1": 0.8235,
+          "false_positive_rate": 0.3
+        }
+      },
+      "validation_metrics": {
+        "validation_runs": 9,
+        "reproducibility_rate": 1.0,
+        "receipt_chain_verified": true,
+        "incorrect_validation_rate": 0.0
+      },
+      "agent_intelligence": {
+        "completed_tasks": 15,
+        "total_tokens": 1430,
+        "total_tool_calls": 21,
+        "unique_task_keys": 15,
+        "duplicate_investigation_rate": 0.0
+      },
+      "ablations": {
+        "RQ1_multi_vs_single_f1_gain": 0.1568,
+        "RQ2_critic_fpr_reduction": 0.1167,
+        "RQ3_graph_ranking": {
+          "heuristic_ndcg": 1.0,
+          "graphsage_ndcg": 1.0,
+          "gat_ndcg": 1.0,
+          "selected_ranker": "networkx_heuristic"
+        },
+        "RQ4_memory_playbook_hits": 1,
+        "RQ5_adaptive_vs_static_planning": {
+          "static_reward": 1.9,
+          "adaptive_reward": 2.1,
+          "improvement_delta": 0.2
+        }
+      }
+    }
+  ]
+}

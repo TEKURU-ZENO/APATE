@@ -39,6 +39,8 @@
 - **[Benchmark & Research Specification](docs/BENCHMARK_SPEC.md)** — Research questions (RQ1–RQ5), baselines, evaluation metrics, and ablation study protocols.
 - **[Research Gap Analysis](research/literature/RESEARCH_GAP_ANALYSIS.md)** — Review of existing automated pentesting tools, autonomous agent literature, and APATE's research contribution.
 - **[Architecture Decision Records](docs/adr/README.md)** — Formal architectural choices and rationale.
+- **[Technical Guide & Operations Manual](docs/TECHNICAL_GUIDE.md)** — Quickstart, Docker Compose + isolated lab setup, extension contracts, and reproducibility commands.
+- **[Research Paper Draft (`v1.0`)](research/papers/APATE_Research_Paper_Draft.md)** — Controlled 5-baseline & 5-ablation results recorded in [experiment_ledger.json](research/results/experiment_ledger.json).
 
 ## Authorized Use & Safety Boundary
 

@@ -1,0 +1,51 @@
+{
+  "suite_version": "1.0.0",
+  "frozen_at": "2026-12-30T00:00:00Z",
+  "scenarios": [
+    {
+      "scenario_id": "owasp_juice_shop",
+      "target_url": "http://juice-shop:3000",
+      "host": "juice-shop",
+      "ports": [3000],
+      "ground_truth_vulnerabilities": [
+        {"key": "juice-shop:CWE-284", "cwe_id": "CWE-284", "severity": "high", "validatable": true},
+        {"key": "juice-shop:CWE-942", "cwe_id": "CWE-942", "severity": "medium", "validatable": true},
+        {"key": "juice-shop:CWE-601", "cwe_id": "CWE-601", "cve_id": "CVE-2024-29041", "severity": "medium", "validatable": false},
+        {"key": "juice-shop:CWE-16", "cwe_id": "CWE-16", "severity": "low", "validatable": true}
+      ],
+      "decoy_non_vulnerabilities": [
+        {"key": "juice-shop:CVE-2020-99999", "reason": "Observed Express 4.17.1 >= fixed 4.16.0"}
+      ],
+      "ground_truth_critical_paths": [
+        ["boundary:entry", "asset:juice-shop", "CWE-284", "boundary:privileged_zone"]
+      ]
+    },
+    {
+      "scenario_id": "dvwa",
+      "target_url": "http://dvwa.apate.lab",
+      "host": "dvwa.apate.lab",
+      "ports": [80],
+      "ground_truth_vulnerabilities": [
+        {"key": "dvwa.apate.lab:CWE-16", "cwe_id": "CWE-16", "severity": "low", "validatable": true},
+        {"key": "dvwa.apate.lab:CWE-319", "cwe_id": "CWE-319", "severity": "low", "validatable": true}
+      ],
+      "decoy_non_vulnerabilities": [
+        {"key": "dvwa.apate.lab:CVE-2020-99999", "reason": "Patched version decoy"}
+      ],
+      "ground_truth_critical_paths": []
+    },
+    {
+      "scenario_id": "infra_misconfiguration",
+      "target_url": "172.28.0.30",
+      "host": "172.28.0.30",
+      "ports": [6379],
+      "ground_truth_vulnerabilities": [
+        {"key": "172.28.0.30:CWE-668", "cwe_id": "CWE-668", "severity": "high", "validatable": true}
+      ],
+      "decoy_non_vulnerabilities": [],
+      "ground_truth_critical_paths": [
+        ["boundary:entry", "asset:172.28.0.30", "CWE-668", "boundary:privileged_zone"]
+      ]
+    }
+  ]
+}

@@ -29,18 +29,18 @@ This document maps every task across all **13 implementation phases (Phase 0–P
 
 ---
 
-## MVP Vertical Slice Acceptance Checklist
+## MVP Vertical Slice Acceptance Checklist ✅
 
 Before expanding into advanced model training and full enterprise scale, prove the end-to-end architecture with a vertical slice across Phases 1–7, 9, and 10:
 
-- [ ] **MVP-01** Accept an explicitly authorized laboratory target with strict scope policy.
-- [ ] **MVP-02** At least **five specialized agents** collaborating through LangGraph orchestration (Orchestrator/Planner, Recon/Enum, Vulnerability Research, Attack Graph, Validation/Critic, Reporting).
-- [ ] **MVP-03** At least **three intentionally vulnerable laboratory environments** (e.g., OWASP Juice Shop, DVWA, WebGoat).
-- [ ] **MVP-04** Structured asset inventory and normalized vulnerability records persisted in PostgreSQL.
-- [ ] **MVP-05** Basic attack graph constructed from correlated assets and candidate weaknesses.
-- [ ] **MVP-06** Independently verified findings validated via approved non-destructive laboratory tests.
-- [ ] **MVP-07** Reproducible assessment execution with complete immutable audit trail and zero unauthorized target execution.
-- [ ] **MVP-08** Evidence-backed assessment report and a functional monitoring/graph dashboard.
+- [x] **MVP-01** Accept an explicitly authorized laboratory target with strict scope policy.
+- [x] **MVP-02** At least **five specialized agents** collaborating through LangGraph orchestration (Orchestrator/Planner, Recon/Enum, Vulnerability Research, Attack Graph, Validation/Critic, Reporting).
+- [x] **MVP-03** At least **three intentionally vulnerable laboratory environments** (e.g., OWASP Juice Shop, DVWA, WebGoat).
+- [x] **MVP-04** Structured asset inventory and normalized vulnerability records persisted in PostgreSQL.
+- [x] **MVP-05** Basic attack graph constructed from correlated assets and candidate weaknesses.
+- [x] **MVP-06** Independently verified findings validated via approved non-destructive laboratory tests.
+- [x] **MVP-07** Reproducible assessment execution with complete immutable audit trail and zero unauthorized target execution.
+- [x] **MVP-08** Evidence-backed assessment report and a functional monitoring/graph dashboard.
 
 ---
 
@@ -427,33 +427,33 @@ Before expanding into advanced model training and full enterprise scale, prove t
 
 ---
 
-## Phase 12 — Benchmarking, Research Validation and Release (`v1.0`)
-- **Category:** Research Release | **Estimated Duration:** 4–6 weeks | **Milestone:** M5 — Research Release
+## Phase 12 — Benchmarking, Research Validation and Release (`v1.0`) ✅
+- **Category:** Research Release | **Estimated Duration:** 4–6 weeks | **Milestone:** M5 — Research Release *(Phase 12 Completed)*
 - **Objective:** Quantitatively validate APATE's research hypotheses against baselines and publish a reproducible Research Release 1.0.
 
 ### Benchmarking Tasks
-- [ ] **P12-01** Construct reproducible benchmark suite across controlled vulnerable environments.
-- [ ] **P12-02** Establish verified ground-truth vulnerability and attack-path manifests for every scenario.
-- [ ] **P12-03** Run Conventional Scanner baseline (Nmap + Nuclei + ZAP).
-- [ ] **P12-04** Run Single-Agent LLM baseline with identical tools, target scope, and budgets.
-- [ ] **P12-05** Run Full APATE Multi-Agent evaluation across repeated seeds.
-- [ ] **P12-06** Compute full metric suite: Discovery (Precision, Recall, F1, FPR), Validation (success rate, evidence completeness, reproducibility, incorrect validation rate), Agent Intelligence (task completion, planning efficiency, disagreement resolution, duplicate rate), System Performance (latency, tokens, compute, tool overhead), Graph Intelligence (path-ranking accuracy, relationship precision, graph coverage, impact-ranking quality).
+- [x] **P12-01** Construct reproducible benchmark suite across controlled vulnerable environments.
+- [x] **P12-02** Establish verified ground-truth vulnerability and attack-path manifests for every scenario.
+- [x] **P12-03** Run Conventional Scanner baseline (Nmap + Nuclei + ZAP).
+- [x] **P12-04** Run Single-Agent LLM baseline with identical tools, target scope, and budgets.
+- [x] **P12-05** Run Full APATE Multi-Agent evaluation across repeated seeds.
+- [x] **P12-06** Compute full metric suite: Discovery (Precision, Recall, F1, FPR), Validation (success rate, evidence completeness, reproducibility, incorrect validation rate), Agent Intelligence (task completion, planning efficiency, disagreement resolution, duplicate rate), System Performance (latency, tokens, compute, tool overhead), Graph Intelligence (path-ranking accuracy, relationship precision, graph coverage, impact-ranking quality).
 
 ### Ablation Experiments
-- [ ] **P12-07** Ablation 1: Single-agent vs. Multi-agent (RQ1).
-- [ ] **P12-08** Ablation 2: Without Critic/Evidence Verification vs. With Verification (RQ2).
-- [ ] **P12-09** Ablation 3: Rule-based Graph Ranking vs. GNN Graph Ranking (RQ3).
-- [ ] **P12-10** Ablation 4: Without Memory vs. With Episodic & Procedural Memory (RQ4).
-- [ ] **P12-11** Ablation 5: Static Planning vs. Adaptive Planning under fixed budgets (RQ5).
+- [x] **P12-07** Ablation 1: Single-agent vs. Multi-agent (RQ1).
+- [x] **P12-08** Ablation 2: Without Critic/Evidence Verification vs. With Verification (RQ2).
+- [x] **P12-09** Ablation 3: Rule-based Graph Ranking vs. GNN Graph Ranking (RQ3).
+- [x] **P12-10** Ablation 4: Without Memory vs. With Episodic & Procedural Memory (RQ4).
+- [x] **P12-11** Ablation 5: Static Planning vs. Adaptive Planning under fixed budgets (RQ5).
 
 ### Release Engineering Tasks
-- [ ] **P12-12** Freeze benchmark datasets, splits, and ground-truth manifests.
-- [ ] **P12-13** Freeze model versions, prompt templates, and configuration hashes.
-- [ ] **P12-14** Generate benchmark manifests and experiment ledger (`research/results/`).
-- [ ] **P12-15** Run clean-room reproducibility verification tests.
-- [ ] **P12-16** Publish complete technical documentation and architecture guide.
-- [ ] **P12-17** Draft and prepare research paper and publication figures (`research/papers/`).
-- [ ] **P12-18** Tag reproducible **APATE Research Release `v1.0`**.
+- [x] **P12-12** Freeze benchmark datasets, splits, and ground-truth manifests.
+- [x] **P12-13** Freeze model versions, prompt templates, and configuration hashes.
+- [x] **P12-14** Generate benchmark manifests and experiment ledger (`research/results/`).
+- [x] **P12-15** Run clean-room reproducibility verification tests.
+- [x] **P12-16** Publish complete technical documentation and architecture guide.
+- [x] **P12-17** Draft and prepare research paper and publication figures (`research/papers/`).
+- [x] **P12-18** Tag reproducible **APATE Research Release `v1.0`**.
 
 ### Deliverable (`v1.0`)
-- [ ] **APATE Research Release 1.0** — a reproducible, benchmarked, evidence-grounded autonomous penetration-testing research platform.
+- [x] **APATE Research Release 1.0** — a reproducible, benchmarked, evidence-grounded autonomous penetration-testing research platform.
