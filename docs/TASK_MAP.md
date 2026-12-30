@@ -44,36 +44,36 @@ Before expanding into advanced model training and full enterprise scale, prove t
 
 ---
 
-## Phase 0 — Research Foundation and Project Specification
-- **Category:** Foundation | **Estimated Duration:** 2–3 weeks | **Milestone:** M0
+## Phase 0 — Research Foundation and Project Specification ✅
+- **Category:** Foundation | **Estimated Duration:** 2–3 weeks | **Milestone:** M0 *(Completed)*
 - **Objective:** Define what APATE is supposed to achieve, what makes it different, and how success is measured.
 
 ### Tasks
-- [ ] **P0-01** Establish the official APATE project identity.
-- [ ] **P0-02** Write the project vision and research objectives.
-- [ ] **P0-03** Define the threat model.
-- [ ] **P0-04** Define supported assessment environments.
-- [ ] **P0-05** Define authorized target and scope requirements.
-- [ ] **P0-06** Define assessment operating modes (Research Simulation, Supervised Autonomous, Assisted).
-- [ ] **P0-07** Identify existing penetration-testing automation platforms.
-- [ ] **P0-08** Review autonomous penetration-testing research.
-- [ ] **P0-09** Review multi-agent planning research.
-- [ ] **P0-10** Review LLM tool-use and agent reliability research.
-- [ ] **P0-11** Identify limitations in existing systems.
-- [ ] **P0-12** Define initial research hypotheses (RQ1–RQ5).
-- [ ] **P0-13** Define functional requirements.
-- [ ] **P0-14** Define non-functional requirements.
-- [ ] **P0-15** Define success metrics.
-- [ ] **P0-16** Create architecture decision records (ADRs).
+- [x] **P0-01** Establish the official APATE project identity.
+- [x] **P0-02** Write the project vision and research objectives.
+- [x] **P0-03** Define the threat model.
+- [x] **P0-04** Define supported assessment environments.
+- [x] **P0-05** Define authorized target and scope requirements.
+- [x] **P0-06** Define assessment operating modes (Research Simulation, Supervised Autonomous, Assisted).
+- [x] **P0-07** Identify existing penetration-testing automation platforms.
+- [x] **P0-08** Review autonomous penetration-testing research.
+- [x] **P0-09** Review multi-agent planning research.
+- [x] **P0-10** Review LLM tool-use and agent reliability research.
+- [x] **P0-11** Identify limitations in existing systems.
+- [x] **P0-12** Define initial research hypotheses (RQ1–RQ5).
+- [x] **P0-13** Define functional requirements.
+- [x] **P0-14** Define non-functional requirements.
+- [x] **P0-15** Define success metrics.
+- [x] **P0-16** Create architecture decision records (ADRs).
 
 ### Deliverables
-- [ ] `docs/PRD.md` — APATE Product Requirements Document
-- [ ] `docs/SRS.md` — APATE Software Requirements Specification
-- [ ] `research/literature/RESEARCH_GAP_ANALYSIS.md` — Research Gap Analysis
-- [ ] `docs/THREAT_MODEL.md` — Threat Model & Safety Governance
-- [ ] `docs/ARCHITECTURE.md` — Initial System Architecture
-- [ ] `docs/BENCHMARK_SPEC.md` — Benchmark & Evaluation Specification
-- [ ] `docs/adr/` — Core Architecture Decision Records
+- [x] `docs/PRD.md` — APATE Product Requirements Document
+- [x] `docs/SRS.md` — APATE Software Requirements Specification
+- [x] `research/literature/RESEARCH_GAP_ANALYSIS.md` — Research Gap Analysis
+- [x] `docs/THREAT_MODEL.md` — Threat Model & Safety Governance
+- [x] `docs/ARCHITECTURE.md` — Initial System Architecture
+- [x] `docs/BENCHMARK_SPEC.md` — Benchmark & Evaluation Specification
+- [x] `docs/adr/` — Core Architecture Decision Records
 
 ---
 
